@@ -1,5 +1,11 @@
 # Revision Quiz
 
+## TypeScript
+
+Edit the application code in `src/`. The entry point is `main.ts`, quiz interactions live in `quiz.ts`, and rendering, data loading, and the PIN gate have separate modules.
+
+Run `npm ci` once, then `npm run build` to compile both TypeScript and SCSS. Use `npm run typecheck` to check TypeScript on its own. Keep `dist/app.js` with the project so GitHub Pages and direct-open `index.html` can load the compiled script.
+
 ## Styles
 
 Edit the SCSS partials in `scss/`. The `main.scss` entry point loads them in cascade order. Component classes use BEM, such as `question-option`, `question-option__text`, and `question-option--correct`.
@@ -8,6 +14,7 @@ Edit the SCSS partials in `scss/`. The `main.scss` entry point loads them in cas
 npm ci
 npm run build:css
 ```
+- npm ci (short for "clean install") is a command used to install Node.js project dependencies directly from a package-lock.json file, designed primarily for automated environments like CI/CD pipelines, testing, and deployments.
 
 Use `npm run watch:css` while editing. Keep the generated `scss/main.css` with the project so GitHub Pages and direct-open `index.html` can use it without a build step.
 

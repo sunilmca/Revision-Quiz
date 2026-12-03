@@ -2,10 +2,15 @@
   "name": "revision-quiz",
   "private": true,
   "scripts": {
+    "build": "npm run build:css && npm run build:js",
     "build:css": "sass --no-source-map scss/main.scss scss/main.css",
+    "build:js": "npm run typecheck && esbuild src/main.ts --bundle --format=iife --target=es2020 --outfile=dist/app.js",
+    "typecheck": "tsc",
     "watch:css": "sass --watch --no-source-map scss/main.scss:scss/main.css"
   },
   "devDependencies": {
-    "sass": "1.108.2"
+    "esbuild": "0.28.2",
+    "sass": "1.108.2",
+    "typescript": "7.0.2"
   }
 }

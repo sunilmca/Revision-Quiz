@@ -1,0 +1,552 @@
+import { referenceLinks, formatCodeTokens, renderQuestionCard, renderFeedbackContent, renderPracticalExercise } from "./render";
+import { loadQuizFromManifest } from "./quiz-data";
+import { element } from "./dom";
+import type { Quiz, Answer, AnswerKey } from "./types";
+
+// State management
+const state: { quiz: Quiz | null; userAnswers: Record<string, Answer>; activeConcept: string; keyMap: Record<string, AnswerKey> } = {
+    quiz: null,
+    userAnswers: {},     // { questionId: { chosen, isCorrect, correctVal, explanation, explanationImage } }
+    activeConcept: "all", // "all" or section.id
+    keyMap: {}           // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
+};
+
+// DOM elements
+const conceptSelect = element<HTMLSelectElement>('concept-select');
+const quizContent = element('quiz-content');
+const hudAnswered = element('hud-answered');
+const hudCorrect = element('hud-correct');
+const hudAccuracy = element('hud-accuracy');
+const hudProgressFill = element('hud-progress-fill');
+const scoreLegacy = element('score');
+const btnJumpNext = element('btn-jump-next');
+const btnRestart = element('btn-restart');
+const jsonFileInput = element<HTMLInputElement>('json-file-input');
+const resetModal = element('reset-modal');
+const btnCancelReset = element('btn-cancel-reset');
+const btnConfirmReset = element('btn-confirm-reset');
+const btnScrollTop = element('scroll-top');
+const resultsCard = element('quiz-results-card');
+const toastBanner = element('toast');
+const btnMoreMenu = element('btn-more-menu');
+const moreMenu = element('more-menu');
+const themeToggle = element('theme-toggle__legacy');
+
+function setTheme(isDark: boolean) {
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    themeToggle.innerHTML = isDark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"/></svg>';
+    themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeToggle.setAttribute('aria-label', themeToggle.title);
+    localStorage.setItem('revision-quiz-theme', isDark ? 'dark' : 'light');
+}
+
+setTheme(localStorage.getItem('revision-quiz-theme') === 'dark');
+themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
+
+btnMoreMenu.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = !moreMenu.hidden;
+    moreMenu.hidden = isOpen;
+    btnMoreMenu.classList.toggle('more-menu--open', !isOpen);
+    btnMoreMenu.setAttribute('aria-expanded', String(!isOpen));
+});
+
+document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element && event.target.closest('.more-menu__anchor'))) {
+        moreMenu.hidden = true;
+        btnMoreMenu.classList.remove('more-menu--open');
+        btnMoreMenu.setAttribute('aria-expanded', 'false');
+    }
+});
+
+function showToast(message: string) {
+    toastBanner.textContent = message;
+    toastBanner.classList.add('toast--visible');
+    setTimeout(() => toastBanner.classList.remove('toast--visible'), 3000);
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        resetModal.hidden = true;
+    }
+});
+
+// Initialize quiz from JSON
+function loadQuizData(data: Quiz, append = false) {
+    if (!data || !data.sections || !Array.isArray(data.sections)) {
+        alert('Invalid quiz JSON format: Missing sections array.');
+        return;
+    }
+
+    // Loading a file adds its sections to the current quiz. The initial
+    // built-in quiz still replaces the empty state as before.
+    if (append && state.quiz && Array.isArray(state.quiz.sections)) {
+        state.quiz = {
+            ...state.quiz,
+            title: state.quiz.title || data.title,
+            sections: [...state.quiz.sections, ...data.sections]
+        };
+    } else {
+        state.quiz = data;
+    }
+    state.userAnswers = {};
+    state.keyMap = {};
+
+    // Build keyMap for fast scoring
+    data.sections.forEach(sec => {
+        if (sec.items && Array.isArray(sec.items)) {
+            sec.items.forEach(item => {
+                if (item.question && item.answer) {
+                    state.keyMap[item.id] = {
+                        answer: item.answer,
+                        explanation: item.explanation || '',
+                        explanationImage: item.explanationImage || '',
+                        explanationImageAlt: item.explanationImageAlt || '',
+                        references: item.references || [],
+                        referenceLabel: item.referenceLabel || 'Review source',
+                        sectionId: sec.id
+                    };
+                }
+            });
+        }
+    });
+
+    // Update header title based on active concept
+    updateHeaderTitle();
+
+    // Populate Concept Dropdown
+    populateConceptDropdown();
+
+    // Render all sections & questions
+    renderQuiz();
+
+    // Reset HUD
+    updateHUD();
+
+    resultsCard.hidden = true;
+    resultsCard.innerHTML = '';
+}
+
+// Keep the application title consistent regardless of the selected concept.
+function updateHeaderTitle() {
+    document.title = 'Revision Quiz';
+}
+
+// Populate Concept Dropdown from JSON sections
+function populateConceptDropdown() {
+    conceptSelect.innerHTML = '';
+
+    let totalQuestions = 0;
+    state.quiz?.sections.forEach(sec => {
+        if (sec.items) {
+            sec.items.forEach(it => { if (it.question) totalQuestions++; });
+        }
+    });
+
+    // "Revision Quiz - All Concepts" option
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = 'Revision Quiz - All Concepts';
+    conceptSelect.appendChild(allOpt);
+
+    // Options for each concept section
+    state.quiz?.sections.forEach(sec => {
+        let qCount = 0;
+        if (sec.items) {
+            sec.items.forEach(it => { if (it.question) qCount++; });
+        }
+        const opt = document.createElement('option');
+        opt.value = sec.id;
+        opt.textContent = qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title;
+        conceptSelect.appendChild(opt);
+    });
+
+    const loadOpt = document.createElement('option');
+    loadOpt.value = '__load_json__';
+    loadOpt.textContent = '📁 Load JSON…';
+    conceptSelect.appendChild(loadOpt);
+
+    conceptSelect.value = state.activeConcept;
+    updateConceptTooltip();
+}
+
+function updateConceptTooltip() {
+    if (conceptSelect.selectedIndex >= 0) {
+        conceptSelect.title = conceptSelect.options[conceptSelect.selectedIndex].text;
+    }
+}
+
+// Render Quiz HTML from JSON
+function renderQuiz() {
+    quizContent.innerHTML = '';
+    let displayQuestionNumber = 0;
+
+    state.quiz?.sections.forEach(sec => {
+        const secEl = document.createElement('section');
+        secEl.id = sec.id;
+        secEl.className = 'quiz-section';
+        secEl.dataset.sectionId = sec.id;
+
+        // Section Header
+        let qCount = 0;
+        if (sec.items) {
+            sec.items.forEach(it => { if (it.question) qCount++; });
+        }
+
+        const headEl = document.createElement('div');
+        headEl.className = 'quiz-section__header';
+        headEl.innerHTML = `
+            <h2 class="quiz-section__title">${sec.title}</h2>
+            <span class="quiz-section__count">${qCount > 0 ? `${qCount} Questions` : 'Practical'}</span>
+        `;
+        secEl.appendChild(headEl);
+        const sectionReview = document.createElement('div');
+        sectionReview.className = 'quiz-section__references';
+        // Keep one concise section-level review link; question feedback
+        // carries the more specific secondary references.
+        sectionReview.innerHTML = referenceLinks(sec.references?.slice(0, 1), 'Review this topic');
+        secEl.appendChild(sectionReview);
+
+        // Section Scenario if at top of section
+        if (sec.scenario && !sec.items?.some(it => it.type === 'scenario')) {
+            const scEl = document.createElement('aside');
+            scEl.className = 'quiz-section__scenario';
+            scEl.innerHTML = `<strong>${sec.scenario.title}:</strong> ${formatCodeTokens(sec.scenario.content)}`;
+            secEl.appendChild(scEl);
+        }
+
+        // Render Items (Questions or inline Scenarios)
+        if (sec.items && Array.isArray(sec.items)) {
+            sec.items.forEach(item => {
+                if (item.type === 'scenario') {
+                    const scEl = document.createElement('aside');
+                    scEl.className = 'quiz-section__scenario';
+                    scEl.id = item.id || '';
+                    scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
+                    secEl.appendChild(scEl);
+                } else if (item.question) {
+                    const fsEl = renderQuestionCard(item, sec.id, ++displayQuestionNumber, state.userAnswers[item.id]);
+                    secEl.appendChild(fsEl);
+                }
+            });
+        }
+
+        // Practical exercise (like Section E)
+        if (sec.type === 'practical-exercise') {
+            const erdEl = renderPracticalExercise(sec);
+            secEl.appendChild(erdEl);
+        }
+
+        quizContent.appendChild(secEl);
+    });
+
+    // Apply concept filter visibility
+    applyConceptFilter();
+}
+
+// Filter sections based on selected Concept
+function applyConceptFilter() {
+    const secBlocks = document.querySelectorAll<HTMLElement>('.quiz-section');
+    secBlocks.forEach(sec => {
+        if (state.activeConcept === 'all' || sec.dataset.sectionId === state.activeConcept) {
+            sec.hidden = false;
+        } else {
+            sec.hidden = true;
+        }
+    });
+    updateHUD();
+}
+
+// Concept Dropdown change handler
+conceptSelect.addEventListener('change', () => {
+    if (conceptSelect.value === '__load_json__') {
+        jsonFileInput.click();
+        conceptSelect.value = state.activeConcept;
+        return;
+    }
+    state.activeConcept = conceptSelect.value;
+    updateConceptTooltip();
+    applyConceptFilter();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Question answer selection
+quizContent.addEventListener('change', (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLInputElement) || t.type !== 'radio') return;
+
+    const qId = t.name;
+    const fieldset = t.closest('fieldset');
+    if (!fieldset || fieldset.classList.contains('question--answered')) return;
+
+    const keyInfo = state.keyMap[qId];
+    if (!keyInfo) return;
+
+    const chosen = t.value;
+    const correctVal = keyInfo.answer;
+    const isCorrect = (chosen === correctVal);
+
+    // Get correct option text
+    const correctLabel = fieldset.querySelector(`.question-option[data-key="${correctVal}"]`);
+    const correctText = correctLabel?.querySelector('.question-option__text')?.textContent?.trim() ?? '';
+
+    // Save to state
+    state.userAnswers[qId] = {
+        chosen,
+        correctVal,
+        correctText,
+        isCorrect,
+        explanation: keyInfo.explanation,
+        explanationImage: keyInfo.explanationImage,
+        explanationImageAlt: keyInfo.explanationImageAlt,
+        references: keyInfo.references,
+        referenceLabel: keyInfo.referenceLabel
+    };
+
+    // Style Fieldset
+    fieldset.classList.add('question--answered', isCorrect ? 'question--correct' : 'question--wrong');
+
+    // Style Options
+    fieldset.querySelectorAll<HTMLElement>('.question-option').forEach(row => {
+        const k = row.dataset.key;
+        const mark = row.querySelector('.question-option__mark');
+        if (!mark) return;
+
+        if (k === chosen) {
+            if (isCorrect) {
+                row.classList.add('question-option--correct');
+                mark.textContent = '✓';
+            } else {
+                row.classList.add('question-option--wrong');
+                mark.textContent = '✕';
+            }
+        } else if (k === correctVal && !isCorrect) {
+            row.classList.add('question-option--answer');
+            mark.textContent = '✓ (Correct)';
+        } else {
+            row.classList.add('question-option--dimmed');
+        }
+    });
+
+    // Disable all inputs in this question
+    fieldset.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(r => r.disabled = true);
+
+    // Display Feedback
+    const feedbackEl = fieldset.querySelector('.feedback');
+    if (feedbackEl) {
+        feedbackEl.className = `feedback ${isCorrect ? 'feedback--correct' : 'feedback--incorrect'}`;
+        feedbackEl.innerHTML = renderFeedbackContent(isCorrect, correctVal, correctText, keyInfo.explanation, keyInfo.explanationImage, keyInfo.explanationImageAlt, keyInfo.references, keyInfo.referenceLabel);
+    }
+
+    updateHUD();
+});
+
+quizContent.addEventListener('click', (e) => {
+    const summary = e.target instanceof Element ? e.target.closest<HTMLElement>('.feedback__summary') : null;
+    if (!summary) return;
+    const feedback = summary.closest('.feedback');
+    if (!feedback) return;
+    const expanded = feedback.classList.toggle('feedback--expanded');
+    summary.setAttribute('aria-expanded', String(expanded));
+});
+
+quizContent.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const summary = e.target instanceof Element ? e.target.closest<HTMLElement>('.feedback__summary') : null;
+    if (!summary) return;
+    e.preventDefault();
+    summary.click();
+});
+
+quizContent.addEventListener('error', (event) => {
+    if (event.target instanceof Element && event.target.matches('.feedback__image')) {
+        event.target.closest('.feedback__figure')?.remove();
+    }
+}, true);
+
+// Update Sticky HUD stats for active concept
+function updateHUD() {
+    let activeQuestions: string[] = [];
+
+    if (state.activeConcept === 'all') {
+        Object.keys(state.keyMap).forEach(id => activeQuestions.push(id));
+    } else {
+        Object.entries(state.keyMap).forEach(([id, info]) => {
+            if (info.sectionId === state.activeConcept) {
+                activeQuestions.push(id);
+            }
+        });
+    }
+
+    const total = activeQuestions.length;
+    let answered = 0;
+    let correct = 0;
+
+    activeQuestions.forEach(id => {
+        if (state.userAnswers[id]) {
+            answered++;
+            if (state.userAnswers[id].isCorrect) correct++;
+        }
+    });
+
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+    const accPct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+    hudAnswered.textContent = `${answered} / ${total}`;
+    hudCorrect.textContent = `${correct} correct`;
+    hudAccuracy.textContent = `${accPct}%`;
+    hudProgressFill.style.width = `${pct}%`;
+    scoreLegacy.textContent = `${correct} correct · ${answered} of ${total} answered`;
+
+    if (total > 0 && answered >= total) {
+        renderResultsCard(total, correct, pct);
+    }
+}
+
+// Jump to next unanswered question in active concept
+function jumpToNext() {
+    const selector = state.activeConcept === 'all'
+        ? '.quiz-section .question:not(.question--answered)'
+        : `.quiz-section[data-section-id="${state.activeConcept}"] .question:not(.question--answered)`;
+
+    const next = document.querySelector(selector);
+    if (next) {
+        next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        next.classList.add('question--highlighted');
+        setTimeout(() => next.classList.remove('question--highlighted'), 1000);
+    } else {
+        resultsCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
+btnJumpNext.addEventListener('click', jumpToNext);
+
+// Render Results Summary Card
+function renderResultsCard(total: number, correct: number, pct: number) {
+    resultsCard.hidden = false;
+
+    let sectionStatsHtml = '';
+    state.quiz?.sections.forEach(sec => {
+        if (sec.type === 'practical-exercise') return;
+
+        let secTotal = 0;
+        let secCorrect = 0;
+
+        sec.items?.forEach(it => {
+            if (it.question) {
+                secTotal++;
+                if (state.userAnswers[it.id]?.isCorrect) secCorrect++;
+            }
+        });
+
+        if (secTotal > 0) {
+            sectionStatsHtml += `
+                <div class="results__stat">
+                    <span>${sec.title}</span>
+                    <span class="results__score">${secCorrect} / ${secTotal}</span>
+                </div>
+            `;
+        }
+    });
+
+    resultsCard.innerHTML = `
+        <h3 class="results__title">Quiz Completed: ${correct} / ${total} (${pct}%)</h3>
+        <p class="results__subtitle">${pct >= 85 ? 'Outstanding mastery of database and SQL concepts!' : pct >= 70 ? 'Great job! Review any missed questions below.' : 'Good effort! Review the explanations above to strengthen tricky concepts.'}</p>
+        <div class="results__grid">
+            ${sectionStatsHtml}
+        </div>
+        <div class="results__actions">
+            <button type="button" class="button button--ghost" id="btn-review-wrong">Review Incorrect Answers</button>
+            <button type="button" class="button button--primary" id="btn-results-reset">Restart Quiz</button>
+        </div>
+    `;
+
+    element('btn-review-wrong')?.addEventListener('click', () => {
+        const firstWrong = document.querySelector('.question.question--wrong');
+        if (firstWrong) {
+            firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstWrong.classList.add('question--highlighted');
+            setTimeout(() => firstWrong.classList.remove('question--highlighted'), 1000);
+        } else {
+            alert('All questions answered correctly!');
+        }
+    });
+
+    element('btn-results-reset')?.addEventListener('click', () => {
+        resetModal.hidden = false;
+    });
+}
+
+// Restart Modal Handlers
+btnRestart.addEventListener('click', () => {
+    resetModal.hidden = false;
+});
+
+btnCancelReset.addEventListener('click', () => resetModal.hidden = true);
+resetModal.addEventListener('click', (e) => {
+    if (e.target === resetModal) resetModal.hidden = true;
+});
+
+btnConfirmReset.addEventListener('click', () => {
+    resetModal.hidden = true;
+    doReset();
+});
+
+function doReset() {
+    state.userAnswers = {};
+    renderQuiz();
+    updateHUD();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Quiz has been reset.');
+}
+
+// File Input: Load any custom JSON file from computer
+jsonFileInput.addEventListener('change', () => {
+    const file = jsonFileInput.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const parsed = JSON.parse(String(reader.result));
+            state.activeConcept = 'all';
+            loadQuizData(parsed, true);
+            showToast(`Loaded "${parsed.title || file.name}" successfully!`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            alert('Failed to parse JSON file: ' + (err instanceof Error ? err.message : String(err)));
+        }
+    };
+    reader.readAsText(file);
+    jsonFileInput.value = '';
+});
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 350) {
+        btnScrollTop.classList.add('scroll-top--visible');
+    } else {
+        btnScrollTop.classList.remove('scroll-top--visible');
+    }
+});
+
+btnScrollTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Prefer the separate JSON files when served over HTTP(S). Browsers block
+// fetches from file://, so direct local opening uses the bundled fallback.
+export async function initQuiz() {
+    try {
+        loadQuizData(await loadQuizFromManifest());
+    } catch (err) {
+        console.warn('Could not load the quiz manifest; using bundled fallback:', err);
+        if (window.DEFAULT_QUIZ_DATA) {
+            loadQuizData(window.DEFAULT_QUIZ_DATA);
+        } else {
+            document.title = 'Revision Quiz';
+        }
+    }
+}
