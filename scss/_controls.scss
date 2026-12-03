@@ -1,0 +1,70 @@
+/* Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.775rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    text-decoration: none;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.button--primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.button--primary:hover {
+    background: var(--primary-hover);
+}
+
+.button--danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.button--danger:hover {
+    background: #b91c1c;
+}
+
+.button--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border);
+}
+
+.button--ghost:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+}
+
+/* Toast notification */
+.toast {
+    position: fixed;
+    top: 48px;
+    right: 18px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.825rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.toast.toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,52 @@
+/* Results Card */
+.results {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 20px 0 14px;
+    text-align: center;
+}
+
+.results__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+}
+
+.results__subtitle {
+    font-size: 0.835rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.results__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.results__stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 0.775rem;
+}
+
+.results__score {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: block;
+    margin-top: 2px;
+}
+
+.results__actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}

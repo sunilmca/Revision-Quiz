@@ -1,0 +1,45 @@
+@media (max-width: 680px) {
+    .quiz-header__inner {
+        padding: 5px 10px;
+        gap: 5px;
+    }
+    .quiz-header__select {
+        max-width: 120px;
+        font-size: 0.75rem;
+        padding: 3px 5px;
+    }
+    .quiz-header__stats {
+        gap: 4px;
+    }
+    .stat-pill {
+        font-size: 0.7rem;
+        padding: 2px 5px;
+    }
+    .quiz-header__actions {
+        gap: 3px;
+    }
+    .header-action {
+        min-height: 28px;
+        padding: 3px 6px;
+        font-size: 0.7rem;
+    }
+    .header-action__label {
+        display: none;
+    }
+    .header-action {
+        width: 30px;
+        min-width: 30px;
+        padding: 3px;
+        gap: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .quiz-header__select {
+        max-width: 92px;
+    }
+    .stat-pill.stat-pill--correct,
+    .stat-pill.stat-pill--accuracy {
+        display: none;
+    }
+}

@@ -1,0 +1,55 @@
+/* Section E - Concise ERD */
+.erd {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    font-size: 0.885rem;
+    line-height: 1.5;
+}
+
+.erd p {
+    margin-bottom: 8px;
+}
+
+.erd__details {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    margin-top: 10px;
+    background: #f8fafc;
+}
+
+.erd__details summary {
+    padding: 7px 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.erd__details summary:hover {
+    background: #f1f5f9;
+}
+
+.erd__content {
+    padding: 10px 12px;
+    font-size: 0.835rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.erd__diagram {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 8px 0;
+    font-size: 0.825rem;
+    line-height: 1.4;
+}
+
+.erd__entities { list-style: none; margin: 8px 0; }
+.erd__references { color: var(--text-muted); margin-top: 6px; }

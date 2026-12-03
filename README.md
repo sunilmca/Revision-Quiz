@@ -1,5 +1,18 @@
 # Revision Quiz
 
+## Styles
+
+Edit the SCSS partials in `scss/`. The `main.scss` entry point loads them in cascade order. Component classes use BEM, such as `question-option`, `question-option__text`, and `question-option--correct`.
+
+```sh
+npm ci
+npm run build:css
+```
+
+Use `npm run watch:css` while editing. Keep the generated `scss/main.css` with the project so GitHub Pages and direct-open `index.html` can use it without a build step.
+
+Try the live quiz: [https://sunilmca.github.io/Revision-Quiz/](https://sunilmca.github.io/Revision-Quiz/)
+
 ## Quiz structure
 
 Each topic is now maintained as its own source file in [quizzes](quizzes/):

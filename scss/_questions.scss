@@ -1,0 +1,172 @@
+/* Question Card */
+.question {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.15s;
+    scroll-margin-top: 55px;
+}
+
+.question:hover {
+    border-color: var(--border-hover);
+}
+
+.question.question--highlighted {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.question__prompt {
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 7px;
+    padding: 0;
+    display: block;
+    width: 100%;
+}
+
+.question__number {
+    color: var(--text-muted);
+    margin-right: 3px;
+}
+
+/* Options List */
+.question__options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.question-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    user-select: none;
+    font-size: 0.885rem;
+    line-height: 1.35;
+}
+
+.question-option__radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.question-option__key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.12s;
+}
+
+.question-option__text {
+    flex: 1;
+    color: #334155;
+}
+
+.question-option__mark {
+    font-size: 0.775rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.question-option:hover:not(.question-option--correct):not(.question-option--wrong):not(.question-option--answer):not(.question-option--dimmed) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.question-option:focus-within {
+    border-color: #94a3b8;
+}
+
+/* COLOR STATES: Subdued red and green */
+
+/* 1. Correct Selected */
+.question-option.question-option--correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-green) !important;
+    cursor: default;
+}
+
+.question-option.question-option--correct .question-option__key {
+    background: var(--correct-green) !important;
+    color: #ffffff !important;
+}
+
+.question-option.question-option--correct .question-option__text {
+    color: var(--correct-text) !important;
+    font-weight: 600;
+}
+
+.question-option.question-option--correct .question-option__mark {
+    color: var(--correct-green);
+}
+
+/* 2. Wrong Selected */
+.question-option.question-option--wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-red) !important;
+    cursor: default;
+}
+
+.question-option.question-option--wrong .question-option__key {
+    background: var(--wrong-red) !important;
+    color: #ffffff !important;
+}
+
+.question-option.question-option--wrong .question-option__text {
+    color: var(--wrong-text) !important;
+    font-weight: 600;
+}
+
+.question-option.question-option--wrong .question-option__mark {
+    color: var(--wrong-red);
+}
+
+/* 3. True Answer Target shown when user picked wrong */
+.question-option.question-option--answer {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-green) !important;
+    cursor: default;
+}
+
+.question-option.question-option--answer .question-option__key {
+    background: var(--correct-green) !important;
+    color: #ffffff !important;
+}
+
+.question-option.question-option--answer .question-option__text {
+    color: var(--correct-text) !important;
+    font-weight: 600;
+}
+
+.question-option.question-option--answer .question-option__mark {
+    color: var(--correct-green);
+}
+
+/* 4. Dimmed other options */
+.question-option.question-option--dimmed {
+    opacity: 0.5;
+    cursor: default;
+}
