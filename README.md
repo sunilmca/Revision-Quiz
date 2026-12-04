@@ -22,7 +22,7 @@ Try the live quiz: [https://sunilmca.github.io/Revision-Quiz/](https://sunilmca.
 
 ## Quiz structure
 
-Quiz source files are grouped by subject under [quizzes](quizzes/). The current Database Systems quizzes are in [quizzes/SQL](quizzes/SQL/), including the topic quizzes and exam mixes.
+Quiz source files are grouped by subject under [quizzes](quizzes/). Database Systems quizzes are in [quizzes/SQL](quizzes/SQL/), and Operating System quizzes are in [quizzes/OS](quizzes/OS/).
 
 [quiz-manifest.json](quiz-manifest.json) controls the quiz metadata and the order in which topics appear in the selector. Edit the relevant subject folder's JSON file to add or revise its questions, then update the manifest if you add or rename a file.
 

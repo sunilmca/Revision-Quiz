@@ -9,14 +9,14 @@ async function fetchJson<T>(path: string): Promise<T> {
 }
 
 export async function loadQuizFromManifest(): Promise<Quiz> {
-    const manifest = await fetchJson<{ title?: string; sections: { file: string }[] }>('quiz-manifest.json');
+    const manifest = await fetchJson<{ title?: string; sections: { file: string; subject?: string }[] }>('quiz-manifest.json');
     if (!Array.isArray(manifest.sections)) {
         throw new Error('Invalid quiz manifest: missing sections array.');
     }
 
-    const sections = await Promise.all(manifest.sections.map(async ({ file }) => {
+    const sections = await Promise.all(manifest.sections.map(async ({ file, subject = 'SQL' }) => {
         if (!file) throw new Error('Invalid quiz manifest: section file is missing.');
-        return fetchJson<Section>(file);
+        return { ...await fetchJson<Section>(file), subject };
     }));
 
     return { ...manifest, sections };

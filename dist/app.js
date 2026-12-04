@@ -274,9 +274,9 @@
     if (!Array.isArray(manifest.sections)) {
       throw new Error("Invalid quiz manifest: missing sections array.");
     }
-    const sections = await Promise.all(manifest.sections.map(async ({ file }) => {
+    const sections = await Promise.all(manifest.sections.map(async ({ file, subject = "SQL" }) => {
       if (!file) throw new Error("Invalid quiz manifest: section file is missing.");
-      return fetchJson(file);
+      return { ...await fetchJson(file), subject };
     }));
     return { ...manifest, sections };
   }
@@ -396,35 +396,38 @@
   }
   function populateConceptDropdown() {
     conceptSelect.innerHTML = "";
-    const sql = document.createElement("details");
-    sql.className = "subject-menu__subject";
-    const sqlTitle = document.createElement("summary");
-    sqlTitle.textContent = "SQL";
-    sql.appendChild(sqlTitle);
-    const addOption = (value, label) => {
+    const subjectGroups = /* @__PURE__ */ new Map();
+    const addOption = (subject, value, label) => {
+      let group = subjectGroups.get(subject);
+      if (!group) {
+        group = document.createElement("details");
+        group.className = "subject-menu__subject";
+        const title = document.createElement("summary");
+        title.textContent = subject;
+        group.appendChild(title);
+        subjectGroups.set(subject, group);
+      }
       const button = document.createElement("button");
       button.type = "button";
       button.className = "subject-menu__option";
       button.dataset.concept = value;
       button.textContent = label;
-      sql.appendChild(button);
+      group.appendChild(button);
     };
-    addOption("all", "All concepts");
+    addOption("SQL", "subject:SQL", "All concepts");
     state.quiz?.sections.forEach((sec) => {
+      const subject = sec.subject || "SQL";
       const qCount = sec.items?.filter((it) => it.question).length ?? 0;
-      addOption(sec.id, qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title);
+      addOption(subject, sec.id, qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title);
     });
-    addOption("__load_json__", "Load JSON\u2026");
-    conceptSelect.appendChild(sql);
-    const operatingSystem = document.createElement("details");
-    operatingSystem.className = "subject-menu__subject";
-    operatingSystem.innerHTML = '<summary>Operating System</summary><p class="subject-menu__empty">No quizzes yet.</p>';
-    conceptSelect.appendChild(operatingSystem);
+    addOption("SQL", "__load_json__", "Load JSON\u2026");
+    subjectGroups.forEach((group) => conceptSelect.appendChild(group));
     updateConceptTooltip();
   }
   function updateConceptTooltip() {
     const selected = Array.from(conceptSelect.querySelectorAll("[data-concept]")).find((button) => button.dataset.concept === state.activeConcept);
-    conceptLabel.textContent = selected ? `SQL \xB7 ${selected.textContent}` : "Select a test";
+    const subject = selected?.closest("details")?.querySelector("summary")?.textContent;
+    conceptLabel.textContent = selected ? `${subject || "SQL"} \xB7 ${selected.textContent}` : "Select a test";
     conceptLabel.title = conceptLabel.textContent;
     conceptSelect.querySelectorAll("[data-concept]").forEach((button) => {
       button.classList.toggle("subject-menu__option--active", button === selected);
@@ -434,12 +437,13 @@
   }
   function renderQuiz() {
     quizContent.innerHTML = "";
-    let displayQuestionNumber = 0;
+    const questionNumbers = /* @__PURE__ */ new Map();
     state.quiz?.sections.forEach((sec) => {
       const secEl = document.createElement("section");
       secEl.id = sec.id;
       secEl.className = "quiz-section";
       secEl.dataset.sectionId = sec.id;
+      secEl.dataset.subject = sec.subject || "SQL";
       let qCount = 0;
       if (sec.items) {
         sec.items.forEach((it) => {
@@ -472,7 +476,10 @@
             scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
             secEl.appendChild(scEl);
           } else if (item.question) {
-            const fsEl = renderQuestionCard(item, sec.id, ++displayQuestionNumber, state.userAnswers[item.id]);
+            const subject = sec.subject || "SQL";
+            const questionNumber = (questionNumbers.get(subject) ?? 0) + 1;
+            questionNumbers.set(subject, questionNumber);
+            const fsEl = renderQuestionCard(item, sec.id, questionNumber, state.userAnswers[item.id]);
             secEl.appendChild(fsEl);
           }
         });
@@ -488,9 +495,11 @@
   function applyConceptFilter() {
     testPrompt.hidden = state.activeConcept !== "";
     btnJumpNext.toggleAttribute("disabled", state.activeConcept === "");
+    btnRestart.toggleAttribute("disabled", state.activeConcept === "");
     const secBlocks = document.querySelectorAll(".quiz-section");
     secBlocks.forEach((sec) => {
-      if (state.activeConcept === "all" || sec.dataset.sectionId === state.activeConcept) {
+      const activeSubject = state.activeConcept.startsWith("subject:") ? state.activeConcept.slice("subject:".length) : "";
+      if (state.activeConcept === "all" || activeSubject && sec.dataset.subject === activeSubject || sec.dataset.sectionId === state.activeConcept) {
         sec.hidden = false;
       } else {
         sec.hidden = true;
@@ -596,11 +605,13 @@
   }, true);
   function updateHUD() {
     let activeQuestions = [];
+    const activeSubject = state.activeConcept.startsWith("subject:") ? state.activeConcept.slice("subject:".length) : "";
     if (state.activeConcept === "all") {
       Object.keys(state.keyMap).forEach((id) => activeQuestions.push(id));
     } else {
       Object.entries(state.keyMap).forEach(([id, info]) => {
-        if (info.sectionId === state.activeConcept) {
+        const section = state.quiz?.sections.find((candidate) => candidate.id === info.sectionId);
+        if (info.sectionId === state.activeConcept || activeSubject && (section?.subject || "SQL") === activeSubject) {
           activeQuestions.push(id);
         }
       });
@@ -626,7 +637,7 @@
     }
   }
   function jumpToNext() {
-    const selector = state.activeConcept === "all" ? ".quiz-section .question:not(.question--answered)" : `.quiz-section[data-section-id="${state.activeConcept}"] .question:not(.question--answered)`;
+    const selector = ".quiz-section:not([hidden]) .question:not(.question--answered)";
     const next = document.querySelector(selector);
     if (next) {
       next.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -661,7 +672,7 @@
     });
     resultsCard.innerHTML = `
         <h3 class="results__title">Quiz Completed: ${correct} / ${total} (${pct}%)</h3>
-        <p class="results__subtitle">${pct >= 85 ? "Outstanding mastery of database and SQL concepts!" : pct >= 70 ? "Great job! Review any missed questions below." : "Good effort! Review the explanations above to strengthen tricky concepts."}</p>
+        <p class="results__subtitle">${pct >= 85 ? "Outstanding mastery of these concepts!" : pct >= 70 ? "Great job! Review any missed questions below." : "Good effort! Review the explanations above to strengthen tricky concepts."}</p>
         <div class="results__grid">
             ${sectionStatsHtml}
         </div>

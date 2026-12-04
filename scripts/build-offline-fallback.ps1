@@ -20,7 +20,11 @@ $sections = foreach ($entry in $manifest.sections) {
     }
 
     $sectionPath = Join-Path $projectRoot $entry.file
-    Get-Content -Raw -LiteralPath $sectionPath | ConvertFrom-Json
+    $section = Get-Content -Raw -LiteralPath $sectionPath | ConvertFrom-Json
+    if ($entry.subject) {
+        $section | Add-Member -MemberType NoteProperty -Name subject -Value $entry.subject -Force
+    }
+    $section
 }
 
 $quiz = [ordered]@{

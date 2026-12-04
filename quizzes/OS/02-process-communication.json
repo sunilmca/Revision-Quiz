@@ -1,0 +1,196 @@
+{
+  "id": "os-sec-2",
+  "code": "2",
+  "title": "2. Process Communication",
+  "description": "Inter-process communication, shared memory, message passing, producer-consumer, synchronization, and race conditions.",
+  "references": [
+    {
+      "label": "Process Communication lecture",
+      "file": "reference/OS/8- Process Communication sep26.pdf"
+    },
+    {
+      "label": "Tutorial 5: Process Communication",
+      "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "os-ipc-q1",
+      "question": "What is the main purpose of inter-process communication (IPC)?",
+      "options": [
+        { "key": "A", "text": "To let processes exchange data and coordinate their activities" },
+        { "key": "B", "text": "To combine every process into one process" },
+        { "key": "C", "text": "To prevent processes from using memory" },
+        { "key": "D", "text": "To replace the operating system scheduler" }
+      ],
+      "answer": "A",
+      "explanation": "IPC provides mechanisms that allow independent processes to communicate and coordinate their work.",
+      "references": [{ "label": "IPC overview", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q2",
+      "question": "Which pair names the two common IPC models?",
+      "options": [
+        { "key": "A", "text": "Shared memory and message passing" },
+        { "key": "B", "text": "Paging and segmentation" },
+        { "key": "C", "text": "Compilation and linking" },
+        { "key": "D", "text": "Scheduling and dispatching" }
+      ],
+      "answer": "A",
+      "explanation": "Processes commonly communicate by sharing a memory region or by exchanging messages through an operating-system mechanism.",
+      "references": [{ "label": "IPC models", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q3",
+      "question": "In the shared-memory model, how do cooperating processes exchange data?",
+      "options": [
+        { "key": "A", "text": "They read and write a memory region made available to both processes" },
+        { "key": "B", "text": "They each keep separate copies that can never be updated" },
+        { "key": "C", "text": "They communicate only by restarting the computer" },
+        { "key": "D", "text": "They send all data through the CPU scheduler's ready queue" }
+      ],
+      "answer": "A",
+      "explanation": "The processes communicate through a shared region. They must coordinate access so simultaneous operations do not corrupt the shared data.",
+      "references": [{ "label": "Shared-memory IPC", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q4",
+      "question": "What is a key synchronization responsibility when processes use shared memory?",
+      "options": [
+        { "key": "A", "text": "Coordinate access to shared data and critical sections" },
+        { "key": "B", "text": "Ensure each process uses a different programming language" },
+        { "key": "C", "text": "Disable all process switching" },
+        { "key": "D", "text": "Copy the entire operating system into the shared region" }
+      ],
+      "answer": "A",
+      "explanation": "Shared data can be accessed concurrently, so synchronization is needed to protect critical sections and preserve correct results.",
+      "references": [{ "label": "Shared memory and synchronization", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q5",
+      "question": "How does message-passing IPC transfer information between processes?",
+      "options": [
+        { "key": "A", "text": "Through send and receive operations on messages" },
+        { "key": "B", "text": "By allowing both processes to overwrite each other's code" },
+        { "key": "C", "text": "By placing the message only in the CPU cache with no recipient" },
+        { "key": "D", "text": "By converting the processes into threads automatically" }
+      ],
+      "answer": "A",
+      "explanation": "In message passing, processes exchange data using communication operations such as send and receive, often mediated by the operating system.",
+      "references": [{ "label": "Message-passing IPC", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q6",
+      "question": "Which statement describes an advantage of message passing compared with directly sharing a memory region?",
+      "options": [
+        { "key": "A", "text": "Processes can communicate without managing the same shared address space" },
+        { "key": "B", "text": "It guarantees messages can never be delayed" },
+        { "key": "C", "text": "It removes the need for the receiving process" },
+        { "key": "D", "text": "It always transfers data faster than shared memory" }
+      ],
+      "answer": "A",
+      "explanation": "Message passing provides a communication interface without requiring both processes to access the same shared memory region. Its performance depends on the implementation and workload.",
+      "references": [{ "label": "Message passing and shared memory", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q7",
+      "question": "What is a race condition?",
+      "options": [
+        { "key": "A", "text": "A result that depends on the timing or interleaving of concurrent operations on shared data" },
+        { "key": "B", "text": "A condition where the CPU clock runs at two speeds" },
+        { "key": "C", "text": "A rule that processes must finish in alphabetical order" },
+        { "key": "D", "text": "A message that has no sender" }
+      ],
+      "answer": "A",
+      "explanation": "A race condition occurs when concurrent accesses to shared state make the outcome depend on their execution order, potentially producing incorrect results.",
+      "references": [{ "label": "Race conditions", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q8",
+      "question": "Which code region should be protected to prevent conflicting concurrent updates to shared data?",
+      "options": [
+        { "key": "A", "text": "The critical section" },
+        { "key": "B", "text": "The bootstrap loader" },
+        { "key": "C", "text": "The command prompt" },
+        { "key": "D", "text": "The source-code comment" }
+      ],
+      "answer": "A",
+      "explanation": "A critical section is code that accesses shared data or resources and therefore needs controlled access when processes or threads execute concurrently.",
+      "references": [{ "label": "Critical sections", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q9",
+      "question": "What does mutual exclusion ensure for a protected critical section?",
+      "options": [
+        { "key": "A", "text": "At most one process at a time enters the protected section" },
+        { "key": "B", "text": "Every process enters the section simultaneously" },
+        { "key": "C", "text": "A process can never leave the section" },
+        { "key": "D", "text": "The section is executed only during system startup" }
+      ],
+      "answer": "A",
+      "explanation": "Mutual exclusion prevents concurrent entry to a critical section, protecting shared state from overlapping updates.",
+      "references": [{ "label": "Mutual exclusion", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q10",
+      "question": "In the producer-consumer problem, what does the producer do?",
+      "options": [
+        { "key": "A", "text": "Creates items and places them in a shared buffer" },
+        { "key": "B", "text": "Removes items from the buffer for processing" },
+        { "key": "C", "text": "Schedules the consumer on the CPU" },
+        { "key": "D", "text": "Deletes the buffer after each item is created" }
+      ],
+      "answer": "A",
+      "explanation": "The producer generates data and inserts it into the buffer; the consumer removes data from that buffer.",
+      "references": [{ "label": "Producer-consumer problem", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+    },
+    {
+      "id": "os-ipc-q11",
+      "question": "For a bounded buffer, when must a producer wait before adding another item?",
+      "options": [
+        { "key": "A", "text": "When the buffer is full" },
+        { "key": "B", "text": "Whenever the buffer is empty" },
+        { "key": "C", "text": "Only when the consumer is terminated" },
+        { "key": "D", "text": "When the buffer contains exactly one free slot" }
+      ],
+      "answer": "A",
+      "explanation": "A producer cannot insert into a full bounded buffer. It must wait until the consumer removes an item and space becomes available.",
+      "references": [
+        { "label": "Producer-consumer and bounded buffers", "file": "reference/OS/8- Process Communication sep26.pdf" },
+        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
+      ]
+    },
+    {
+      "id": "os-ipc-q12",
+      "question": "For a bounded buffer, when must a consumer wait before removing an item?",
+      "options": [
+        { "key": "A", "text": "When the buffer is empty" },
+        { "key": "B", "text": "When the buffer is full" },
+        { "key": "C", "text": "Whenever the producer is running" },
+        { "key": "D", "text": "When the buffer has more than one item" }
+      ],
+      "answer": "A",
+      "explanation": "A consumer cannot remove an item from an empty buffer. It waits until a producer adds an item.",
+      "references": [
+        { "label": "Producer-consumer and bounded buffers", "file": "reference/OS/8- Process Communication sep26.pdf" },
+        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
+      ]
+    },
+    {
+      "id": "os-ipc-q13",
+      "question": "What is the purpose of synchronization in the producer-consumer problem?",
+      "options": [
+        { "key": "A", "text": "To coordinate buffer access and ensure producers and consumers wait when the buffer is full or empty" },
+        { "key": "B", "text": "To ensure the producer always runs faster than the consumer" },
+        { "key": "C", "text": "To remove the need for a shared buffer" },
+        { "key": "D", "text": "To make every buffer operation occur without checking its state" }
+      ],
+      "answer": "A",
+      "explanation": "Synchronization protects shared buffer operations and coordinates availability: producers wait for free space, while consumers wait for available items.",
+      "references": [
+        { "label": "Producer-consumer synchronization", "file": "reference/OS/8- Process Communication sep26.pdf" },
+        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
+      ]
+    }
+  ]
+}

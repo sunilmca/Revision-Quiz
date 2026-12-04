@@ -36,6 +36,7 @@ interface Scenario {
 export interface Section {
     id: string;
     title: string;
+    subject?: string;
     type?: string;
     items?: (Question | Scenario)[];
     scenario?: Pick<Scenario, 'title' | 'content'>;
