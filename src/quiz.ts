@@ -7,12 +7,20 @@ import type { Quiz, Answer, AnswerKey } from "./types";
 const state: { quiz: Quiz | null; userAnswers: Record<string, Answer>; activeConcept: string; keyMap: Record<string, AnswerKey> } = {
     quiz: null,
     userAnswers: {},     // { questionId: { chosen, isCorrect, correctVal, explanation, explanationImage } }
-    activeConcept: "all", // "all" or section.id
+    activeConcept: "", // empty until a test is selected, then "all" or section.id
     keyMap: {}           // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
 };
 
 // DOM elements
-const conceptSelect = element<HTMLSelectElement>('concept-select');
+const conceptSelect = element('concept-select');
+const subjectMenu = element<HTMLDetailsElement>('subject-menu');
+const conceptLabel = element('concept-label');
+const testPrompt = element('test-prompt');
+element('btn-select-test').addEventListener('click', event => {
+    event.stopPropagation();
+    subjectMenu.open = true;
+    conceptSelect.querySelector<HTMLElement>('summary')?.focus();
+});
 const quizContent = element('quiz-content');
 const hudAnswered = element('hud-answered');
 const hudCorrect = element('hud-correct');
@@ -95,7 +103,7 @@ function loadQuizData(data: Quiz, append = false) {
     state.keyMap = {};
 
     // Build keyMap for fast scoring
-    data.sections.forEach(sec => {
+    state.quiz.sections.forEach(sec => {
         if (sec.items && Array.isArray(sec.items)) {
             sec.items.forEach(item => {
                 if (item.question && item.answer) {
@@ -137,45 +145,43 @@ function updateHeaderTitle() {
 // Populate Concept Dropdown from JSON sections
 function populateConceptDropdown() {
     conceptSelect.innerHTML = '';
-
-    let totalQuestions = 0;
+    const sql = document.createElement('details');
+    sql.className = 'subject-menu__subject';
+    const sqlTitle = document.createElement('summary');
+    sqlTitle.textContent = 'SQL';
+    sql.appendChild(sqlTitle);
+    const addOption = (value: string, label: string) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'subject-menu__option';
+        button.dataset.concept = value;
+        button.textContent = label;
+        sql.appendChild(button);
+    };
+    addOption('all', 'All concepts');
     state.quiz?.sections.forEach(sec => {
-        if (sec.items) {
-            sec.items.forEach(it => { if (it.question) totalQuestions++; });
-        }
+        const qCount = sec.items?.filter(it => it.question).length ?? 0;
+        addOption(sec.id, qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title);
     });
-
-    // "Revision Quiz - All Concepts" option
-    const allOpt = document.createElement('option');
-    allOpt.value = 'all';
-    allOpt.textContent = 'Revision Quiz - All Concepts';
-    conceptSelect.appendChild(allOpt);
-
-    // Options for each concept section
-    state.quiz?.sections.forEach(sec => {
-        let qCount = 0;
-        if (sec.items) {
-            sec.items.forEach(it => { if (it.question) qCount++; });
-        }
-        const opt = document.createElement('option');
-        opt.value = sec.id;
-        opt.textContent = qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title;
-        conceptSelect.appendChild(opt);
-    });
-
-    const loadOpt = document.createElement('option');
-    loadOpt.value = '__load_json__';
-    loadOpt.textContent = '📁 Load JSON…';
-    conceptSelect.appendChild(loadOpt);
-
-    conceptSelect.value = state.activeConcept;
+    addOption('__load_json__', 'Load JSON…');
+    conceptSelect.appendChild(sql);
+    const operatingSystem = document.createElement('details');
+    operatingSystem.className = 'subject-menu__subject';
+    operatingSystem.innerHTML = '<summary>Operating System</summary><p class="subject-menu__empty">No quizzes yet.</p>';
+    conceptSelect.appendChild(operatingSystem);
     updateConceptTooltip();
 }
 
 function updateConceptTooltip() {
-    if (conceptSelect.selectedIndex >= 0) {
-        conceptSelect.title = conceptSelect.options[conceptSelect.selectedIndex].text;
-    }
+    const selected = Array.from(conceptSelect.querySelectorAll<HTMLButtonElement>('[data-concept]'))
+        .find(button => button.dataset.concept === state.activeConcept);
+    conceptLabel.textContent = selected ? `SQL · ${selected.textContent}` : 'Select a test';
+    conceptLabel.title = conceptLabel.textContent;
+    conceptSelect.querySelectorAll<HTMLButtonElement>('[data-concept]').forEach(button => {
+        button.classList.toggle('subject-menu__option--active', button === selected);
+        if (button === selected) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+    });
 }
 
 // Render Quiz HTML from JSON
@@ -248,6 +254,8 @@ function renderQuiz() {
 
 // Filter sections based on selected Concept
 function applyConceptFilter() {
+    testPrompt.hidden = state.activeConcept !== '';
+    btnJumpNext.toggleAttribute('disabled', state.activeConcept === '');
     const secBlocks = document.querySelectorAll<HTMLElement>('.quiz-section');
     secBlocks.forEach(sec => {
         if (state.activeConcept === 'all' || sec.dataset.sectionId === state.activeConcept) {
@@ -259,17 +267,30 @@ function applyConceptFilter() {
     updateHUD();
 }
 
-// Concept Dropdown change handler
-conceptSelect.addEventListener('change', () => {
-    if (conceptSelect.value === '__load_json__') {
+// Select a quiz or open the JSON file picker.
+conceptSelect.addEventListener('click', event => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-concept]') : null;
+    if (!button) return;
+    if (button.dataset.concept === '__load_json__') {
+        subjectMenu.open = false;
         jsonFileInput.click();
-        conceptSelect.value = state.activeConcept;
         return;
     }
-    state.activeConcept = conceptSelect.value;
+    state.activeConcept = button.dataset.concept!;
+    subjectMenu.open = false;
+    resultsCard.hidden = true;
     updateConceptTooltip();
     applyConceptFilter();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.addEventListener('click', event => {
+    if (event.target instanceof Node && !subjectMenu.contains(event.target)) subjectMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && subjectMenu.open) {
+        subjectMenu.open = false;
+        conceptLabel.focus();
+    }
 });
 
 // Question answer selection

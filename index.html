@@ -14,7 +14,7 @@
             <h1 id="pin-title">Revision Quiz</h1>
             <p>Enter the PIN to access the quiz.</p>
             <label class="sr-only" for="pin-input">Quiz PIN</label>
-            <input class="pin-input" id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" aria-describedby="pin-gate__error" required>
+            <input class="pin-input" id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" aria-describedby="pin-gate__error" required>
             <button class="button button--primary pin-gate__submit" type="submit">Unlock quiz</button>
             <div class="pin-gate__error" id="pin-gate__error" role="alert" aria-live="polite"></div>
         </form>
@@ -27,9 +27,10 @@
         </div>
         <div class="quiz-header__inner">
             <!-- 1. Left-aligned concept selector -->
-            <select id="concept-select" class="quiz-header__select" title="Revision Quiz - All Concepts">
-                <!-- Populated dynamically from JSON -->
-            </select>
+            <details class="subject-menu" id="subject-menu">
+                <summary class="quiz-header__select" id="concept-label">Select a test</summary>
+                <div class="subject-menu__panel" id="concept-select" aria-label="Subjects and quizzes"></div>
+            </details>
 
             <input type="file" id="json-file-input" accept=".json" hidden>
 
@@ -76,6 +77,11 @@
             <p id="score" aria-live="polite">0 correct · 0 of 36 answered</p>
 
             <!-- Dynamic Quiz Content Rendered from JSON -->
+            <div class="test-prompt" id="test-prompt">
+                <h1>Choose a test</h1>
+                <p>Select a subject and test to begin your revision.</p>
+                <button type="button" class="button button--primary" id="btn-select-test">Select a test</button>
+            </div>
             <div id="quiz-content"></div>
 
             <!-- Dynamic Results Card -->
@@ -98,11 +104,11 @@
     <div id="change-pin-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="change-pin-title">
         <div class="modal__card">
             <h3 class="modal__title" id="change-pin-title">Change PIN</h3>
-            <p class="modal__description">Enter your current PIN and choose a new six-digit PIN.</p>
+            <p class="modal__description">Enter your current PIN and choose a new five-digit PIN.</p>
             <form id="change-pin-form">
-                <label class="modal__field">Current PIN<input class="pin-input" type="password" name="currentPin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required></label>
-                <label class="modal__field">New PIN<input class="pin-input" type="password" name="newPin" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" required></label>
-                <label class="modal__field">Confirm new PIN<input class="pin-input" type="password" name="confirmPin" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" required></label>
+                <label class="modal__field">Current PIN<input class="pin-input" type="password" name="currentPin" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required></label>
+                <label class="modal__field">New PIN<input class="pin-input" type="password" name="newPin" inputmode="numeric" autocomplete="new-password" maxlength="5" pattern="[0-9]{5}" required></label>
+                <label class="modal__field">Confirm new PIN<input class="pin-input" type="password" name="confirmPin" inputmode="numeric" autocomplete="new-password" maxlength="5" pattern="[0-9]{5}" required></label>
                 <div class="pin-gate__error" id="change-pin-error" role="alert" aria-live="polite"></div>
                 <div class="modal__actions">
                     <button type="button" class="button button--ghost" id="btn-cancel-change-pin">Cancel</button>

@@ -9,9 +9,9 @@
 
   // src/pin.ts
   var PIN_SALT = "AKJqp+yll4sOwmhPFeIGdg==";
-  var PIN_HASH = "jMxzHjoKs2GaeV4teaul5nuXHwjznI2FaUujEaaYqLA=";
+  var PIN_HASH = "41MuCh9r98ValBN4xhwMu4CR9NB8r4x33Oj+Gx1605A=";
   var PIN_SESSION_KEY = "revision-quiz-unlocked";
-  var PIN_STORAGE_KEY = "revision-quiz-pin-record";
+  var PIN_STORAGE_KEY = "revision-quiz-pin-record-v2";
   function bytesToBase64(bytes) {
     let binary = "";
     (bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)).forEach((byte) => {
@@ -64,8 +64,8 @@
       const currentPin = changePinForm.elements.namedItem("currentPin").value;
       const newPin = changePinForm.elements.namedItem("newPin").value;
       const confirmPin = changePinForm.elements.namedItem("confirmPin").value;
-      if (newPin.length !== 6 || !/^\d{6}$/.test(newPin)) {
-        changePinError.textContent = "The new PIN must contain exactly six digits.";
+      if (newPin.length !== 5 || !/^\d{5}$/.test(newPin)) {
+        changePinError.textContent = "The new PIN must contain exactly five digits.";
         return;
       }
       if (newPin !== confirmPin) {
@@ -286,12 +286,20 @@
     quiz: null,
     userAnswers: {},
     // { questionId: { chosen, isCorrect, correctVal, explanation, explanationImage } }
-    activeConcept: "all",
-    // "all" or section.id
+    activeConcept: "",
+    // empty until a test is selected, then "all" or section.id
     keyMap: {}
     // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
   };
   var conceptSelect = element("concept-select");
+  var subjectMenu = element("subject-menu");
+  var conceptLabel = element("concept-label");
+  var testPrompt = element("test-prompt");
+  element("btn-select-test").addEventListener("click", (event) => {
+    event.stopPropagation();
+    subjectMenu.open = true;
+    conceptSelect.querySelector("summary")?.focus();
+  });
   var quizContent = element("quiz-content");
   var hudAnswered = element("hud-answered");
   var hudCorrect = element("hud-correct");
@@ -359,7 +367,7 @@
     }
     state.userAnswers = {};
     state.keyMap = {};
-    data.sections.forEach((sec) => {
+    state.quiz.sections.forEach((sec) => {
       if (sec.items && Array.isArray(sec.items)) {
         sec.items.forEach((item) => {
           if (item.question && item.answer) {
@@ -388,41 +396,41 @@
   }
   function populateConceptDropdown() {
     conceptSelect.innerHTML = "";
-    let totalQuestions = 0;
+    const sql = document.createElement("details");
+    sql.className = "subject-menu__subject";
+    const sqlTitle = document.createElement("summary");
+    sqlTitle.textContent = "SQL";
+    sql.appendChild(sqlTitle);
+    const addOption = (value, label) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "subject-menu__option";
+      button.dataset.concept = value;
+      button.textContent = label;
+      sql.appendChild(button);
+    };
+    addOption("all", "All concepts");
     state.quiz?.sections.forEach((sec) => {
-      if (sec.items) {
-        sec.items.forEach((it) => {
-          if (it.question) totalQuestions++;
-        });
-      }
+      const qCount = sec.items?.filter((it) => it.question).length ?? 0;
+      addOption(sec.id, qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title);
     });
-    const allOpt = document.createElement("option");
-    allOpt.value = "all";
-    allOpt.textContent = "Revision Quiz - All Concepts";
-    conceptSelect.appendChild(allOpt);
-    state.quiz?.sections.forEach((sec) => {
-      let qCount = 0;
-      if (sec.items) {
-        sec.items.forEach((it) => {
-          if (it.question) qCount++;
-        });
-      }
-      const opt = document.createElement("option");
-      opt.value = sec.id;
-      opt.textContent = qCount > 0 ? `${sec.title} (${qCount} Qs)` : sec.title;
-      conceptSelect.appendChild(opt);
-    });
-    const loadOpt = document.createElement("option");
-    loadOpt.value = "__load_json__";
-    loadOpt.textContent = "\u{1F4C1} Load JSON\u2026";
-    conceptSelect.appendChild(loadOpt);
-    conceptSelect.value = state.activeConcept;
+    addOption("__load_json__", "Load JSON\u2026");
+    conceptSelect.appendChild(sql);
+    const operatingSystem = document.createElement("details");
+    operatingSystem.className = "subject-menu__subject";
+    operatingSystem.innerHTML = '<summary>Operating System</summary><p class="subject-menu__empty">No quizzes yet.</p>';
+    conceptSelect.appendChild(operatingSystem);
     updateConceptTooltip();
   }
   function updateConceptTooltip() {
-    if (conceptSelect.selectedIndex >= 0) {
-      conceptSelect.title = conceptSelect.options[conceptSelect.selectedIndex].text;
-    }
+    const selected = Array.from(conceptSelect.querySelectorAll("[data-concept]")).find((button) => button.dataset.concept === state.activeConcept);
+    conceptLabel.textContent = selected ? `SQL \xB7 ${selected.textContent}` : "Select a test";
+    conceptLabel.title = conceptLabel.textContent;
+    conceptSelect.querySelectorAll("[data-concept]").forEach((button) => {
+      button.classList.toggle("subject-menu__option--active", button === selected);
+      if (button === selected) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
   }
   function renderQuiz() {
     quizContent.innerHTML = "";
@@ -478,6 +486,8 @@
     applyConceptFilter();
   }
   function applyConceptFilter() {
+    testPrompt.hidden = state.activeConcept !== "";
+    btnJumpNext.toggleAttribute("disabled", state.activeConcept === "");
     const secBlocks = document.querySelectorAll(".quiz-section");
     secBlocks.forEach((sec) => {
       if (state.activeConcept === "all" || sec.dataset.sectionId === state.activeConcept) {
@@ -488,16 +498,29 @@
     });
     updateHUD();
   }
-  conceptSelect.addEventListener("change", () => {
-    if (conceptSelect.value === "__load_json__") {
+  conceptSelect.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("[data-concept]") : null;
+    if (!button) return;
+    if (button.dataset.concept === "__load_json__") {
+      subjectMenu.open = false;
       jsonFileInput.click();
-      conceptSelect.value = state.activeConcept;
       return;
     }
-    state.activeConcept = conceptSelect.value;
+    state.activeConcept = button.dataset.concept;
+    subjectMenu.open = false;
+    resultsCard.hidden = true;
     updateConceptTooltip();
     applyConceptFilter();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !subjectMenu.contains(event.target)) subjectMenu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && subjectMenu.open) {
+      subjectMenu.open = false;
+      conceptLabel.focus();
+    }
   });
   quizContent.addEventListener("change", (e) => {
     const t = e.target;

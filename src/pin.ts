@@ -1,9 +1,9 @@
 import { element } from "./dom";
 
 const PIN_SALT = 'AKJqp+yll4sOwmhPFeIGdg==';
-const PIN_HASH = 'jMxzHjoKs2GaeV4teaul5nuXHwjznI2FaUujEaaYqLA=';
+const PIN_HASH = '41MuCh9r98ValBN4xhwMu4CR9NB8r4x33Oj+Gx1605A=';
 const PIN_SESSION_KEY = 'revision-quiz-unlocked';
-const PIN_STORAGE_KEY = 'revision-quiz-pin-record';
+const PIN_STORAGE_KEY = 'revision-quiz-pin-record-v2';
 
 function bytesToBase64(bytes: ArrayBuffer | Uint8Array) {
     let binary = '';
@@ -62,8 +62,8 @@ export function initPinGate(onUnlock: () => Promise<void>) {
         const currentPin = (changePinForm.elements.namedItem('currentPin') as HTMLInputElement).value;
         const newPin = (changePinForm.elements.namedItem('newPin') as HTMLInputElement).value;
         const confirmPin = (changePinForm.elements.namedItem('confirmPin') as HTMLInputElement).value;
-        if (newPin.length !== 6 || !/^\d{6}$/.test(newPin)) {
-            changePinError.textContent = 'The new PIN must contain exactly six digits.';
+        if (newPin.length !== 5 || !/^\d{5}$/.test(newPin)) {
+            changePinError.textContent = 'The new PIN must contain exactly five digits.';
             return;
         }
         if (newPin !== confirmPin) {

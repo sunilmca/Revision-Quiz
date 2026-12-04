@@ -39,6 +39,8 @@
 
 /* Left-aligned concept selector */
 .quiz-header__select {
+    display: flex;
+    align-items: center;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--text-main);
@@ -53,9 +55,21 @@
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 220px;
-    flex: 0 1 220px;
     transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
+
+.subject-menu { position: relative; min-width: 0; flex: 0 1 220px; }
+.subject-menu > summary { display: flex; gap: 8px; max-width: 100%; list-style: none; }
+.subject-menu > summary::-webkit-details-marker { display: none; }
+.subject-menu > summary::after { content: ''; width: 7px; height: 7px; margin: -4px 3px 0 auto; flex-shrink: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .15s ease, margin .15s ease; }
+.subject-menu[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.subject-menu__panel { position: absolute; top: calc(100% + 6px); left: 0; width: min(380px, calc(100vw - 28px)); max-height: min(70vh, 500px); overflow-y: auto; padding: 6px; border: 1px solid var(--border); border-radius: 9px; background: var(--card-bg); box-shadow: 0 8px 22px rgba(15, 23, 42, .16); white-space: normal; }
+.subject-menu__subject summary { padding: 9px 10px; color: var(--text-main); font-size: .85rem; font-weight: 700; cursor: pointer; border-radius: 6px; }
+.subject-menu__subject summary:hover, .subject-menu__option:hover { background: var(--primary-light); }
+.subject-menu__option { display: block; width: 100%; padding: 8px 10px 8px 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text-body); font: inherit; font-size: .8rem; text-align: left; cursor: pointer; }
+.subject-menu__option--active { color: var(--primary); font-weight: 700; }
+.subject-menu__empty { padding: 4px 10px 10px 28px; color: var(--text-muted); font-size: .8rem; }
+.subject-menu summary:focus-visible, .subject-menu__option:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 
 .quiz-header__select:focus {
     border-color: var(--primary);
@@ -65,11 +79,6 @@
 
 [data-theme="dark"] .quiz-header__select,
 [data-theme="dark"] .quiz-header__select:focus {
-    background: #1e293b;
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .quiz-header__select option {
     background: #1e293b;
     color: #f8fafc;
 }
