@@ -640,6 +640,34 @@ body.locked {
   color: var(--text-main);
 }
 
+.more-menu__subject summary {
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more-menu__subject summary:hover {
+  background: var(--primary-light);
+}
+
+.more-menu__subject summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.more-menu__subject .more-menu__resource {
+  margin-left: 20px;
+}
+
+.more-menu__empty {
+  padding: 2px 8px 10px 20px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
 .more-menu__resource {
   margin: 0 0 8px;
 }
