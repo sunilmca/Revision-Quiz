@@ -256,6 +256,7 @@ function renderQuiz() {
 function applyConceptFilter() {
     testPrompt.hidden = state.activeConcept !== '';
     btnJumpNext.toggleAttribute('disabled', state.activeConcept === '');
+    btnRestart.toggleAttribute('disabled', state.activeConcept === '');
     const secBlocks = document.querySelectorAll<HTMLElement>('.quiz-section');
     secBlocks.forEach(sec => {
         if (state.activeConcept === 'all' || sec.dataset.sectionId === state.activeConcept) {
