@@ -48,7 +48,7 @@ export function initPinGate(onUnlock: () => Promise<void>) {
         changePinModal.hidden = true;
     }
 
-    element('btn-change-pin').addEventListener('click', () => {
+    document.getElementById('btn-change-pin')?.addEventListener('click', () => {
         moreMenu.hidden = true;
         element('btn-more-menu').classList.remove('more-menu--open');
         changePinModal.hidden = false;

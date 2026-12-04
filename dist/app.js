@@ -51,7 +51,7 @@
       changePinError.textContent = "";
       changePinModal.hidden = true;
     }
-    element("btn-change-pin").addEventListener("click", () => {
+    document.getElementById("btn-change-pin")?.addEventListener("click", () => {
       moreMenu2.hidden = true;
       element("btn-more-menu").classList.remove("more-menu--open");
       changePinModal.hidden = false;
