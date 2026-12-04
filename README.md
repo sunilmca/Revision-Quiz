@@ -22,15 +22,9 @@ Try the live quiz: [https://sunilmca.github.io/Revision-Quiz/](https://sunilmca.
 
 ## Quiz structure
 
-Each topic is now maintained as its own source file in [quizzes](quizzes/):
+Quiz source files are grouped by subject under [quizzes](quizzes/). The current Database Systems quizzes are in [quizzes/SQL](quizzes/SQL/), including the topic quizzes and exam mixes.
 
-- `01-relational-model.json`
-- `02-er-modelling-and-keys.json`
-- `03-tables-and-normalization.json`
-- `04-oracle-sql.json`
-- `05-mini-library-erd.json`
-
-[quiz-manifest.json](quiz-manifest.json) controls the quiz metadata and the order in which those topics appear in the selector. Edit the relevant topic JSON file to add or revise its questions.
+[quiz-manifest.json](quiz-manifest.json) controls the quiz metadata and the order in which topics appear in the selector. Edit the relevant subject folder's JSON file to add or revise its questions, then update the manifest if you add or rename a file.
 
 Question numbers are generated from the question order across the topic files. Do not add a `num` field: insert a question wherever it belongs and the displayed serial numbers update automatically.
 
