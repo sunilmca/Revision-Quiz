@@ -1,0 +1,42 @@
+.written-question {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+
+    &__prompt {
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    &__label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    &__answer {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 8px;
+        border: 1px solid var(--border-hover);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text-main);
+        font: inherit;
+        resize: vertical;
+    }
+
+    &__guide summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    &__model {
+        margin-top: 8px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "os-sec-1-subjective",
+  "code": "1",
+  "title": "1. Virtualization — Subjective practice",
+  "description": "Written questions with indicative marking guidance.",
+  "references": [
+    {
+      "label": "Installing of OS and Virtualization",
+      "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "os-virt-s1",
+      "question": "Define hardware virtualization and state one benefit.",
+      "marks": 3,
+      "answer": "Hardware virtualization abstracts one physical computer into multiple execution environments so different operating systems can run concurrently (2). Any one benefit: isolation, testing, consolidation or OS research (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        },
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "os-virt-s2",
+      "question": "Explain any four benefits of hardware virtualization.",
+      "marks": 4,
+      "answer": "Isolation/protection; rapid porting and testing; server consolidation; platform for OS research. Award one mark per correctly explained benefit.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        },
+        {
+          "label": "[2] Infx, “Virtulisation”, 2013. (http://www.infx.co.nz/services/virtualisation/) — PDF p. 6",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "os-virt-s3",
+      "question": "Compare Type 1 and Type 2 hypervisors in terms of architecture, efficiency and hardware support. Give one example of each.",
+      "marks": 6,
+      "answer": "Direct hardware vs host OS layer (2); Type 1 generally more efficient (1); Type 1 handles hardware support whereas Type 2 relies on host OS (1); one valid example each (2).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 7
+        },
+        {
+          "label": "Types of Hypervisors — PDF p. 9",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 9
+        },
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "os-virt-s4",
+      "question": "A Windows laptop uses VirtualBox to run Ubuntu. Identify the host OS, hypervisor and guest OS, and explain what happens if the host OS crashes.",
+      "marks": 5,
+      "answer": "Windows (1), VirtualBox (1), Ubuntu (1). Running VM is interrupted (1) because the hypervisor depends on host OS (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 19
+        },
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 21
+        },
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "os-virt-s5",
+      "question": "Compare hardware virtualization with software virtualization, giving one example of each.",
+      "marks": 4,
+      "answer": "Hardware virtualization presents virtual hardware for guest OSs (1), e.g. VirtualBox (1). Software virtualization supplies an application execution environment (1), e.g. JVM (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 7
+        },
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "id": "os-virt-s6",
+      "question": "Explain how a Java program can run on different operating systems. Include compiler, bytecode, class loader and interpreter.",
+      "marks": 6,
+      "answer": "Compiler converts source to architecture-neutral bytecode (2); class loader loads compiled classes (1); interpreter executes bytecode (1); compatible JVM on each platform (1); portability across architectures (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        },
+        {
+          "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 26
+        },
+        {
+          "label": "Benefits of Software Virtualization — PDF p. 27",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}

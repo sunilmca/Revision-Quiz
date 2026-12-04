@@ -33,12 +33,23 @@ interface Scenario {
     question?: never;
 }
 
+export interface WrittenQuestion {
+    id: string;
+    type?: 'written';
+    question: string;
+    marks: number;
+    answer: string;
+    context?: Context;
+    references?: Reference[];
+    referenceLabel?: string;
+}
+
 export interface Section {
     id: string;
     title: string;
     subject?: string;
     type?: string;
-    items?: (Question | Scenario)[];
+    items?: (Question | Scenario | WrittenQuestion)[];
     scenario?: Pick<Scenario, 'title' | 'content'>;
     references?: Reference[];
     brief?: string[];

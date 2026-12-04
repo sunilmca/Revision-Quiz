@@ -1,4 +1,24 @@
-import type { Answer, Context, Question, Reference, Section } from "./types";
+import type { Answer, Context, Question, Reference, Section, WrittenQuestion } from "./types";
+
+export function renderWrittenQuestion(item: WrittenQuestion, number: number) {
+    const card = document.createElement('fieldset');
+    card.className = 'written-question';
+    card.id = item.id;
+    card.innerHTML = `
+        <legend class="written-question__prompt">${number}. ${escapeHtml(item.question)}</legend>
+        ${renderQuestionContext(item.context)}
+        <label class="written-question__label">
+            Your answer (${escapeHtml(item.marks)} ${item.marks === 1 ? 'mark' : 'marks'})
+            <textarea class="written-question__answer" rows="4"></textarea>
+        </label>
+        <details class="written-question__guide">
+            <summary>Reveal marking guide</summary>
+            <p class="written-question__model">${escapeHtml(item.answer)}</p>
+            <div class="question__references">${referenceLinks(item.references, item.referenceLabel)}</div>
+        </details>
+    `;
+    return card;
+}
 
 export function referenceLinks(references: Reference[] | undefined, prefix = 'Review source') {
     return (references || []).map(reference => {

@@ -121,6 +121,25 @@
   }
 
   // src/render.ts
+  function renderWrittenQuestion(item, number) {
+    const card = document.createElement("fieldset");
+    card.className = "written-question";
+    card.id = item.id;
+    card.innerHTML = `
+        <legend class="written-question__prompt">${number}. ${escapeHtml(item.question)}</legend>
+        ${renderQuestionContext(item.context)}
+        <label class="written-question__label">
+            Your answer (${escapeHtml(item.marks)} ${item.marks === 1 ? "mark" : "marks"})
+            <textarea class="written-question__answer" rows="4"></textarea>
+        </label>
+        <details class="written-question__guide">
+            <summary>Reveal marking guide</summary>
+            <p class="written-question__model">${escapeHtml(item.answer)}</p>
+            <div class="question__references">${referenceLinks(item.references, item.referenceLabel)}</div>
+        </details>
+    `;
+    return card;
+  }
   function referenceLinks(references, prefix = "Review source") {
     return (references || []).map((reference) => {
       if (!reference?.file || !reference?.label) return "";
@@ -370,7 +389,7 @@
     state.quiz.sections.forEach((sec) => {
       if (sec.items && Array.isArray(sec.items)) {
         sec.items.forEach((item) => {
-          if (item.question && item.answer) {
+          if ("options" in item && item.question && item.answer) {
             state.keyMap[item.id] = {
               answer: item.answer,
               explanation: item.explanation || "",
@@ -440,6 +459,7 @@
     const questionNumbers = /* @__PURE__ */ new Map();
     state.quiz?.sections.forEach((sec) => {
       const secEl = document.createElement("section");
+      let writtenNumber = 0;
       secEl.id = sec.id;
       secEl.className = "quiz-section";
       secEl.dataset.sectionId = sec.id;
@@ -475,6 +495,8 @@
             scEl.id = item.id || "";
             scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
             secEl.appendChild(scEl);
+          } else if ("marks" in item) {
+            secEl.appendChild(renderWrittenQuestion(item, ++writtenNumber));
           } else if (item.question) {
             const subject = sec.subject || "SQL";
             const questionNumber = (questionNumbers.get(subject) ?? 0) + 1;
@@ -494,7 +516,9 @@
   }
   function applyConceptFilter() {
     testPrompt.hidden = state.activeConcept !== "";
-    btnJumpNext.toggleAttribute("disabled", state.activeConcept === "");
+    const selectedSection = state.quiz?.sections.find((section) => section.id === state.activeConcept);
+    const writtenOnly = selectedSection?.items?.some((item) => "marks" in item) && !selectedSection.items.some((item) => "options" in item);
+    btnJumpNext.toggleAttribute("disabled", state.activeConcept === "" || Boolean(writtenOnly));
     btnRestart.toggleAttribute("disabled", state.activeConcept === "");
     const secBlocks = document.querySelectorAll(".quiz-section");
     secBlocks.forEach((sec) => {
@@ -627,7 +651,10 @@
     });
     const pct = total > 0 ? Math.round(answered / total * 100) : 0;
     const accPct = answered > 0 ? Math.round(correct / answered * 100) : 0;
-    hudAnswered.textContent = `${answered} / ${total}`;
+    const writtenOnly = total === 0 && quizContent.querySelector(".quiz-section:not([hidden]) .written-question");
+    hudAnswered.textContent = writtenOnly ? "Self-assessed" : `${answered} / ${total}`;
+    hudCorrect.hidden = Boolean(writtenOnly);
+    hudAccuracy.hidden = Boolean(writtenOnly);
     hudCorrect.textContent = `${correct} correct`;
     hudAccuracy.textContent = `${accPct}%`;
     hudProgressFill.style.width = `${pct}%`;
@@ -656,7 +683,7 @@
       let secTotal = 0;
       let secCorrect = 0;
       sec.items?.forEach((it) => {
-        if (it.question) {
+        if ("options" in it && it.question) {
           secTotal++;
           if (state.userAnswers[it.id]?.isCorrect) secCorrect++;
         }

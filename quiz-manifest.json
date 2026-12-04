@@ -13,6 +13,8 @@
     { "file": "quizzes/SQL/07-exam-mix-02.json", "subject": "SQL" },
     { "file": "quizzes/SQL/08-exam-mix-03.json", "subject": "SQL" },
     { "file": "quizzes/OS/01-virtualization.json", "subject": "Operating System" },
-    { "file": "quizzes/OS/02-process-communication.json", "subject": "Operating System" }
+    { "file": "quizzes/OS/02-process-communication.json", "subject": "Operating System" },
+    { "file": "quizzes/OS/01-virtualization-subjective.json", "subject": "Operating System" },
+    { "file": "quizzes/OS/02-process-communication-subjective.json", "subject": "Operating System" }
   ]
 }

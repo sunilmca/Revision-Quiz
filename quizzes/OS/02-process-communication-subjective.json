@@ -1,0 +1,177 @@
+{
+  "id": "os-sec-2-subjective",
+  "code": "2",
+  "title": "2. Process Communication — Subjective practice",
+  "description": "Written questions with indicative marking guidance.",
+  "references": [
+    {
+      "label": "Process Communication lecture",
+      "file": "reference/OS/8- Process Communication sep26.pdf"
+    },
+    {
+      "label": "Tutorial 5: Process Communication",
+      "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "os-ipc-s1",
+      "question": "Compare shared memory and message passing in terms of mechanism, speed and synchronization.",
+      "marks": 6,
+      "answer": "Shared memory uses a common region (1); message passing uses send/receive (1); shared memory generally faster after setup (1); message passing typically involves kernel intervention (1); shared memory requires coordinated access (1); message passing avoids direct shared-memory coordination, although blocking and application ordering still matter (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Interprocess Communication (IPC) — PDF p. 7",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 7
+        },
+        {
+          "label": "Shared-Memory — PDF p. 9",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 9
+        },
+        {
+          "label": "Message Passing — PDF p. 27",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 27
+        },
+        {
+          "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 59
+        },
+        {
+          "label": "Tutorial 5, question 1 — PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "os-ipc-s2",
+      "question": "Explain the main factor to consider when processes communicate using shared memory. Use a producer-consumer example.",
+      "marks": 4,
+      "answer": "Synchronization (1); producer writes before consumer reads (1); consumer avoids missing/stale data (1); concurrent producers must avoid conflicting updates (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory — PDF p. 10",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 10
+        },
+        {
+          "label": "Shared-Memory — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Tutorial 5, question 2 — PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "os-ipc-s3",
+      "question": "Explain the requirement for synchronous message passing from the sender and receiver perspectives.",
+      "marks": 4,
+      "answer": "Sender sends and waits (1); cannot continue sending until receipt (1); receiver must receive/accept the message (1); sender can continue after receipt/confirmation in lecture example (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Synchronous vs. Asynchronous — PDF p. 46",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 46
+        },
+        {
+          "label": "Synchronous — PDF p. 49",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 49
+        },
+        {
+          "label": "Synchronous — PDF p. 52",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 52
+        },
+        {
+          "label": "Synchronous — PDF p. 53",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 53
+        },
+        {
+          "label": "Tutorial 5, question 3 — PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "os-ipc-s4",
+      "question": "Explain race condition using the printer spooler example.",
+      "marks": 4,
+      "answer": "Concurrent access to shared resource (1); outcome depends on ordering (1); two processes select same slot (1); one request may overwrite the other (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Race Condition — PDF p. 19",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 19
+        },
+        {
+          "label": "Race Condition in Shared-Memory — PDF p. 23",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 23
+        },
+        {
+          "label": "Tutorial 5, question 4 — PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "os-ipc-s5",
+      "question": "Differentiate direct and indirect message passing. Include addressing and link properties.",
+      "marks": 4,
+      "answer": "Direct explicitly names partner (1), one link per pair (1); indirect uses common mailbox ID (1), may associate multiple processes or multiple links per pair (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Direct Communication — PDF p. 35",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 35
+        },
+        {
+          "label": "Indirect Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        }
+      ]
+    },
+    {
+      "id": "os-ipc-s6",
+      "question": "Compare fixed-size and variable-size messages from the programmer and system implementation perspectives.",
+      "marks": 4,
+      "answer": "Fixed: easier system (1), harder programmer due to splitting (1). Variable: harder system (1), easier programmer (1).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Message Passing — PDF p. 28",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 28
+        },
+        {
+          "label": "Example — PDF p. 30",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 30
+        },
+        {
+          "label": "Example — PDF p. 32",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}

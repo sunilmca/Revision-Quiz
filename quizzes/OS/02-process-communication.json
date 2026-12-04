@@ -16,181 +16,933 @@
   "items": [
     {
       "id": "os-ipc-q1",
-      "question": "What is the main purpose of inter-process communication (IPC)?",
+      "question": "Which processes need IPC according to the lecture?",
       "options": [
-        { "key": "A", "text": "To let processes exchange data and coordinate their activities" },
-        { "key": "B", "text": "To combine every process into one process" },
-        { "key": "C", "text": "To prevent processes from using memory" },
-        { "key": "D", "text": "To replace the operating system scheduler" }
+        {
+          "key": "A",
+          "text": "Cooperating processes that can affect one another"
+        },
+        {
+          "key": "B",
+          "text": "Only processes running on different computers"
+        },
+        {
+          "key": "C",
+          "text": "Only processes in the terminated state"
+        },
+        {
+          "key": "D",
+          "text": "Independent processes that cannot affect one another"
+        }
       ],
       "answer": "A",
-      "explanation": "IPC provides mechanisms that allow independent processes to communicate and coordinate their work.",
-      "references": [{ "label": "IPC overview", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "explanation": "IPC lets cooperating processes exchange information and coordinate activity.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Introduction — PDF p. 2",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 2
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q2",
-      "question": "Which pair names the two common IPC models?",
+      "question": "Which pair names the two IPC models in the lecture?",
       "options": [
-        { "key": "A", "text": "Shared memory and message passing" },
-        { "key": "B", "text": "Paging and segmentation" },
-        { "key": "C", "text": "Compilation and linking" },
-        { "key": "D", "text": "Scheduling and dispatching" }
+        {
+          "key": "A",
+          "text": "Long-term and short-term scheduling"
+        },
+        {
+          "key": "B",
+          "text": "Direct communication and shared memory only"
+        },
+        {
+          "key": "C",
+          "text": "Synchronous and asynchronous scheduling"
+        },
+        {
+          "key": "D",
+          "text": "Shared memory and message passing"
+        }
       ],
-      "answer": "A",
-      "explanation": "Processes commonly communicate by sharing a memory region or by exchanging messages through an operating-system mechanism.",
-      "references": [{ "label": "IPC models", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "D",
+      "explanation": "Shared memory and message passing are the two models.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Interprocess Communication (IPC) — PDF p. 7",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 7
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q3",
-      "question": "In the shared-memory model, how do cooperating processes exchange data?",
+      "question": "Several users access the same file. Which reason for IPC does this illustrate?",
       "options": [
-        { "key": "A", "text": "They read and write a memory region made available to both processes" },
-        { "key": "B", "text": "They each keep separate copies that can never be updated" },
-        { "key": "C", "text": "They communicate only by restarting the computer" },
-        { "key": "D", "text": "They send all data through the CPU scheduler's ready queue" }
+        {
+          "key": "A",
+          "text": "Information sharing"
+        },
+        {
+          "key": "B",
+          "text": "Computation speedup"
+        },
+        {
+          "key": "C",
+          "text": "Convenience"
+        },
+        {
+          "key": "D",
+          "text": "Modularity"
+        }
       ],
       "answer": "A",
-      "explanation": "The processes communicate through a shared region. They must coordinate access so simultaneous operations do not corrupt the shared data.",
-      "references": [{ "label": "Shared-memory IPC", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "explanation": "Multiple users or processes may need the same information.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 4
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q4",
-      "question": "What is a key synchronization responsibility when processes use shared memory?",
+      "question": "A task is split into subtasks executed concurrently to finish faster. Which reason for IPC is illustrated?",
       "options": [
-        { "key": "A", "text": "Coordinate access to shared data and critical sections" },
-        { "key": "B", "text": "Ensure each process uses a different programming language" },
-        { "key": "C", "text": "Disable all process switching" },
-        { "key": "D", "text": "Copy the entire operating system into the shared region" }
+        {
+          "key": "A",
+          "text": "Convenience"
+        },
+        {
+          "key": "B",
+          "text": "Information sharing only"
+        },
+        {
+          "key": "C",
+          "text": "Modularity only"
+        },
+        {
+          "key": "D",
+          "text": "Computation speedup"
+        }
       ],
-      "answer": "A",
-      "explanation": "Shared data can be accessed concurrently, so synchronization is needed to protect critical sections and preserve correct results.",
-      "references": [{ "label": "Shared memory and synchronization", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "D",
+      "explanation": "Dividing computation into concurrent subtasks can improve speed.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 4
+        },
+        {
+          "label": "Computation Speedup — PDF p. 5",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 5
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-ipc-q5",
-      "question": "How does message-passing IPC transfer information between processes?",
+      "question": "A system divides its functions into separate cooperating processes. Which IPC motivation is most directly illustrated?",
       "options": [
-        { "key": "A", "text": "Through send and receive operations on messages" },
-        { "key": "B", "text": "By allowing both processes to overwrite each other's code" },
-        { "key": "C", "text": "By placing the message only in the CPU cache with no recipient" },
-        { "key": "D", "text": "By converting the processes into threads automatically" }
+        {
+          "key": "A",
+          "text": "Computation speedup"
+        },
+        {
+          "key": "B",
+          "text": "Buffering"
+        },
+        {
+          "key": "C",
+          "text": "Modularity"
+        },
+        {
+          "key": "D",
+          "text": "Information sharing"
+        }
       ],
-      "answer": "A",
-      "explanation": "In message passing, processes exchange data using communication operations such as send and receive, often mediated by the operating system.",
-      "references": [{ "label": "Message-passing IPC", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "C",
+      "explanation": "Modularity divides system functions into separate processes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 4
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q6",
-      "question": "Which statement describes an advantage of message passing compared with directly sharing a memory region?",
+      "question": "A user edits a document while another process prints it. Which IPC motivation is illustrated in the lecture?",
       "options": [
-        { "key": "A", "text": "Processes can communicate without managing the same shared address space" },
-        { "key": "B", "text": "It guarantees messages can never be delayed" },
-        { "key": "C", "text": "It removes the need for the receiving process" },
-        { "key": "D", "text": "It always transfers data faster than shared memory" }
+        {
+          "key": "A",
+          "text": "Modularity only"
+        },
+        {
+          "key": "B",
+          "text": "Convenience"
+        },
+        {
+          "key": "C",
+          "text": "Computation speedup only"
+        },
+        {
+          "key": "D",
+          "text": "Direct addressing"
+        }
       ],
-      "answer": "A",
-      "explanation": "Message passing provides a communication interface without requiring both processes to access the same shared memory region. Its performance depends on the implementation and workload.",
-      "references": [{ "label": "Message passing and shared memory", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "B",
+      "explanation": "Convenience allows a user to work on multiple tasks at the same time.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 4
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q7",
-      "question": "What is a race condition?",
+      "question": "How do processes exchange data using shared memory after the region is established?",
       "options": [
-        { "key": "A", "text": "A result that depends on the timing or interleaving of concurrent operations on shared data" },
-        { "key": "B", "text": "A condition where the CPU clock runs at two speeds" },
-        { "key": "C", "text": "A rule that processes must finish in alphabetical order" },
-        { "key": "D", "text": "A message that has no sender" }
+        {
+          "key": "A",
+          "text": "Read and write the shared memory region"
+        },
+        {
+          "key": "B",
+          "text": "Create a new process for each item"
+        },
+        {
+          "key": "C",
+          "text": "Send every item through a kernel mailbox"
+        },
+        {
+          "key": "D",
+          "text": "Copy each item into the ready queue"
+        }
       ],
       "answer": "A",
-      "explanation": "A race condition occurs when concurrent accesses to shared state make the outcome depend on their execution order, potentially producing incorrect results.",
-      "references": [{ "label": "Race conditions", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "explanation": "The kernel helps establish the region; processes then exchange data by reading and writing it.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory — PDF p. 9",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 9
+        },
+        {
+          "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 59
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q8",
-      "question": "Which code region should be protected to prevent conflicting concurrent updates to shared data?",
+      "question": "What is the main concern when cooperating processes use shared memory?",
       "options": [
-        { "key": "A", "text": "The critical section" },
-        { "key": "B", "text": "The bootstrap loader" },
-        { "key": "C", "text": "The command prompt" },
-        { "key": "D", "text": "The source-code comment" }
+        {
+          "key": "A",
+          "text": "Using fixed-size messages"
+        },
+        {
+          "key": "B",
+          "text": "Creating a mailbox for every read"
+        },
+        {
+          "key": "C",
+          "text": "Ensuring all processes have the same PID"
+        },
+        {
+          "key": "D",
+          "text": "Synchronizing access to shared data"
+        }
       ],
-      "answer": "A",
-      "explanation": "A critical section is code that accesses shared data or resources and therefore needs controlled access when processes or threads execute concurrently.",
-      "references": [{ "label": "Critical sections", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "D",
+      "explanation": "Synchronization ensures correct ordering and avoids conflicting updates.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-ipc-q9",
-      "question": "What does mutual exclusion ensure for a protected critical section?",
+      "question": "A consumer reads a shared buffer before the producer writes new data. What is the problem?",
       "options": [
-        { "key": "A", "text": "At most one process at a time enters the protected section" },
-        { "key": "B", "text": "Every process enters the section simultaneously" },
-        { "key": "C", "text": "A process can never leave the section" },
-        { "key": "D", "text": "The section is executed only during system startup" }
+        {
+          "key": "A",
+          "text": "The producer must be a different operating system"
+        },
+        {
+          "key": "B",
+          "text": "The consumer may read missing or outdated data because operations are not synchronized"
+        },
+        {
+          "key": "C",
+          "text": "The consumer must always have higher CPU priority"
+        },
+        {
+          "key": "D",
+          "text": "The shared memory automatically becomes a mailbox"
+        }
       ],
-      "answer": "A",
-      "explanation": "Mutual exclusion prevents concurrent entry to a critical section, protecting shared state from overlapping updates.",
-      "references": [{ "label": "Mutual exclusion", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "B",
+      "explanation": "The producer must make the data available before it is consumed.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory — PDF p. 14",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 14
+        },
+        {
+          "label": "Shared-Memory — PDF p. 15",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 15
+        },
+        {
+          "label": "Shared-Memory — PDF p. 16",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 16
+        },
+        {
+          "label": "Shared-Memory — PDF p. 17",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 17
+        },
+        {
+          "label": "Shared-Memory — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-ipc-q10",
-      "question": "In the producer-consumer problem, what does the producer do?",
+      "question": "Two processes simultaneously select the same free printer spooler slot. What can happen?",
       "options": [
-        { "key": "A", "text": "Creates items and places them in a shared buffer" },
-        { "key": "B", "text": "Removes items from the buffer for processing" },
-        { "key": "C", "text": "Schedules the consumer on the CPU" },
-        { "key": "D", "text": "Deletes the buffer after each item is created" }
+        {
+          "key": "A",
+          "text": "The processes automatically switch to message passing"
+        },
+        {
+          "key": "B",
+          "text": "A race condition may cause one print request to overwrite the other"
+        },
+        {
+          "key": "C",
+          "text": "Both requests necessarily get unique slots"
+        },
+        {
+          "key": "D",
+          "text": "The printer always processes both requests atomically"
+        }
       ],
-      "answer": "A",
-      "explanation": "The producer generates data and inserts it into the buffer; the consumer removes data from that buffer.",
-      "references": [{ "label": "Producer-consumer problem", "file": "reference/OS/8- Process Communication sep26.pdf" }]
+      "answer": "B",
+      "explanation": "Without coordination, both can select the same slot and interfere with each other.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Race Condition in Shared-Memory — PDF p. 20",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 20
+        },
+        {
+          "label": "Race Condition in Shared-Memory — PDF p. 23",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "challenging"
     },
     {
       "id": "os-ipc-q11",
-      "question": "For a bounded buffer, when must a producer wait before adding another item?",
+      "question": "What best defines a race condition in the shared-memory examples?",
       "options": [
-        { "key": "A", "text": "When the buffer is full" },
-        { "key": "B", "text": "Whenever the buffer is empty" },
-        { "key": "C", "text": "Only when the consumer is terminated" },
-        { "key": "D", "text": "When the buffer contains exactly one free slot" }
+        {
+          "key": "A",
+          "text": "Every process waits for its own private resource"
+        },
+        {
+          "key": "B",
+          "text": "A process sends a message to a mailbox"
+        },
+        {
+          "key": "C",
+          "text": "Two processes run concurrently without sharing resources"
+        },
+        {
+          "key": "D",
+          "text": "The outcome depends on the timing or order of concurrent access to a shared resource"
+        }
       ],
-      "answer": "A",
-      "explanation": "A producer cannot insert into a full bounded buffer. It must wait until the consumer removes an item and space becomes available.",
+      "answer": "D",
+      "explanation": "Conflicting concurrent accesses can cause data integrity problems.",
+      "referenceLabel": "Review source",
       "references": [
-        { "label": "Producer-consumer and bounded buffers", "file": "reference/OS/8- Process Communication sep26.pdf" },
-        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
-      ]
+        {
+          "label": "Shared-Memory — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Race Condition — PDF p. 19",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 19
+        },
+        {
+          "label": "Race Condition in Shared-Memory — PDF p. 23",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-ipc-q12",
-      "question": "For a bounded buffer, when must a consumer wait before removing an item?",
+      "question": "Which operations are provided by the message-passing facility?",
       "options": [
-        { "key": "A", "text": "When the buffer is empty" },
-        { "key": "B", "text": "When the buffer is full" },
-        { "key": "C", "text": "Whenever the producer is running" },
-        { "key": "D", "text": "When the buffer has more than one item" }
+        {
+          "key": "A",
+          "text": "send and receive"
+        },
+        {
+          "key": "B",
+          "text": "compile and load"
+        },
+        {
+          "key": "C",
+          "text": "read and write to a common memory region only"
+        },
+        {
+          "key": "D",
+          "text": "fork and terminate"
+        }
       ],
       "answer": "A",
-      "explanation": "A consumer cannot remove an item from an empty buffer. It waits until a producer adds an item.",
+      "explanation": "The lecture identifies send and receive as the two basic operations.",
+      "referenceLabel": "Review source",
       "references": [
-        { "label": "Producer-consumer and bounded buffers", "file": "reference/OS/8- Process Communication sep26.pdf" },
-        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
-      ]
+        {
+          "label": "Message Passing — PDF p. 27",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 27
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-ipc-q13",
-      "question": "What is the purpose of synchronization in the producer-consumer problem?",
+      "question": "What is the trade-off of fixed-size messages in the lecture?",
       "options": [
-        { "key": "A", "text": "To coordinate buffer access and ensure producers and consumers wait when the buffer is full or empty" },
-        { "key": "B", "text": "To ensure the producer always runs faster than the consumer" },
-        { "key": "C", "text": "To remove the need for a shared buffer" },
-        { "key": "D", "text": "To make every buffer operation occur without checking its state" }
+        {
+          "key": "A",
+          "text": "Fixed-size messages can only carry numbers"
+        },
+        {
+          "key": "B",
+          "text": "The programmer never needs to consider message size"
+        },
+        {
+          "key": "C",
+          "text": "Simpler system implementation, but programmers may need to split data"
+        },
+        {
+          "key": "D",
+          "text": "Harder system implementation, but no programmer work is required"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Fixed lengths simplify the system but may require programmer-side splitting.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Message Passing — PDF p. 28",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 28
+        },
+        {
+          "label": "Example — PDF p. 30",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 30
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q14",
+      "question": "A facility accepts exactly five characters per fixed-size message. How many messages are needed to send the 12-character text Good Morning, including its space?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four"
+        },
+        {
+          "key": "B",
+          "text": "Three"
+        },
+        {
+          "key": "C",
+          "text": "Two"
+        },
+        {
+          "key": "D",
+          "text": "One"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Split into Good , Morni, and ng (padding the final chunk if required).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Message Passing — PDF p. 28",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 28
+        },
+        {
+          "label": "Example — PDF p. 30",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 30
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-ipc-q15",
+      "question": "What information normally belongs in a message header rather than its body?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The receiving program source code"
+        },
+        {
+          "key": "B",
+          "text": "The shared memory contents only"
+        },
+        {
+          "key": "C",
+          "text": "The complete user message only"
+        },
+        {
+          "key": "D",
+          "text": "Destination, source and message length"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The header stores metadata; the body stores the information to transfer.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Example — PDF p. 29",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 29
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-ipc-q16",
+      "question": "Which issues must be considered when implementing a message-passing link?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Guest OS installation, hardware support and hypervisor type"
+        },
+        {
+          "key": "B",
+          "text": "Direct/indirect communication, synchronous/asynchronous communication, and buffering"
+        },
+        {
+          "key": "C",
+          "text": "Class loading, compilation and interpretation"
+        },
+        {
+          "key": "D",
+          "text": "CPU scheduling, paging and segmentation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The lecture lists these three message-passing implementation issues.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Message Passing Model — PDF p. 33",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 33
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q17",
+      "question": "In direct communication, how does a sender identify the receiver?",
+      "options": [
+        {
+          "key": "A",
+          "text": "By writing to an arbitrary shared address"
+        },
+        {
+          "key": "B",
+          "text": "By naming a CPU core"
+        },
+        {
+          "key": "C",
+          "text": "By explicitly naming the receiving process"
+        },
+        {
+          "key": "D",
+          "text": "By naming a shared mailbox only"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Direct communication explicitly names the partner process.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Direct and Indirect Communication — PDF p. 34",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 34
+        },
+        {
+          "label": "Direct Communication — PDF p. 35",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 35
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-ipc-q18",
+      "question": "Which property belongs to indirect communication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sender must explicitly name every receiving process"
+        },
+        {
+          "key": "B",
+          "text": "Processes communicate through a shared mailbox with a unique ID"
+        },
+        {
+          "key": "C",
+          "text": "The link can never be associated with more than two processes"
+        },
+        {
+          "key": "D",
+          "text": "Each pair must have exactly one link and no mailbox"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A common mailbox establishes the link and can be associated with multiple processes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Indirect Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        },
+        {
+          "label": "Indirect Communication — PDF p. 37",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 37
+        },
+        {
+          "label": "Indirect Communication — PDF p. 44",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 44
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q19",
+      "question": "What is the correct sequence for using an indirect communication mailbox?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Create mailbox → send/receive messages → destroy mailbox"
+        },
+        {
+          "key": "B",
+          "text": "Create mailbox → destroy mailbox → send message"
+        },
+        {
+          "key": "C",
+          "text": "Send message → destroy mailbox → create mailbox"
+        },
+        {
+          "key": "D",
+          "text": "Destroy mailbox → receive → create mailbox"
+        }
       ],
       "answer": "A",
-      "explanation": "Synchronization protects shared buffer operations and coordinates availability: producers wait for free space, while consumers wait for available items.",
+      "explanation": "The lecture specifies creation, communication and destruction.",
+      "referenceLabel": "Review source",
       "references": [
-        { "label": "Producer-consumer synchronization", "file": "reference/OS/8- Process Communication sep26.pdf" },
-        { "label": "Tutorial 5", "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf" }
-      ]
+        {
+          "label": "Indirect Communication — PDF p. 37",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 37
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-ipc-q20",
+      "question": "P and Q both use mailbox A, and Q also uses mailbox B with R. Which claim is consistent with the lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All communication must be direct because there are three processes"
+        },
+        {
+          "key": "B",
+          "text": "Every process is restricted to one mailbox"
+        },
+        {
+          "key": "C",
+          "text": "Indirect links may involve multiple processes and a pair may share several links"
+        },
+        {
+          "key": "D",
+          "text": "Each mailbox can contain messages from only one fixed sender"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Indirect communication supports flexible links through common mailboxes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Indirect Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        },
+        {
+          "label": "Indirect Communication — PDF p. 41",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 41
+        },
+        {
+          "label": "Indirect Communication — PDF p. 44",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 44
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-ipc-q21",
+      "question": "A sender must wait until its message is received before continuing. Which communication mode is illustrated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Synchronous"
+        },
+        {
+          "key": "B",
+          "text": "Shared-memory polling only"
+        },
+        {
+          "key": "C",
+          "text": "Asynchronous"
+        },
+        {
+          "key": "D",
+          "text": "Indirect communication necessarily"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Synchronous communication requires the sender to wait for receipt as described in the lecture.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Synchronous vs. Asynchronous — PDF p. 46",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 46
+        },
+        {
+          "label": "Synchronous — PDF p. 49",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 49
+        },
+        {
+          "label": "Synchronous — PDF p. 53",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 53
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q22",
+      "question": "A sender places messages in a temporary queue and continues working without waiting for the receiver. Which mode is illustrated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asynchronous message passing"
+        },
+        {
+          "key": "B",
+          "text": "Direct shared-memory access"
+        },
+        {
+          "key": "C",
+          "text": "Synchronous message passing"
+        },
+        {
+          "key": "D",
+          "text": "Type 1 virtualization"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Asynchronous sending can continue without waiting, using a buffer in the lecture example.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Synchronous vs. Asynchronous — PDF p. 46",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 46
+        },
+        {
+          "label": "Asynchronous — PDF p. 54",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 54
+        },
+        {
+          "label": "Asynchronous — PDF p. 58",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 58
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q23",
+      "question": "What is the purpose of a buffer in the asynchronous message-passing example?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Execute the receiving process instructions"
+        },
+        {
+          "key": "B",
+          "text": "Guarantee that the receiver has already read each message"
+        },
+        {
+          "key": "C",
+          "text": "Temporarily hold messages until they can be received"
+        },
+        {
+          "key": "D",
+          "text": "Replace the sender process"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Messages reside in a temporary queue before delivery or consumption.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Asynchronous — PDF p. 54",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 54
+        },
+        {
+          "label": "Asynchronous — PDF p. 58",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 58
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-ipc-q24",
+      "question": "Why is shared memory generally faster for exchanging data within the same system, according to the lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Message passing cannot operate within one computer"
+        },
+        {
+          "key": "B",
+          "text": "Shared memory never requires synchronization"
+        },
+        {
+          "key": "C",
+          "text": "After setup, data exchange does not require kernel assistance each time"
+        },
+        {
+          "key": "D",
+          "text": "Shared memory never requires a system call at any stage"
+        }
+      ],
+      "answer": "C",
+      "explanation": "System calls establish shared memory, then processes access the shared region directly.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 59
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-ipc-q25",
+      "question": "Two processes on different computers need to exchange small amounts of data. Which model does the lecture identify as easier to implement for this case?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direct access to the other computer’s private memory"
+        },
+        {
+          "key": "B",
+          "text": "Producer-consumer shared buffer only"
+        },
+        {
+          "key": "C",
+          "text": "Shared memory"
+        },
+        {
+          "key": "D",
+          "text": "Message passing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The comparison slide identifies message passing as easier for inter-computer communication and useful for smaller data exchanges.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 59
+        }
+      ],
+      "difficulty": "medium"
     }
   ]
 }

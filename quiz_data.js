@@ -3064,393 +3064,885 @@ window.DEFAULT_QUIZ_DATA = {
       "items": [
         {
           "id": "os-virt-q1",
-          "question": "What is the main purpose of virtualization?",
+          "question": "What is the main idea of hardware virtualization?",
           "options": [
             {
               "key": "A",
-              "text": "To make one physical computer behave as multiple isolated computing environments"
+              "text": "Abstract one physical computer into multiple execution environments"
             },
             {
               "key": "B",
-              "text": "To ensure every program runs directly on separate physical hardware"
+              "text": "Install several applications in one operating system"
             },
             {
               "key": "C",
-              "text": "To remove the need for an operating system"
+              "text": "Divide a program into multiple threads"
             },
             {
               "key": "D",
-              "text": "To convert all application files into hardware devices"
+              "text": "Store several OS installers without running them"
             }
           ],
           "answer": "A",
-          "explanation": "Virtualization abstracts computing resources so one physical host can support multiple isolated virtual environments.",
+          "explanation": "Each virtual environment appears to have its own hardware and can run a guest OS.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Virtualization overview",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q2",
-          "question": "Which component creates and manages virtual machines on a host?",
+          "question": "Which component abstracts physical hardware to create virtual machines?",
           "options": [
             {
               "key": "A",
-              "text": "A compiler"
+              "text": "Class loader"
             },
             {
               "key": "B",
-              "text": "A hypervisor"
+              "text": "Guest operating system"
             },
             {
               "key": "C",
-              "text": "A text editor"
+              "text": "Java compiler"
             },
             {
               "key": "D",
-              "text": "A file system"
+              "text": "Hypervisor"
             }
           ],
-          "answer": "B",
-          "explanation": "A hypervisor, also called a virtual machine monitor, allocates and manages the resources used by virtual machines.",
+          "answer": "D",
+          "explanation": "The hypervisor provides virtual hardware and manages virtual machines.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hypervisors",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 8",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 8
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q3",
-          "question": "Where does a Type 1 hypervisor run?",
+          "question": "Which description identifies a virtual machine rather than a guest OS?",
           "options": [
             {
               "key": "A",
-              "text": "As an application inside a host operating system only"
+              "text": "The operating system installed inside that environment"
             },
             {
               "key": "B",
-              "text": "Directly on the physical hardware"
+              "text": "The application used to manage the server"
             },
             {
               "key": "C",
-              "text": "Inside each guest application"
+              "text": "A virtual computing environment in which an OS can run"
             },
             {
               "key": "D",
-              "text": "Only inside a web browser"
+              "text": "The physical server hosting the environment"
             }
           ],
-          "answer": "B",
-          "explanation": "A Type 1, or bare-metal, hypervisor runs directly on the host hardware and manages guest operating systems above it.",
+          "answer": "C",
+          "explanation": "A VM is the environment; a guest OS is the operating system running inside it.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Type 1 and Type 2 hypervisors",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 8",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 8
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 — PDF p. 14",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 14
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q4",
-          "question": "What is a defining feature of a Type 2 hypervisor?",
+          "question": "A company moves its separate web and database servers into VMs on one physical server. Which benefit is illustrated?",
           "options": [
             {
               "key": "A",
-              "text": "It runs as software on top of a host operating system"
+              "text": "Application portability"
             },
             {
               "key": "B",
-              "text": "It replaces the computer's processor"
+              "text": "Server consolidation"
             },
             {
               "key": "C",
-              "text": "It runs only inside a guest operating system"
+              "text": "Rapid porting only"
             },
             {
               "key": "D",
-              "text": "It cannot host virtual machines"
-            }
-          ],
-          "answer": "A",
-          "explanation": "A Type 2, or hosted, hypervisor is installed as an application or service within a conventional host operating system.",
-          "references": [
-            {
-              "label": "Type 1 and Type 2 hypervisors",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
-            }
-          ]
-        },
-        {
-          "id": "os-virt-q5",
-          "question": "Which stack best describes a Type 1 hypervisor system?",
-          "options": [
-            {
-              "key": "A",
-              "text": "Hardware → hypervisor → guest operating systems"
-            },
-            {
-              "key": "B",
-              "text": "Hardware → guest applications → hypervisor"
-            },
-            {
-              "key": "C",
-              "text": "Guest operating system → hardware → host operating system"
-            },
-            {
-              "key": "D",
-              "text": "Hardware → host operating system → hosted hypervisor → guest operating systems"
-            }
-          ],
-          "answer": "A",
-          "explanation": "A Type 1 hypervisor sits directly above the physical hardware, with guest operating systems running above the hypervisor.",
-          "references": [
-            {
-              "label": "Type 1 hypervisor architecture",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
-            }
-          ]
-        },
-        {
-          "id": "os-virt-q6",
-          "question": "Which stack best describes a Type 2 hypervisor system?",
-          "options": [
-            {
-              "key": "A",
-              "text": "Hardware → hypervisor → host operating system → guest operating system"
-            },
-            {
-              "key": "B",
-              "text": "Hardware → host operating system → hosted hypervisor → guest operating system"
-            },
-            {
-              "key": "C",
-              "text": "Hardware → guest operating system → host operating system → hypervisor"
-            },
-            {
-              "key": "D",
-              "text": "Hypervisor → hardware → host operating system → guest operating system"
+              "text": "Operating system research"
             }
           ],
           "answer": "B",
-          "explanation": "A Type 2 hypervisor depends on the host operating system and runs above it, while guest operating systems run inside the virtual machines.",
+          "explanation": "Server consolidation combines services previously hosted on separate physical computers.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Type 2 hypervisor architecture",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
+            },
+            {
+              "label": "[2] Infx, “Virtulisation”, 2013. (http://www.infx.co.nz/services/virtualisation/) — PDF p. 6",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 6
             }
-          ]
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q5",
+          "question": "A developer tests the same application on Ubuntu and Windows VMs. Which benefit is most directly illustrated?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Hardware driver development"
+            },
+            {
+              "key": "B",
+              "text": "Server consolidation"
+            },
+            {
+              "key": "C",
+              "text": "Rapid porting and testing"
+            },
+            {
+              "key": "D",
+              "text": "Bytecode interpretation"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Virtual machines provide different environments for testing software.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q6",
+          "question": "An experimental guest OS crashes while another VM is running. Assuming the hypervisor and hardware remain healthy, what should normally happen?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The other VM continues running"
+            },
+            {
+              "key": "B",
+              "text": "All guest OSs must restart"
+            },
+            {
+              "key": "C",
+              "text": "The other VM becomes the host OS"
+            },
+            {
+              "key": "D",
+              "text": "The hypervisor must reinstall the other VM"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Isolation normally confines a guest failure to that guest.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
+            },
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-virt-q7",
-          "question": "What does a guest operating system mean in a virtual machine setup?",
+          "question": "Why is virtualization useful for operating system research?",
           "options": [
             {
               "key": "A",
-              "text": "The operating system installed inside a virtual machine"
+              "text": "Research applications cannot modify their guest OS"
             },
             {
               "key": "B",
-              "text": "The firmware that starts the physical host"
+              "text": "All experiments must use the same guest OS"
             },
             {
               "key": "C",
-              "text": "The hypervisor's configuration file"
+              "text": "Researchers can test experimental operating systems in separate environments"
             },
             {
               "key": "D",
-              "text": "The operating system used only to create backups"
+              "text": "Researchers no longer need an operating system"
             }
           ],
-          "answer": "A",
-          "explanation": "The guest operating system runs within the virtual machine and uses virtual hardware presented by the virtualization layer.",
+          "answer": "C",
+          "explanation": "Virtual machines provide an isolated platform for OS experiments.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Virtual machines",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q8",
-          "question": "How does hardware-assisted virtualization differ from software-only virtualization?",
+          "question": "Which bottom-to-top architecture describes a Type 1 hypervisor?",
           "options": [
             {
               "key": "A",
-              "text": "It uses processor or platform features designed to support virtualization"
+              "text": "Hardware → hypervisor → guest OS"
             },
             {
               "key": "B",
-              "text": "It requires every guest instruction to be interpreted by a spreadsheet"
+              "text": "Hardware → host OS → hypervisor → guest OS"
             },
             {
               "key": "C",
-              "text": "It removes the hypervisor from the system"
+              "text": "Hardware → guest OS → hypervisor"
             },
             {
               "key": "D",
-              "text": "It makes virtual machines share one guest operating system"
+              "text": "Hardware → JVM → guest OS"
             }
           ],
           "answer": "A",
-          "explanation": "Hardware-assisted virtualization uses CPU or chipset support to help the hypervisor run and isolate virtual machines. Software-only approaches rely more heavily on software techniques.",
+          "explanation": "A bare-metal or native hypervisor runs directly on hardware.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware and software virtualization",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q9",
-          "question": "Which statement best describes software virtualization?",
+          "question": "A Windows laptop runs VirtualBox with Ubuntu installed inside a VM. Which layer order is correct from bottom to top?",
           "options": [
             {
               "key": "A",
-              "text": "Software creates or emulates a virtual computing environment without relying solely on dedicated virtualization hardware support"
+              "text": "Hardware → Windows → Ubuntu → VirtualBox"
             },
             {
               "key": "B",
-              "text": "The physical processor is replaced by a software file"
+              "text": "Hardware → Windows → VirtualBox → Ubuntu"
             },
             {
               "key": "C",
-              "text": "The host computer no longer needs memory"
+              "text": "Hardware → Ubuntu → VirtualBox → Windows"
             },
             {
               "key": "D",
-              "text": "Each application must have its own physical computer"
+              "text": "Hardware → VirtualBox → Windows → Ubuntu"
             }
           ],
-          "answer": "A",
-          "explanation": "Software virtualization uses software mechanisms to abstract or emulate computing resources and provide a virtual environment.",
+          "answer": "B",
+          "explanation": "Windows is the host OS, VirtualBox is the Type 2 hypervisor, and Ubuntu is the guest OS.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware and software virtualization",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization: Type 2 — PDF p. 18",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 18
+            },
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-virt-q10",
-          "question": "Which is a practical benefit of running several virtual machines on one physical host?",
+          "question": "Which pair consists entirely of Type 1 hypervisors according to the lecture?",
           "options": [
             {
               "key": "A",
-              "text": "Improved consolidation and utilization of the host's resources"
+              "text": "VMware ESXi and Microsoft Hyper-V"
             },
             {
               "key": "B",
-              "text": "A guarantee that software can never fail"
+              "text": "VMware Fusion and Windows Virtual PC"
             },
             {
               "key": "C",
-              "text": "Removal of all operating-system security boundaries"
+              "text": "VirtualBox and Microsoft Hyper-V"
             },
             {
               "key": "D",
-              "text": "Unlimited processing power for every guest"
+              "text": "VMware Workstation and VMware ESXi"
             }
           ],
           "answer": "A",
-          "explanation": "Consolidation lets multiple virtual systems share a physical machine, which can improve resource utilization. The resources are still finite and must be allocated.",
+          "explanation": "The lecture lists ESXi, KVM and Hyper-V as Type 1 products.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Virtualization benefits",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Types of Hypervisors — PDF p. 9",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 9
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q11",
-          "question": "What is the Java Virtual Machine (JVM)?",
+          "question": "Which pair consists entirely of Type 2 hypervisors according to the lecture?",
           "options": [
             {
               "key": "A",
-              "text": "A software runtime that executes Java bytecode"
+              "text": "KVM and VMware Fusion"
             },
             {
               "key": "B",
-              "text": "A Type 1 hypervisor that runs guest operating systems"
+              "text": "Microsoft Hyper-V and Windows Virtual PC"
             },
             {
               "key": "C",
-              "text": "A physical processor installed in every computer"
+              "text": "VMware ESXi and VirtualBox"
             },
             {
               "key": "D",
-              "text": "A file system used to store Java source code"
+              "text": "Oracle VM VirtualBox and VMware Workstation Pro"
             }
           ],
-          "answer": "A",
-          "explanation": "The JVM provides a virtual execution environment for Java bytecode. It is a software virtual machine, distinct from a system virtual machine that emulates a full computer for a guest operating system.",
+          "answer": "D",
+          "explanation": "VirtualBox, Workstation Pro/Fusion and Windows Virtual PC are listed as Type 2.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "JVM and software virtual machines",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Types of Hypervisors — PDF p. 9",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 9
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-virt-q12",
-          "question": "Why can the same Java bytecode run on different operating systems when a suitable JVM is available?",
+          "question": "An administrator uses a separate Windows PC to manage a server running ESXi directly on hardware. How is the server classified?",
           "options": [
             {
               "key": "A",
-              "text": "Each platform's JVM provides a compatible runtime for the bytecode"
+              "text": "Software virtualization; ESXi is a software product"
             },
             {
               "key": "B",
-              "text": "The bytecode changes the computer's physical processor"
+              "text": "Type 2; Windows is used for management"
             },
             {
               "key": "C",
-              "text": "Java programs bypass the operating system and hardware"
+              "text": "Type 1; the separate management PC is not its host OS"
             },
             {
               "key": "D",
-              "text": "The JVM converts every Java program into a Type 1 hypervisor"
+              "text": "Type 2; all remotely managed VMs are hosted"
             }
           ],
-          "answer": "A",
-          "explanation": "Java bytecode targets the JVM instruction environment. A JVM implementation for each platform handles execution on that platform, supporting portability.",
+          "answer": "C",
+          "explanation": "The management client does not change the server architecture.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "JVM and platform independence",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 — PDF p. 13",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 13
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 — PDF p. 14",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 14
             }
-          ]
+          ],
+          "difficulty": "challenging"
         },
         {
           "id": "os-virt-q13",
-          "question": "Which comparison between a system virtual machine and the JVM is accurate?",
+          "question": "Why is Type 1 generally more efficient than Type 2 in the lecture comparison?",
           "options": [
             {
               "key": "A",
-              "text": "A system VM provides virtual hardware for a guest OS; the JVM provides a runtime for bytecode"
+              "text": "It never shares CPU resources between guests"
             },
             {
               "key": "B",
-              "text": "A system VM runs Java bytecode only; the JVM hosts complete guest operating systems"
+              "text": "It does not depend on an additional conventional host OS layer"
             },
             {
               "key": "C",
-              "text": "Both are physical computers that require separate processors"
+              "text": "It runs applications without any guest OS"
             },
             {
               "key": "D",
-              "text": "Neither uses software abstraction"
+              "text": "It does not require hardware support"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Type 1 runs directly on physical hardware, whereas Type 2 depends on the host OS. Actual performance can vary.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
+            },
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q14",
+          "question": "Which trade-off correctly compares the two hypervisor types?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Type 2 always has higher efficiency and harder installation"
+            },
+            {
+              "key": "B",
+              "text": "Both require a separate conventional host OS"
+            },
+            {
+              "key": "C",
+              "text": "Type 1 handles hardware support; Type 2 relies on the host OS and is easier to install"
+            },
+            {
+              "key": "D",
+              "text": "Type 1 requires a host OS; Type 2 handles hardware directly"
+            }
+          ],
+          "answer": "C",
+          "explanation": "The lecture contrasts hardware support, host dependency and ease of installation.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q15",
+          "question": "Windows is the host OS for VirtualBox. If Windows crashes, what is the most reasonable consequence?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The running VMs are interrupted because the hypervisor depends on Windows"
+            },
+            {
+              "key": "B",
+              "text": "Only one guest is interrupted because every guest is isolated"
+            },
+            {
+              "key": "C",
+              "text": "The guests automatically become Type 1 VMs"
+            },
+            {
+              "key": "D",
+              "text": "The guests keep running independently of the host OS"
             }
           ],
           "answer": "A",
-          "explanation": "A system virtual machine virtualizes a computer platform to run a guest operating system. The JVM virtualizes an execution environment for a program, such as Java bytecode.",
+          "explanation": "Type 2 relies on the host OS; guest isolation does not remove that dependency.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "System virtual machines and JVM",
-              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+              "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            },
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
             }
-          ]
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-virt-q16",
+          "question": "In the lecture example, a Linux guest uses write() and the Windows host provides WriteConsole(). What does this illustrate?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Compiling Java source into bytecode"
+            },
+            {
+              "key": "B",
+              "text": "Direct communication between two guest OSs"
+            },
+            {
+              "key": "C",
+              "text": "A Type 1 hypervisor removing the host OS"
+            },
+            {
+              "key": "D",
+              "text": "Mapping guest services to host OS functionality"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The slide illustrates how a hosted environment maps guest services to host functionality; it is a conceptual example.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            },
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 22",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 22
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-virt-q17",
+          "question": "Which statement best compares hardware and software virtualization as taught in this lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Hardware virtualization means Type 1 only; software virtualization means Type 2 only"
+            },
+            {
+              "key": "B",
+              "text": "Hardware virtualization provides virtual hardware for guest OSs; software virtualization such as JVM provides an application execution environment"
+            },
+            {
+              "key": "C",
+              "text": "The difference is whether a physical CPU is present"
+            },
+            {
+              "key": "D",
+              "text": "Hardware virtualization executes Java bytecode; software virtualization runs complete guest OSs"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Both hypervisor types are hardware virtualization; JVM is the lecture example of application virtualization.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q18",
+          "question": "Which output does a Java compiler produce in the lecture model?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A guest OS disk image"
+            },
+            {
+              "key": "B",
+              "text": "Architecture-neutral bytecode in a .class file"
+            },
+            {
+              "key": "C",
+              "text": "A separate native executable for every operating system"
+            },
+            {
+              "key": "D",
+              "text": "A hypervisor configuration file"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The compiler produces bytecode that a compatible JVM can execute.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-virt-q19",
+          "question": "A Java class file compiled on Windows is copied to Linux. Why can it run there with a compatible JVM?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The class file contains a complete Linux operating system"
+            },
+            {
+              "key": "B",
+              "text": "The Linux machine must first run Windows in a VM"
+            },
+            {
+              "key": "C",
+              "text": "The Java compiler must always recompile the original source on Linux"
+            },
+            {
+              "key": "D",
+              "text": "The bytecode is architecture-neutral and the JVM supplies its execution environment"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Compatible JVMs execute the same architecture-neutral bytecode, supporting portability.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            },
+            {
+              "label": "Benefits of Software Virtualization — PDF p. 27",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 27
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q20",
+          "question": "What is the role of the class loader in the lecture JVM diagram?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Allocate virtual hardware to a guest OS"
+            },
+            {
+              "key": "B",
+              "text": "Execute the bytecode instructions"
+            },
+            {
+              "key": "C",
+              "text": "Translate source code into bytecode"
+            },
+            {
+              "key": "D",
+              "text": "Load compiled class files"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The class loader loads compiled program and Java API classes.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 26
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-virt-q21",
+          "question": "What is the role of the Java interpreter in the lecture JVM model?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Load class files as its primary role"
+            },
+            {
+              "key": "B",
+              "text": "Execute Java bytecode"
+            },
+            {
+              "key": "C",
+              "text": "Compile .java source into .class files"
+            },
+            {
+              "key": "D",
+              "text": "Manage multiple guest operating systems"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The interpreter executes the bytecode in the simplified lecture model.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 26
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-virt-q22",
+          "question": "Which sequence correctly describes the Java execution model in the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Source code → compiler → bytecode → class loader → interpreter"
+            },
+            {
+              "key": "B",
+              "text": "Source code → interpreter → compiler → bytecode → class loader"
+            },
+            {
+              "key": "C",
+              "text": "Bytecode → compiler → source code → interpreter"
+            },
+            {
+              "key": "D",
+              "text": "Source code → hypervisor → guest OS → class loader"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The compiler produces bytecode, the class loader loads compiled classes and the interpreter executes bytecode.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            },
+            {
+              "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 26
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-virt-q23",
+          "question": "Which pair identifies the two benefits of software virtualization listed in the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CPU scheduling and memory paging"
+            },
+            {
+              "key": "B",
+              "text": "Server consolidation and physical hardware replacement"
+            },
+            {
+              "key": "C",
+              "text": "Application isolation from underlying architecture and portability"
+            },
+            {
+              "key": "D",
+              "text": "Guest OS installation and hardware driver updates"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Software virtualization abstracts the underlying architecture to support portable applications.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Benefits of Software Virtualization — PDF p. 27",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 27
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-virt-q24",
+          "question": "A student wants to run Kali Linux and also execute a Java .class file on Windows. Which solution matches each task?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A Java compiler alone for both tasks"
+            },
+            {
+              "key": "B",
+              "text": "A JVM for Kali; a hypervisor for the Java file"
+            },
+            {
+              "key": "C",
+              "text": "A JVM for both tasks"
+            },
+            {
+              "key": "D",
+              "text": "A hypervisor for Kali; a compatible JVM for the Java file"
+            }
+          ],
+          "answer": "D",
+          "explanation": "A full guest OS needs a system VM; the Java file needs a compatible application runtime.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
+            },
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            }
+          ],
+          "difficulty": "challenging"
         }
       ],
       "subject": "Operating System"
@@ -3473,403 +3965,1258 @@ window.DEFAULT_QUIZ_DATA = {
       "items": [
         {
           "id": "os-ipc-q1",
-          "question": "What is the main purpose of inter-process communication (IPC)?",
+          "question": "Which processes need IPC according to the lecture?",
           "options": [
             {
               "key": "A",
-              "text": "To let processes exchange data and coordinate their activities"
+              "text": "Cooperating processes that can affect one another"
             },
             {
               "key": "B",
-              "text": "To combine every process into one process"
+              "text": "Only processes running on different computers"
             },
             {
               "key": "C",
-              "text": "To prevent processes from using memory"
+              "text": "Only processes in the terminated state"
             },
             {
               "key": "D",
-              "text": "To replace the operating system scheduler"
+              "text": "Independent processes that cannot affect one another"
             }
           ],
           "answer": "A",
-          "explanation": "IPC provides mechanisms that allow independent processes to communicate and coordinate their work.",
+          "explanation": "IPC lets cooperating processes exchange information and coordinate activity.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "IPC overview",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Introduction — PDF p. 2",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 2
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q2",
-          "question": "Which pair names the two common IPC models?",
+          "question": "Which pair names the two IPC models in the lecture?",
           "options": [
             {
               "key": "A",
-              "text": "Shared memory and message passing"
+              "text": "Long-term and short-term scheduling"
             },
             {
               "key": "B",
-              "text": "Paging and segmentation"
+              "text": "Direct communication and shared memory only"
             },
             {
               "key": "C",
-              "text": "Compilation and linking"
+              "text": "Synchronous and asynchronous scheduling"
             },
             {
               "key": "D",
-              "text": "Scheduling and dispatching"
+              "text": "Shared memory and message passing"
             }
           ],
-          "answer": "A",
-          "explanation": "Processes commonly communicate by sharing a memory region or by exchanging messages through an operating-system mechanism.",
+          "answer": "D",
+          "explanation": "Shared memory and message passing are the two models.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "IPC models",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Interprocess Communication (IPC) — PDF p. 7",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 7
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q3",
-          "question": "In the shared-memory model, how do cooperating processes exchange data?",
+          "question": "Several users access the same file. Which reason for IPC does this illustrate?",
           "options": [
             {
               "key": "A",
-              "text": "They read and write a memory region made available to both processes"
+              "text": "Information sharing"
             },
             {
               "key": "B",
-              "text": "They each keep separate copies that can never be updated"
+              "text": "Computation speedup"
             },
             {
               "key": "C",
-              "text": "They communicate only by restarting the computer"
+              "text": "Convenience"
             },
             {
               "key": "D",
-              "text": "They send all data through the CPU scheduler's ready queue"
+              "text": "Modularity"
             }
           ],
           "answer": "A",
-          "explanation": "The processes communicate through a shared region. They must coordinate access so simultaneous operations do not corrupt the shared data.",
+          "explanation": "Multiple users or processes may need the same information.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Shared-memory IPC",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 4
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q4",
-          "question": "What is a key synchronization responsibility when processes use shared memory?",
+          "question": "A task is split into subtasks executed concurrently to finish faster. Which reason for IPC is illustrated?",
           "options": [
             {
               "key": "A",
-              "text": "Coordinate access to shared data and critical sections"
+              "text": "Convenience"
             },
             {
               "key": "B",
-              "text": "Ensure each process uses a different programming language"
+              "text": "Information sharing only"
             },
             {
               "key": "C",
-              "text": "Disable all process switching"
+              "text": "Modularity only"
             },
             {
               "key": "D",
-              "text": "Copy the entire operating system into the shared region"
+              "text": "Computation speedup"
             }
           ],
-          "answer": "A",
-          "explanation": "Shared data can be accessed concurrently, so synchronization is needed to protect critical sections and preserve correct results.",
+          "answer": "D",
+          "explanation": "Dividing computation into concurrent subtasks can improve speed.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Shared memory and synchronization",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 4
+            },
+            {
+              "label": "Computation Speedup — PDF p. 5",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 5
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-ipc-q5",
-          "question": "How does message-passing IPC transfer information between processes?",
+          "question": "A system divides its functions into separate cooperating processes. Which IPC motivation is most directly illustrated?",
           "options": [
             {
               "key": "A",
-              "text": "Through send and receive operations on messages"
+              "text": "Computation speedup"
             },
             {
               "key": "B",
-              "text": "By allowing both processes to overwrite each other's code"
+              "text": "Buffering"
             },
             {
               "key": "C",
-              "text": "By placing the message only in the CPU cache with no recipient"
+              "text": "Modularity"
             },
             {
               "key": "D",
-              "text": "By converting the processes into threads automatically"
+              "text": "Information sharing"
             }
           ],
-          "answer": "A",
-          "explanation": "In message passing, processes exchange data using communication operations such as send and receive, often mediated by the operating system.",
+          "answer": "C",
+          "explanation": "Modularity divides system functions into separate processes.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Message-passing IPC",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 4
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q6",
-          "question": "Which statement describes an advantage of message passing compared with directly sharing a memory region?",
+          "question": "A user edits a document while another process prints it. Which IPC motivation is illustrated in the lecture?",
           "options": [
             {
               "key": "A",
-              "text": "Processes can communicate without managing the same shared address space"
+              "text": "Modularity only"
             },
             {
               "key": "B",
-              "text": "It guarantees messages can never be delayed"
+              "text": "Convenience"
             },
             {
               "key": "C",
-              "text": "It removes the need for the receiving process"
+              "text": "Computation speedup only"
             },
             {
               "key": "D",
-              "text": "It always transfers data faster than shared memory"
+              "text": "Direct addressing"
             }
           ],
-          "answer": "A",
-          "explanation": "Message passing provides a communication interface without requiring both processes to access the same shared memory region. Its performance depends on the implementation and workload.",
+          "answer": "B",
+          "explanation": "Convenience allows a user to work on multiple tasks at the same time.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Message passing and shared memory",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Reasons for Interprocess Communication (IPC) — PDF p. 4",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 4
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q7",
-          "question": "What is a race condition?",
+          "question": "How do processes exchange data using shared memory after the region is established?",
           "options": [
             {
               "key": "A",
-              "text": "A result that depends on the timing or interleaving of concurrent operations on shared data"
+              "text": "Read and write the shared memory region"
             },
             {
               "key": "B",
-              "text": "A condition where the CPU clock runs at two speeds"
+              "text": "Create a new process for each item"
             },
             {
               "key": "C",
-              "text": "A rule that processes must finish in alphabetical order"
+              "text": "Send every item through a kernel mailbox"
             },
             {
               "key": "D",
-              "text": "A message that has no sender"
+              "text": "Copy each item into the ready queue"
             }
           ],
           "answer": "A",
-          "explanation": "A race condition occurs when concurrent accesses to shared state make the outcome depend on their execution order, potentially producing incorrect results.",
+          "explanation": "The kernel helps establish the region; processes then exchange data by reading and writing it.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Race conditions",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Shared-Memory — PDF p. 9",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 9
+            },
+            {
+              "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
             }
-          ]
+          ],
+          "difficulty": "easy"
         },
         {
           "id": "os-ipc-q8",
-          "question": "Which code region should be protected to prevent conflicting concurrent updates to shared data?",
+          "question": "What is the main concern when cooperating processes use shared memory?",
           "options": [
             {
               "key": "A",
-              "text": "The critical section"
+              "text": "Using fixed-size messages"
             },
             {
               "key": "B",
-              "text": "The bootstrap loader"
+              "text": "Creating a mailbox for every read"
             },
             {
               "key": "C",
-              "text": "The command prompt"
+              "text": "Ensuring all processes have the same PID"
             },
             {
               "key": "D",
-              "text": "The source-code comment"
+              "text": "Synchronizing access to shared data"
             }
           ],
-          "answer": "A",
-          "explanation": "A critical section is code that accesses shared data or resources and therefore needs controlled access when processes or threads execute concurrently.",
+          "answer": "D",
+          "explanation": "Synchronization ensures correct ordering and avoids conflicting updates.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Critical sections",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Shared-Memory — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-ipc-q9",
-          "question": "What does mutual exclusion ensure for a protected critical section?",
+          "question": "A consumer reads a shared buffer before the producer writes new data. What is the problem?",
           "options": [
             {
               "key": "A",
-              "text": "At most one process at a time enters the protected section"
+              "text": "The producer must be a different operating system"
             },
             {
               "key": "B",
-              "text": "Every process enters the section simultaneously"
+              "text": "The consumer may read missing or outdated data because operations are not synchronized"
             },
             {
               "key": "C",
-              "text": "A process can never leave the section"
+              "text": "The consumer must always have higher CPU priority"
             },
             {
               "key": "D",
-              "text": "The section is executed only during system startup"
+              "text": "The shared memory automatically becomes a mailbox"
             }
           ],
-          "answer": "A",
-          "explanation": "Mutual exclusion prevents concurrent entry to a critical section, protecting shared state from overlapping updates.",
+          "answer": "B",
+          "explanation": "The producer must make the data available before it is consumed.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Mutual exclusion",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Shared-Memory — PDF p. 14",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 14
+            },
+            {
+              "label": "Shared-Memory — PDF p. 15",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 15
+            },
+            {
+              "label": "Shared-Memory — PDF p. 16",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 16
+            },
+            {
+              "label": "Shared-Memory — PDF p. 17",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 17
+            },
+            {
+              "label": "Shared-Memory — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-ipc-q10",
-          "question": "In the producer-consumer problem, what does the producer do?",
+          "question": "Two processes simultaneously select the same free printer spooler slot. What can happen?",
           "options": [
             {
               "key": "A",
-              "text": "Creates items and places them in a shared buffer"
+              "text": "The processes automatically switch to message passing"
             },
             {
               "key": "B",
-              "text": "Removes items from the buffer for processing"
+              "text": "A race condition may cause one print request to overwrite the other"
             },
             {
               "key": "C",
-              "text": "Schedules the consumer on the CPU"
+              "text": "Both requests necessarily get unique slots"
             },
             {
               "key": "D",
-              "text": "Deletes the buffer after each item is created"
+              "text": "The printer always processes both requests atomically"
             }
           ],
-          "answer": "A",
-          "explanation": "The producer generates data and inserts it into the buffer; the consumer removes data from that buffer.",
+          "answer": "B",
+          "explanation": "Without coordination, both can select the same slot and interfere with each other.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Producer-consumer problem",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Race Condition in Shared-Memory — PDF p. 20",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Race Condition in Shared-Memory — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
             }
-          ]
+          ],
+          "difficulty": "challenging"
         },
         {
           "id": "os-ipc-q11",
-          "question": "For a bounded buffer, when must a producer wait before adding another item?",
+          "question": "What best defines a race condition in the shared-memory examples?",
           "options": [
             {
               "key": "A",
-              "text": "When the buffer is full"
+              "text": "Every process waits for its own private resource"
             },
             {
               "key": "B",
-              "text": "Whenever the buffer is empty"
+              "text": "A process sends a message to a mailbox"
             },
             {
               "key": "C",
-              "text": "Only when the consumer is terminated"
+              "text": "Two processes run concurrently without sharing resources"
             },
             {
               "key": "D",
-              "text": "When the buffer contains exactly one free slot"
+              "text": "The outcome depends on the timing or order of concurrent access to a shared resource"
             }
           ],
-          "answer": "A",
-          "explanation": "A producer cannot insert into a full bounded buffer. It must wait until the consumer removes an item and space becomes available.",
+          "answer": "D",
+          "explanation": "Conflicting concurrent accesses can cause data integrity problems.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Producer-consumer and bounded buffers",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Shared-Memory — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
             },
             {
-              "label": "Tutorial 5",
-              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+              "label": "Race Condition — PDF p. 19",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 19
+            },
+            {
+              "label": "Race Condition in Shared-Memory — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
             }
-          ]
+          ],
+          "difficulty": "medium"
         },
         {
           "id": "os-ipc-q12",
-          "question": "For a bounded buffer, when must a consumer wait before removing an item?",
+          "question": "Which operations are provided by the message-passing facility?",
           "options": [
             {
               "key": "A",
-              "text": "When the buffer is empty"
+              "text": "send and receive"
             },
             {
               "key": "B",
-              "text": "When the buffer is full"
+              "text": "compile and load"
             },
             {
               "key": "C",
-              "text": "Whenever the producer is running"
+              "text": "read and write to a common memory region only"
             },
             {
               "key": "D",
-              "text": "When the buffer has more than one item"
+              "text": "fork and terminate"
             }
           ],
           "answer": "A",
-          "explanation": "A consumer cannot remove an item from an empty buffer. It waits until a producer adds an item.",
+          "explanation": "The lecture identifies send and receive as the two basic operations.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Producer-consumer and bounded buffers",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Message Passing — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q13",
+          "question": "What is the trade-off of fixed-size messages in the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Fixed-size messages can only carry numbers"
             },
             {
-              "label": "Tutorial 5",
-              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+              "key": "B",
+              "text": "The programmer never needs to consider message size"
+            },
+            {
+              "key": "C",
+              "text": "Simpler system implementation, but programmers may need to split data"
+            },
+            {
+              "key": "D",
+              "text": "Harder system implementation, but no programmer work is required"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Fixed lengths simplify the system but may require programmer-side splitting.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Message Passing — PDF p. 28",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 28
+            },
+            {
+              "label": "Example — PDF p. 30",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 30
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q14",
+          "question": "A facility accepts exactly five characters per fixed-size message. How many messages are needed to send the 12-character text Good Morning, including its space?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Four"
+            },
+            {
+              "key": "B",
+              "text": "Three"
+            },
+            {
+              "key": "C",
+              "text": "Two"
+            },
+            {
+              "key": "D",
+              "text": "One"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Split into Good , Morni, and ng (padding the final chunk if required).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Message Passing — PDF p. 28",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 28
+            },
+            {
+              "label": "Example — PDF p. 30",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 30
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-ipc-q15",
+          "question": "What information normally belongs in a message header rather than its body?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The receiving program source code"
+            },
+            {
+              "key": "B",
+              "text": "The shared memory contents only"
+            },
+            {
+              "key": "C",
+              "text": "The complete user message only"
+            },
+            {
+              "key": "D",
+              "text": "Destination, source and message length"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The header stores metadata; the body stores the information to transfer.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Example — PDF p. 29",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 29
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q16",
+          "question": "Which issues must be considered when implementing a message-passing link?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Guest OS installation, hardware support and hypervisor type"
+            },
+            {
+              "key": "B",
+              "text": "Direct/indirect communication, synchronous/asynchronous communication, and buffering"
+            },
+            {
+              "key": "C",
+              "text": "Class loading, compilation and interpretation"
+            },
+            {
+              "key": "D",
+              "text": "CPU scheduling, paging and segmentation"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The lecture lists these three message-passing implementation issues.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Message Passing Model — PDF p. 33",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 33
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q17",
+          "question": "In direct communication, how does a sender identify the receiver?",
+          "options": [
+            {
+              "key": "A",
+              "text": "By writing to an arbitrary shared address"
+            },
+            {
+              "key": "B",
+              "text": "By naming a CPU core"
+            },
+            {
+              "key": "C",
+              "text": "By explicitly naming the receiving process"
+            },
+            {
+              "key": "D",
+              "text": "By naming a shared mailbox only"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Direct communication explicitly names the partner process.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Direct and Indirect Communication — PDF p. 34",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 34
+            },
+            {
+              "label": "Direct Communication — PDF p. 35",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 35
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q18",
+          "question": "Which property belongs to indirect communication?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The sender must explicitly name every receiving process"
+            },
+            {
+              "key": "B",
+              "text": "Processes communicate through a shared mailbox with a unique ID"
+            },
+            {
+              "key": "C",
+              "text": "The link can never be associated with more than two processes"
+            },
+            {
+              "key": "D",
+              "text": "Each pair must have exactly one link and no mailbox"
+            }
+          ],
+          "answer": "B",
+          "explanation": "A common mailbox establishes the link and can be associated with multiple processes.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Indirect Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            },
+            {
+              "label": "Indirect Communication — PDF p. 37",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 37
+            },
+            {
+              "label": "Indirect Communication — PDF p. 44",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 44
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q19",
+          "question": "What is the correct sequence for using an indirect communication mailbox?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create mailbox → send/receive messages → destroy mailbox"
+            },
+            {
+              "key": "B",
+              "text": "Create mailbox → destroy mailbox → send message"
+            },
+            {
+              "key": "C",
+              "text": "Send message → destroy mailbox → create mailbox"
+            },
+            {
+              "key": "D",
+              "text": "Destroy mailbox → receive → create mailbox"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The lecture specifies creation, communication and destruction.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Indirect Communication — PDF p. 37",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 37
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q20",
+          "question": "P and Q both use mailbox A, and Q also uses mailbox B with R. Which claim is consistent with the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "All communication must be direct because there are three processes"
+            },
+            {
+              "key": "B",
+              "text": "Every process is restricted to one mailbox"
+            },
+            {
+              "key": "C",
+              "text": "Indirect links may involve multiple processes and a pair may share several links"
+            },
+            {
+              "key": "D",
+              "text": "Each mailbox can contain messages from only one fixed sender"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Indirect communication supports flexible links through common mailboxes.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Indirect Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            },
+            {
+              "label": "Indirect Communication — PDF p. 41",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 41
+            },
+            {
+              "label": "Indirect Communication — PDF p. 44",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 44
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-ipc-q21",
+          "question": "A sender must wait until its message is received before continuing. Which communication mode is illustrated?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Synchronous"
+            },
+            {
+              "key": "B",
+              "text": "Shared-memory polling only"
+            },
+            {
+              "key": "C",
+              "text": "Asynchronous"
+            },
+            {
+              "key": "D",
+              "text": "Indirect communication necessarily"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Synchronous communication requires the sender to wait for receipt as described in the lecture.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Synchronous vs. Asynchronous — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Synchronous — PDF p. 49",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 49
+            },
+            {
+              "label": "Synchronous — PDF p. 53",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 53
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q22",
+          "question": "A sender places messages in a temporary queue and continues working without waiting for the receiver. Which mode is illustrated?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Asynchronous message passing"
+            },
+            {
+              "key": "B",
+              "text": "Direct shared-memory access"
+            },
+            {
+              "key": "C",
+              "text": "Synchronous message passing"
+            },
+            {
+              "key": "D",
+              "text": "Type 1 virtualization"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Asynchronous sending can continue without waiting, using a buffer in the lecture example.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Synchronous vs. Asynchronous — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Asynchronous — PDF p. 54",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 54
+            },
+            {
+              "label": "Asynchronous — PDF p. 58",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 58
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q23",
+          "question": "What is the purpose of a buffer in the asynchronous message-passing example?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Execute the receiving process instructions"
+            },
+            {
+              "key": "B",
+              "text": "Guarantee that the receiver has already read each message"
+            },
+            {
+              "key": "C",
+              "text": "Temporarily hold messages until they can be received"
+            },
+            {
+              "key": "D",
+              "text": "Replace the sender process"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Messages reside in a temporary queue before delivery or consumption.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Asynchronous — PDF p. 54",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 54
+            },
+            {
+              "label": "Asynchronous — PDF p. 58",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 58
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q24",
+          "question": "Why is shared memory generally faster for exchanging data within the same system, according to the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Message passing cannot operate within one computer"
+            },
+            {
+              "key": "B",
+              "text": "Shared memory never requires synchronization"
+            },
+            {
+              "key": "C",
+              "text": "After setup, data exchange does not require kernel assistance each time"
+            },
+            {
+              "key": "D",
+              "text": "Shared memory never requires a system call at any stage"
+            }
+          ],
+          "answer": "C",
+          "explanation": "System calls establish shared memory, then processes access the shared region directly.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-ipc-q25",
+          "question": "Two processes on different computers need to exchange small amounts of data. Which model does the lecture identify as easier to implement for this case?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Direct access to the other computer’s private memory"
+            },
+            {
+              "key": "B",
+              "text": "Producer-consumer shared buffer only"
+            },
+            {
+              "key": "C",
+              "text": "Shared memory"
+            },
+            {
+              "key": "D",
+              "text": "Message passing"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The comparison slide identifies message passing as easier for inter-computer communication and useful for smaller data exchanges.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            }
+          ],
+          "difficulty": "medium"
+        }
+      ],
+      "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-1-subjective",
+      "code": "1",
+      "title": "1. Virtualization — Subjective practice",
+      "description": "Written questions with indicative marking guidance.",
+      "references": [
+        {
+          "label": "Installing of OS and Virtualization",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-virt-s1",
+          "question": "Define hardware virtualization and state one benefit.",
+          "marks": 3,
+          "answer": "Hardware virtualization abstracts one physical computer into multiple execution environments so different operating systems can run concurrently (2). Any one benefit: isolation, testing, consolidation or OS research (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
             }
           ]
         },
         {
-          "id": "os-ipc-q13",
-          "question": "What is the purpose of synchronization in the producer-consumer problem?",
-          "options": [
-            {
-              "key": "A",
-              "text": "To coordinate buffer access and ensure producers and consumers wait when the buffer is full or empty"
-            },
-            {
-              "key": "B",
-              "text": "To ensure the producer always runs faster than the consumer"
-            },
-            {
-              "key": "C",
-              "text": "To remove the need for a shared buffer"
-            },
-            {
-              "key": "D",
-              "text": "To make every buffer operation occur without checking its state"
-            }
-          ],
-          "answer": "A",
-          "explanation": "Synchronization protects shared buffer operations and coordinates availability: producers wait for free space, while consumers wait for available items.",
+          "id": "os-virt-s2",
+          "question": "Explain any four benefits of hardware virtualization.",
+          "marks": 4,
+          "answer": "Isolation/protection; rapid porting and testing; server consolidation; platform for OS research. Award one mark per correctly explained benefit.",
+          "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Producer-consumer synchronization",
-              "file": "reference/OS/8- Process Communication sep26.pdf"
+              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
             },
             {
-              "label": "Tutorial 5",
-              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+              "label": "[2] Infx, “Virtulisation”, 2013. (http://www.infx.co.nz/services/virtualisation/) — PDF p. 6",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 6
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s3",
+          "question": "Compare Type 1 and Type 2 hypervisors in terms of architecture, efficiency and hardware support. Give one example of each.",
+          "marks": 6,
+          "answer": "Direct hardware vs host OS layer (2); Type 1 generally more efficient (1); Type 1 handles hardware support whereas Type 2 relies on host OS (1); one valid example each (2).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Types of Hypervisors — PDF p. 9",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 9
+            },
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s4",
+          "question": "A Windows laptop uses VirtualBox to run Ubuntu. Identify the host OS, hypervisor and guest OS, and explain what happens if the host OS crashes.",
+          "marks": 5,
+          "answer": "Windows (1), VirtualBox (1), Ubuntu (1). Running VM is interrupted (1) because the hypervisor depends on host OS (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
+            },
+            {
+              "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            },
+            {
+              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s5",
+          "question": "Compare hardware virtualization with software virtualization, giving one example of each.",
+          "marks": 4,
+          "answer": "Hardware virtualization presents virtual hardware for guest OSs (1), e.g. VirtualBox (1). Software virtualization supplies an application execution environment (1), e.g. JVM (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Hardware Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s6",
+          "question": "Explain how a Java program can run on different operating systems. Include compiler, bytecode, class loader and interpreter.",
+          "marks": 6,
+          "answer": "Compiler converts source to architecture-neutral bytecode (2); class loader loads compiled classes (1); interpreter executes bytecode (1); compatible JVM on each platform (1); portability across architectures (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Software Virtualization: — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            },
+            {
+              "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 26
+            },
+            {
+              "label": "Benefits of Software Virtualization — PDF p. 27",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-2-subjective",
+      "code": "2",
+      "title": "2. Process Communication — Subjective practice",
+      "description": "Written questions with indicative marking guidance.",
+      "references": [
+        {
+          "label": "Process Communication lecture",
+          "file": "reference/OS/8- Process Communication sep26.pdf"
+        },
+        {
+          "label": "Tutorial 5: Process Communication",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-ipc-s1",
+          "question": "Compare shared memory and message passing in terms of mechanism, speed and synchronization.",
+          "marks": 6,
+          "answer": "Shared memory uses a common region (1); message passing uses send/receive (1); shared memory generally faster after setup (1); message passing typically involves kernel intervention (1); shared memory requires coordinated access (1); message passing avoids direct shared-memory coordination, although blocking and application ordering still matter (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Interprocess Communication (IPC) — PDF p. 7",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 7
+            },
+            {
+              "label": "Shared-Memory — PDF p. 9",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 9
+            },
+            {
+              "label": "Message Passing — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Shared-Memory vs. Message Passing — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            },
+            {
+              "label": "Tutorial 5, question 1 — PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "id": "os-ipc-s2",
+          "question": "Explain the main factor to consider when processes communicate using shared memory. Use a producer-consumer example.",
+          "marks": 4,
+          "answer": "Synchronization (1); producer writes before consumer reads (1); consumer avoids missing/stale data (1); concurrent producers must avoid conflicting updates (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Shared-Memory — PDF p. 10",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 10
+            },
+            {
+              "label": "Shared-Memory — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Tutorial 5, question 2 — PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "id": "os-ipc-s3",
+          "question": "Explain the requirement for synchronous message passing from the sender and receiver perspectives.",
+          "marks": 4,
+          "answer": "Sender sends and waits (1); cannot continue sending until receipt (1); receiver must receive/accept the message (1); sender can continue after receipt/confirmation in lecture example (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Synchronous vs. Asynchronous — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Synchronous — PDF p. 49",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 49
+            },
+            {
+              "label": "Synchronous — PDF p. 52",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 52
+            },
+            {
+              "label": "Synchronous — PDF p. 53",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 53
+            },
+            {
+              "label": "Tutorial 5, question 3 — PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "id": "os-ipc-s4",
+          "question": "Explain race condition using the printer spooler example.",
+          "marks": 4,
+          "answer": "Concurrent access to shared resource (1); outcome depends on ordering (1); two processes select same slot (1); one request may overwrite the other (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Race Condition — PDF p. 19",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 19
+            },
+            {
+              "label": "Race Condition in Shared-Memory — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
+            },
+            {
+              "label": "Tutorial 5, question 4 — PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "id": "os-ipc-s5",
+          "question": "Differentiate direct and indirect message passing. Include addressing and link properties.",
+          "marks": 4,
+          "answer": "Direct explicitly names partner (1), one link per pair (1); indirect uses common mailbox ID (1), may associate multiple processes or multiple links per pair (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Direct Communication — PDF p. 35",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 35
+            },
+            {
+              "label": "Indirect Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "id": "os-ipc-s6",
+          "question": "Compare fixed-size and variable-size messages from the programmer and system implementation perspectives.",
+          "marks": 4,
+          "answer": "Fixed: easier system (1), harder programmer due to splitting (1). Variable: harder system (1), easier programmer (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Message Passing — PDF p. 28",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 28
+            },
+            {
+              "label": "Example — PDF p. 30",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 30
+            },
+            {
+              "label": "Example — PDF p. 32",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 32
             }
           ]
         }

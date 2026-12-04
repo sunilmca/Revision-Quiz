@@ -12,172 +12,885 @@
   "items": [
     {
       "id": "os-virt-q1",
-      "question": "What is the main purpose of virtualization?",
+      "question": "What is the main idea of hardware virtualization?",
       "options": [
-        { "key": "A", "text": "To make one physical computer behave as multiple isolated computing environments" },
-        { "key": "B", "text": "To ensure every program runs directly on separate physical hardware" },
-        { "key": "C", "text": "To remove the need for an operating system" },
-        { "key": "D", "text": "To convert all application files into hardware devices" }
+        {
+          "key": "A",
+          "text": "Abstract one physical computer into multiple execution environments"
+        },
+        {
+          "key": "B",
+          "text": "Install several applications in one operating system"
+        },
+        {
+          "key": "C",
+          "text": "Divide a program into multiple threads"
+        },
+        {
+          "key": "D",
+          "text": "Store several OS installers without running them"
+        }
       ],
       "answer": "A",
-      "explanation": "Virtualization abstracts computing resources so one physical host can support multiple isolated virtual environments.",
-      "references": [{ "label": "Virtualization overview", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "explanation": "Each virtual environment appears to have its own hardware and can run a guest OS.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q2",
-      "question": "Which component creates and manages virtual machines on a host?",
+      "question": "Which component abstracts physical hardware to create virtual machines?",
       "options": [
-        { "key": "A", "text": "A compiler" },
-        { "key": "B", "text": "A hypervisor" },
-        { "key": "C", "text": "A text editor" },
-        { "key": "D", "text": "A file system" }
+        {
+          "key": "A",
+          "text": "Class loader"
+        },
+        {
+          "key": "B",
+          "text": "Guest operating system"
+        },
+        {
+          "key": "C",
+          "text": "Java compiler"
+        },
+        {
+          "key": "D",
+          "text": "Hypervisor"
+        }
       ],
-      "answer": "B",
-      "explanation": "A hypervisor, also called a virtual machine monitor, allocates and manages the resources used by virtual machines.",
-      "references": [{ "label": "Hypervisors", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "D",
+      "explanation": "The hypervisor provides virtual hardware and manages virtual machines.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 8",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 8
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q3",
-      "question": "Where does a Type 1 hypervisor run?",
+      "question": "Which description identifies a virtual machine rather than a guest OS?",
       "options": [
-        { "key": "A", "text": "As an application inside a host operating system only" },
-        { "key": "B", "text": "Directly on the physical hardware" },
-        { "key": "C", "text": "Inside each guest application" },
-        { "key": "D", "text": "Only inside a web browser" }
+        {
+          "key": "A",
+          "text": "The operating system installed inside that environment"
+        },
+        {
+          "key": "B",
+          "text": "The application used to manage the server"
+        },
+        {
+          "key": "C",
+          "text": "A virtual computing environment in which an OS can run"
+        },
+        {
+          "key": "D",
+          "text": "The physical server hosting the environment"
+        }
       ],
-      "answer": "B",
-      "explanation": "A Type 1, or bare-metal, hypervisor runs directly on the host hardware and manages guest operating systems above it.",
-      "references": [{ "label": "Type 1 and Type 2 hypervisors", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "C",
+      "explanation": "A VM is the environment; a guest OS is the operating system running inside it.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 8",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 8
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 14",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 14
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q4",
-      "question": "What is a defining feature of a Type 2 hypervisor?",
+      "question": "A company moves its separate web and database servers into VMs on one physical server. Which benefit is illustrated?",
       "options": [
-        { "key": "A", "text": "It runs as software on top of a host operating system" },
-        { "key": "B", "text": "It replaces the computer's processor" },
-        { "key": "C", "text": "It runs only inside a guest operating system" },
-        { "key": "D", "text": "It cannot host virtual machines" }
+        {
+          "key": "A",
+          "text": "Application portability"
+        },
+        {
+          "key": "B",
+          "text": "Server consolidation"
+        },
+        {
+          "key": "C",
+          "text": "Rapid porting only"
+        },
+        {
+          "key": "D",
+          "text": "Operating system research"
+        }
       ],
-      "answer": "A",
-      "explanation": "A Type 2, or hosted, hypervisor is installed as an application or service within a conventional host operating system.",
-      "references": [{ "label": "Type 1 and Type 2 hypervisors", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "B",
+      "explanation": "Server consolidation combines services previously hosted on separate physical computers.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        },
+        {
+          "label": "[2] Infx, “Virtulisation”, 2013. (http://www.infx.co.nz/services/virtualisation/) — PDF p. 6",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 6
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-virt-q5",
-      "question": "Which stack best describes a Type 1 hypervisor system?",
+      "question": "A developer tests the same application on Ubuntu and Windows VMs. Which benefit is most directly illustrated?",
       "options": [
-        { "key": "A", "text": "Hardware → hypervisor → guest operating systems" },
-        { "key": "B", "text": "Hardware → guest applications → hypervisor" },
-        { "key": "C", "text": "Guest operating system → hardware → host operating system" },
-        { "key": "D", "text": "Hardware → host operating system → hosted hypervisor → guest operating systems" }
+        {
+          "key": "A",
+          "text": "Hardware driver development"
+        },
+        {
+          "key": "B",
+          "text": "Server consolidation"
+        },
+        {
+          "key": "C",
+          "text": "Rapid porting and testing"
+        },
+        {
+          "key": "D",
+          "text": "Bytecode interpretation"
+        }
       ],
-      "answer": "A",
-      "explanation": "A Type 1 hypervisor sits directly above the physical hardware, with guest operating systems running above the hypervisor.",
-      "references": [{ "label": "Type 1 hypervisor architecture", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "C",
+      "explanation": "Virtual machines provide different environments for testing software.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-virt-q6",
-      "question": "Which stack best describes a Type 2 hypervisor system?",
+      "question": "An experimental guest OS crashes while another VM is running. Assuming the hypervisor and hardware remain healthy, what should normally happen?",
       "options": [
-        { "key": "A", "text": "Hardware → hypervisor → host operating system → guest operating system" },
-        { "key": "B", "text": "Hardware → host operating system → hosted hypervisor → guest operating system" },
-        { "key": "C", "text": "Hardware → guest operating system → host operating system → hypervisor" },
-        { "key": "D", "text": "Hypervisor → hardware → host operating system → guest operating system" }
+        {
+          "key": "A",
+          "text": "The other VM continues running"
+        },
+        {
+          "key": "B",
+          "text": "All guest OSs must restart"
+        },
+        {
+          "key": "C",
+          "text": "The other VM becomes the host OS"
+        },
+        {
+          "key": "D",
+          "text": "The hypervisor must reinstall the other VM"
+        }
       ],
-      "answer": "B",
-      "explanation": "A Type 2 hypervisor depends on the host operating system and runs above it, while guest operating systems run inside the virtual machines.",
-      "references": [{ "label": "Type 2 hypervisor architecture", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "A",
+      "explanation": "Isolation normally confines a guest failure to that guest.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        },
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-virt-q7",
-      "question": "What does a guest operating system mean in a virtual machine setup?",
+      "question": "Why is virtualization useful for operating system research?",
       "options": [
-        { "key": "A", "text": "The operating system installed inside a virtual machine" },
-        { "key": "B", "text": "The firmware that starts the physical host" },
-        { "key": "C", "text": "The hypervisor's configuration file" },
-        { "key": "D", "text": "The operating system used only to create backups" }
+        {
+          "key": "A",
+          "text": "Research applications cannot modify their guest OS"
+        },
+        {
+          "key": "B",
+          "text": "All experiments must use the same guest OS"
+        },
+        {
+          "key": "C",
+          "text": "Researchers can test experimental operating systems in separate environments"
+        },
+        {
+          "key": "D",
+          "text": "Researchers no longer need an operating system"
+        }
       ],
-      "answer": "A",
-      "explanation": "The guest operating system runs within the virtual machine and uses virtual hardware presented by the virtualization layer.",
-      "references": [{ "label": "Virtual machines", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "C",
+      "explanation": "Virtual machines provide an isolated platform for OS experiments.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Hardware Virtualization — PDF p. 5",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 5
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q8",
-      "question": "How does hardware-assisted virtualization differ from software-only virtualization?",
+      "question": "Which bottom-to-top architecture describes a Type 1 hypervisor?",
       "options": [
-        { "key": "A", "text": "It uses processor or platform features designed to support virtualization" },
-        { "key": "B", "text": "It requires every guest instruction to be interpreted by a spreadsheet" },
-        { "key": "C", "text": "It removes the hypervisor from the system" },
-        { "key": "D", "text": "It makes virtual machines share one guest operating system" }
+        {
+          "key": "A",
+          "text": "Hardware → hypervisor → guest OS"
+        },
+        {
+          "key": "B",
+          "text": "Hardware → host OS → hypervisor → guest OS"
+        },
+        {
+          "key": "C",
+          "text": "Hardware → guest OS → hypervisor"
+        },
+        {
+          "key": "D",
+          "text": "Hardware → JVM → guest OS"
+        }
       ],
       "answer": "A",
-      "explanation": "Hardware-assisted virtualization uses CPU or chipset support to help the hypervisor run and isolate virtual machines. Software-only approaches rely more heavily on software techniques.",
-      "references": [{ "label": "Hardware and software virtualization", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "explanation": "A bare-metal or native hypervisor runs directly on hardware.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 7
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 10
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q9",
-      "question": "Which statement best describes software virtualization?",
+      "question": "A Windows laptop runs VirtualBox with Ubuntu installed inside a VM. Which layer order is correct from bottom to top?",
       "options": [
-        { "key": "A", "text": "Software creates or emulates a virtual computing environment without relying solely on dedicated virtualization hardware support" },
-        { "key": "B", "text": "The physical processor is replaced by a software file" },
-        { "key": "C", "text": "The host computer no longer needs memory" },
-        { "key": "D", "text": "Each application must have its own physical computer" }
+        {
+          "key": "A",
+          "text": "Hardware → Windows → Ubuntu → VirtualBox"
+        },
+        {
+          "key": "B",
+          "text": "Hardware → Windows → VirtualBox → Ubuntu"
+        },
+        {
+          "key": "C",
+          "text": "Hardware → Ubuntu → VirtualBox → Windows"
+        },
+        {
+          "key": "D",
+          "text": "Hardware → VirtualBox → Windows → Ubuntu"
+        }
       ],
-      "answer": "A",
-      "explanation": "Software virtualization uses software mechanisms to abstract or emulate computing resources and provide a virtual environment.",
-      "references": [{ "label": "Hardware and software virtualization", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "B",
+      "explanation": "Windows is the host OS, VirtualBox is the Type 2 hypervisor, and Ubuntu is the guest OS.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 18",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 18
+        },
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 19
+        }
+      ],
+      "difficulty": "medium"
     },
     {
       "id": "os-virt-q10",
-      "question": "Which is a practical benefit of running several virtual machines on one physical host?",
+      "question": "Which pair consists entirely of Type 1 hypervisors according to the lecture?",
       "options": [
-        { "key": "A", "text": "Improved consolidation and utilization of the host's resources" },
-        { "key": "B", "text": "A guarantee that software can never fail" },
-        { "key": "C", "text": "Removal of all operating-system security boundaries" },
-        { "key": "D", "text": "Unlimited processing power for every guest" }
+        {
+          "key": "A",
+          "text": "VMware ESXi and Microsoft Hyper-V"
+        },
+        {
+          "key": "B",
+          "text": "VMware Fusion and Windows Virtual PC"
+        },
+        {
+          "key": "C",
+          "text": "VirtualBox and Microsoft Hyper-V"
+        },
+        {
+          "key": "D",
+          "text": "VMware Workstation and VMware ESXi"
+        }
       ],
       "answer": "A",
-      "explanation": "Consolidation lets multiple virtual systems share a physical machine, which can improve resource utilization. The resources are still finite and must be allocated.",
-      "references": [{ "label": "Virtualization benefits", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "explanation": "The lecture lists ESXi, KVM and Hyper-V as Type 1 products.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Types of Hypervisors — PDF p. 9",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 9
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q11",
-      "question": "What is the Java Virtual Machine (JVM)?",
+      "question": "Which pair consists entirely of Type 2 hypervisors according to the lecture?",
       "options": [
-        { "key": "A", "text": "A software runtime that executes Java bytecode" },
-        { "key": "B", "text": "A Type 1 hypervisor that runs guest operating systems" },
-        { "key": "C", "text": "A physical processor installed in every computer" },
-        { "key": "D", "text": "A file system used to store Java source code" }
+        {
+          "key": "A",
+          "text": "KVM and VMware Fusion"
+        },
+        {
+          "key": "B",
+          "text": "Microsoft Hyper-V and Windows Virtual PC"
+        },
+        {
+          "key": "C",
+          "text": "VMware ESXi and VirtualBox"
+        },
+        {
+          "key": "D",
+          "text": "Oracle VM VirtualBox and VMware Workstation Pro"
+        }
       ],
-      "answer": "A",
-      "explanation": "The JVM provides a virtual execution environment for Java bytecode. It is a software virtual machine, distinct from a system virtual machine that emulates a full computer for a guest operating system.",
-      "references": [{ "label": "JVM and software virtual machines", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "D",
+      "explanation": "VirtualBox, Workstation Pro/Fusion and Windows Virtual PC are listed as Type 2.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Types of Hypervisors — PDF p. 9",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 9
+        }
+      ],
+      "difficulty": "easy"
     },
     {
       "id": "os-virt-q12",
-      "question": "Why can the same Java bytecode run on different operating systems when a suitable JVM is available?",
+      "question": "An administrator uses a separate Windows PC to manage a server running ESXi directly on hardware. How is the server classified?",
       "options": [
-        { "key": "A", "text": "Each platform's JVM provides a compatible runtime for the bytecode" },
-        { "key": "B", "text": "The bytecode changes the computer's physical processor" },
-        { "key": "C", "text": "Java programs bypass the operating system and hardware" },
-        { "key": "D", "text": "The JVM converts every Java program into a Type 1 hypervisor" }
+        {
+          "key": "A",
+          "text": "Software virtualization; ESXi is a software product"
+        },
+        {
+          "key": "B",
+          "text": "Type 2; Windows is used for management"
+        },
+        {
+          "key": "C",
+          "text": "Type 1; the separate management PC is not its host OS"
+        },
+        {
+          "key": "D",
+          "text": "Type 2; all remotely managed VMs are hosted"
+        }
       ],
-      "answer": "A",
-      "explanation": "Java bytecode targets the JVM instruction environment. A JVM implementation for each platform handles execution on that platform, supporting portability.",
-      "references": [{ "label": "JVM and platform independence", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "answer": "C",
+      "explanation": "The management client does not change the server architecture.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 10
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 13",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 13
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 14",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 14
+        }
+      ],
+      "difficulty": "challenging"
     },
     {
       "id": "os-virt-q13",
-      "question": "Which comparison between a system virtual machine and the JVM is accurate?",
+      "question": "Why is Type 1 generally more efficient than Type 2 in the lecture comparison?",
       "options": [
-        { "key": "A", "text": "A system VM provides virtual hardware for a guest OS; the JVM provides a runtime for bytecode" },
-        { "key": "B", "text": "A system VM runs Java bytecode only; the JVM hosts complete guest operating systems" },
-        { "key": "C", "text": "Both are physical computers that require separate processors" },
-        { "key": "D", "text": "Neither uses software abstraction" }
+        {
+          "key": "A",
+          "text": "It never shares CPU resources between guests"
+        },
+        {
+          "key": "B",
+          "text": "It does not depend on an additional conventional host OS layer"
+        },
+        {
+          "key": "C",
+          "text": "It runs applications without any guest OS"
+        },
+        {
+          "key": "D",
+          "text": "It does not require hardware support"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Type 1 runs directly on physical hardware, whereas Type 2 depends on the host OS. Actual performance can vary.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 7
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 — PDF p. 10",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 10
+        },
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virt-q14",
+      "question": "Which trade-off correctly compares the two hypervisor types?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Type 2 always has higher efficiency and harder installation"
+        },
+        {
+          "key": "B",
+          "text": "Both require a separate conventional host OS"
+        },
+        {
+          "key": "C",
+          "text": "Type 1 handles hardware support; Type 2 relies on the host OS and is easier to install"
+        },
+        {
+          "key": "D",
+          "text": "Type 1 requires a host OS; Type 2 handles hardware directly"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The lecture contrasts hardware support, host dependency and ease of installation.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virt-q15",
+      "question": "Windows is the host OS for VirtualBox. If Windows crashes, what is the most reasonable consequence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The running VMs are interrupted because the hypervisor depends on Windows"
+        },
+        {
+          "key": "B",
+          "text": "Only one guest is interrupted because every guest is isolated"
+        },
+        {
+          "key": "C",
+          "text": "The guests automatically become Type 1 VMs"
+        },
+        {
+          "key": "D",
+          "text": "The guests keep running independently of the host OS"
+        }
       ],
       "answer": "A",
-      "explanation": "A system virtual machine virtualizes a computer platform to run a guest operating system. The JVM virtualizes an execution environment for a program, such as Java bytecode.",
-      "references": [{ "label": "System virtual machines and JVM", "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf" }]
+      "explanation": "Type 2 relies on the host OS; guest isolation does not remove that dependency.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 21
+        },
+        {
+          "label": "Type 1 vs. Type 2 — PDF p. 23",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 23
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-virt-q16",
+      "question": "In the lecture example, a Linux guest uses write() and the Windows host provides WriteConsole(). What does this illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Compiling Java source into bytecode"
+        },
+        {
+          "key": "B",
+          "text": "Direct communication between two guest OSs"
+        },
+        {
+          "key": "C",
+          "text": "A Type 1 hypervisor removing the host OS"
+        },
+        {
+          "key": "D",
+          "text": "Mapping guest services to host OS functionality"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The slide illustrates how a hosted environment maps guest services to host functionality; it is a conceptual example.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 21
+        },
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 22",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 22
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-virt-q17",
+      "question": "Which statement best compares hardware and software virtualization as taught in this lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hardware virtualization means Type 1 only; software virtualization means Type 2 only"
+        },
+        {
+          "key": "B",
+          "text": "Hardware virtualization provides virtual hardware for guest OSs; software virtualization such as JVM provides an application execution environment"
+        },
+        {
+          "key": "C",
+          "text": "The difference is whether a physical CPU is present"
+        },
+        {
+          "key": "D",
+          "text": "Hardware virtualization executes Java bytecode; software virtualization runs complete guest OSs"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Both hypervisor types are hardware virtualization; JVM is the lecture example of application virtualization.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        },
+        {
+          "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 7
+        },
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virt-q18",
+      "question": "Which output does a Java compiler produce in the lecture model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A guest OS disk image"
+        },
+        {
+          "key": "B",
+          "text": "Architecture-neutral bytecode in a .class file"
+        },
+        {
+          "key": "C",
+          "text": "A separate native executable for every operating system"
+        },
+        {
+          "key": "D",
+          "text": "A hypervisor configuration file"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The compiler produces bytecode that a compatible JVM can execute.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virt-q19",
+      "question": "A Java class file compiled on Windows is copied to Linux. Why can it run there with a compatible JVM?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The class file contains a complete Linux operating system"
+        },
+        {
+          "key": "B",
+          "text": "The Linux machine must first run Windows in a VM"
+        },
+        {
+          "key": "C",
+          "text": "The Java compiler must always recompile the original source on Linux"
+        },
+        {
+          "key": "D",
+          "text": "The bytecode is architecture-neutral and the JVM supplies its execution environment"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Compatible JVMs execute the same architecture-neutral bytecode, supporting portability.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        },
+        {
+          "label": "Benefits of Software Virtualization — PDF p. 27",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 27
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virt-q20",
+      "question": "What is the role of the class loader in the lecture JVM diagram?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Allocate virtual hardware to a guest OS"
+        },
+        {
+          "key": "B",
+          "text": "Execute the bytecode instructions"
+        },
+        {
+          "key": "C",
+          "text": "Translate source code into bytecode"
+        },
+        {
+          "key": "D",
+          "text": "Load compiled class files"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The class loader loads compiled program and Java API classes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 26
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virt-q21",
+      "question": "What is the role of the Java interpreter in the lecture JVM model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Load class files as its primary role"
+        },
+        {
+          "key": "B",
+          "text": "Execute Java bytecode"
+        },
+        {
+          "key": "C",
+          "text": "Compile .java source into .class files"
+        },
+        {
+          "key": "D",
+          "text": "Manage multiple guest operating systems"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The interpreter executes the bytecode in the simplified lecture model.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 26
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-virt-q22",
+      "question": "Which sequence correctly describes the Java execution model in the lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Source code → compiler → bytecode → class loader → interpreter"
+        },
+        {
+          "key": "B",
+          "text": "Source code → interpreter → compiler → bytecode → class loader"
+        },
+        {
+          "key": "C",
+          "text": "Bytecode → compiler → source code → interpreter"
+        },
+        {
+          "key": "D",
+          "text": "Source code → hypervisor → guest OS → class loader"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The compiler produces bytecode, the class loader loads compiled classes and the interpreter executes bytecode.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        },
+        {
+          "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 26
+        }
+      ],
+      "difficulty": "challenging"
+    },
+    {
+      "id": "os-virt-q23",
+      "question": "Which pair identifies the two benefits of software virtualization listed in the lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CPU scheduling and memory paging"
+        },
+        {
+          "key": "B",
+          "text": "Server consolidation and physical hardware replacement"
+        },
+        {
+          "key": "C",
+          "text": "Application isolation from underlying architecture and portability"
+        },
+        {
+          "key": "D",
+          "text": "Guest OS installation and hardware driver updates"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Software virtualization abstracts the underlying architecture to support portable applications.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Benefits of Software Virtualization — PDF p. 27",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 27
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-virt-q24",
+      "question": "A student wants to run Kali Linux and also execute a Java .class file on Windows. Which solution matches each task?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A Java compiler alone for both tasks"
+        },
+        {
+          "key": "B",
+          "text": "A JVM for Kali; a hypervisor for the Java file"
+        },
+        {
+          "key": "C",
+          "text": "A JVM for both tasks"
+        },
+        {
+          "key": "D",
+          "text": "A hypervisor for Kali; a compatible JVM for the Java file"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A full guest OS needs a system VM; the Java file needs a compatible application runtime.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Hardware Virtualization — PDF p. 4",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 4
+        },
+        {
+          "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 19
+        },
+        {
+          "label": "Software Virtualization: — PDF p. 25",
+          "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+          "page": 25
+        }
+      ],
+      "difficulty": "challenging"
     }
   ]
 }

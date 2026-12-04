@@ -1104,6 +1104,44 @@ body.locked {
   cursor: default;
 }
 
+.written-question {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+.written-question__prompt {
+  color: var(--text-main);
+  font-weight: 600;
+}
+.written-question__label {
+  display: block;
+  margin-bottom: 8px;
+}
+.written-question__answer {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-main);
+  font: inherit;
+  resize: vertical;
+}
+.written-question__guide summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.written-question__model {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Feedback Box */
 .feedback:empty {
   display: none;

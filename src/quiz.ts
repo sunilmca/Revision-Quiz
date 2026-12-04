@@ -1,4 +1,4 @@
-import { referenceLinks, formatCodeTokens, renderQuestionCard, renderFeedbackContent, renderPracticalExercise } from "./render";
+import { referenceLinks, formatCodeTokens, renderQuestionCard, renderFeedbackContent, renderPracticalExercise, renderWrittenQuestion } from "./render";
 import { loadQuizFromManifest } from "./quiz-data";
 import { element } from "./dom";
 import type { Quiz, Answer, AnswerKey } from "./types";
@@ -106,7 +106,7 @@ function loadQuizData(data: Quiz, append = false) {
     state.quiz.sections.forEach(sec => {
         if (sec.items && Array.isArray(sec.items)) {
             sec.items.forEach(item => {
-                if (item.question && item.answer) {
+                if ('options' in item && item.question && item.answer) {
                     state.keyMap[item.id] = {
                         answer: item.answer,
                         explanation: item.explanation || '',
@@ -194,6 +194,7 @@ function renderQuiz() {
 
     state.quiz?.sections.forEach(sec => {
         const secEl = document.createElement('section');
+        let writtenNumber = 0;
         secEl.id = sec.id;
         secEl.className = 'quiz-section';
         secEl.dataset.sectionId = sec.id;
@@ -236,6 +237,8 @@ function renderQuiz() {
                     scEl.id = item.id || '';
                     scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
                     secEl.appendChild(scEl);
+                } else if ('marks' in item) {
+                    secEl.appendChild(renderWrittenQuestion(item, ++writtenNumber));
                 } else if (item.question) {
                     const subject = sec.subject || 'SQL';
                     const questionNumber = (questionNumbers.get(subject) ?? 0) + 1;
@@ -262,7 +265,10 @@ function renderQuiz() {
 // Filter sections based on selected Concept
 function applyConceptFilter() {
     testPrompt.hidden = state.activeConcept !== '';
-    btnJumpNext.toggleAttribute('disabled', state.activeConcept === '');
+    const selectedSection = state.quiz?.sections.find(section => section.id === state.activeConcept);
+    const writtenOnly = selectedSection?.items?.some(item => 'marks' in item)
+        && !selectedSection.items.some(item => 'options' in item);
+    btnJumpNext.toggleAttribute('disabled', state.activeConcept === '' || Boolean(writtenOnly));
     btnRestart.toggleAttribute('disabled', state.activeConcept === '');
     const secBlocks = document.querySelectorAll<HTMLElement>('.quiz-section');
     secBlocks.forEach(sec => {
@@ -426,7 +432,10 @@ function updateHUD() {
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     const accPct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
 
-    hudAnswered.textContent = `${answered} / ${total}`;
+    const writtenOnly = total === 0 && quizContent.querySelector('.quiz-section:not([hidden]) .written-question');
+    hudAnswered.textContent = writtenOnly ? 'Self-assessed' : `${answered} / ${total}`;
+    hudCorrect.hidden = Boolean(writtenOnly);
+    hudAccuracy.hidden = Boolean(writtenOnly);
     hudCorrect.textContent = `${correct} correct`;
     hudAccuracy.textContent = `${accPct}%`;
     hudProgressFill.style.width = `${pct}%`;
@@ -465,7 +474,7 @@ function renderResultsCard(total: number, correct: number, pct: number) {
         let secCorrect = 0;
 
         sec.items?.forEach(it => {
-            if (it.question) {
+            if ('options' in it && it.question) {
                 secTotal++;
                 if (state.userAnswers[it.id]?.isCorrect) secCorrect++;
             }
