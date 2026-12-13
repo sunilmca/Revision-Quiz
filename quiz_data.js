@@ -5599,7 +5599,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/vm-screenshot.png",
+              "src": "img/virtualization-assets/vm-screenshot.png",
               "alt": "Virtual machine windows (Microsoft, as credited on lecture p. 3)",
               "caption": "Virtual machine windows (Microsoft, as credited on lecture p. 3) — lecture PDF p. 3",
               "page": 3,
@@ -5607,7 +5607,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/hypervisor-comparison.png",
+              "src": "img/virtualization-assets/hypervisor-comparison.png",
               "alt": "Type 1 versus Type 2 layer architecture",
               "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
               "page": 7,
@@ -5636,7 +5636,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/server-consolidation.png",
+              "src": "img/virtualization-assets/server-consolidation.png",
               "alt": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6)",
               "caption": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6) — lecture PDF p. 6",
               "page": 6,
@@ -5685,7 +5685,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/hypervisor-comparison.png",
+              "src": "img/virtualization-assets/hypervisor-comparison.png",
               "alt": "Type 1 versus Type 2 layer architecture",
               "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
               "page": 7,
@@ -5719,7 +5719,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/type2-guests.png",
+              "src": "img/virtualization-assets/type2-guests.png",
               "alt": "Ubuntu, Kali and Windows XP guests",
               "caption": "Ubuntu, Kali and Windows XP guests — lecture PDF p. 19",
               "page": 19,
@@ -5727,7 +5727,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/host-guest-stack.svg",
+              "src": "img/virtualization-assets/host-guest-stack.svg",
               "alt": "Windows laptop running Ubuntu",
               "caption": "Windows laptop running Ubuntu — supplementary teaching diagram",
               "kind": "supplementary"
@@ -5774,7 +5774,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/type2-complete.png",
+              "src": "img/virtualization-assets/type2-complete.png",
               "alt": "Complete Type 2 architecture",
               "caption": "Complete Type 2 architecture — lecture PDF p. 20",
               "page": 20,
@@ -5782,7 +5782,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/jvm-stack.png",
+              "src": "img/virtualization-assets/jvm-stack.png",
               "alt": "Java application above JVM, host OS and hardware",
               "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
               "page": 25,
@@ -5816,7 +5816,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/jvm-stack.png",
+              "src": "img/virtualization-assets/jvm-stack.png",
               "alt": "Java application above JVM, host OS and hardware",
               "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
               "page": 25,
@@ -5824,7 +5824,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/jvm-execution.png",
+              "src": "img/virtualization-assets/jvm-execution.png",
               "alt": "Class loader, Java API, interpreter and host system",
               "caption": "Class loader, Java API, interpreter and host system — lecture PDF p. 26",
               "page": 26,
@@ -5832,7 +5832,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/java-portability.svg",
+              "src": "img/virtualization-assets/java-portability.svg",
               "alt": "Java portability: compile once, run on compatible JVMs",
               "caption": "Java portability: compile once, run on compatible JVMs — supplementary teaching diagram",
               "kind": "supplementary"
@@ -5859,7 +5859,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/hypervisor-comparison.png",
+              "src": "img/virtualization-assets/hypervisor-comparison.png",
               "alt": "Type 1 versus Type 2 layer architecture",
               "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
               "page": 7,
@@ -5908,7 +5908,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/type1-complete.png",
+              "src": "img/virtualization-assets/type1-complete.png",
               "alt": "Complete Type 1 architecture and separate management PC",
               "caption": "Complete Type 1 architecture and separate management PC — lecture PDF p. 15",
               "page": 15,
@@ -5957,7 +5957,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/type2-complete.png",
+              "src": "img/virtualization-assets/type2-complete.png",
               "alt": "Complete Type 2 architecture",
               "caption": "Complete Type 2 architecture — lecture PDF p. 20",
               "page": 20,
@@ -5991,7 +5991,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/type2-services.png",
+              "src": "img/virtualization-assets/type2-services.png",
               "alt": "Conceptual guest-to-host service mapping",
               "caption": "Conceptual guest-to-host service mapping — lecture PDF p. 22",
               "page": 22,
@@ -6040,7 +6040,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/server-consolidation.png",
+              "src": "img/virtualization-assets/server-consolidation.png",
               "alt": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6)",
               "caption": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6) — lecture PDF p. 6",
               "page": 6,
@@ -6048,7 +6048,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/hypervisor-comparison.png",
+              "src": "img/virtualization-assets/hypervisor-comparison.png",
               "alt": "Type 1 versus Type 2 layer architecture",
               "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
               "page": 7,
@@ -6082,7 +6082,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/jvm-stack.png",
+              "src": "img/virtualization-assets/jvm-stack.png",
               "alt": "Java application above JVM, host OS and hardware",
               "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
               "page": 25,
@@ -6090,7 +6090,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/jvm-execution.png",
+              "src": "img/virtualization-assets/jvm-execution.png",
               "alt": "Class loader, Java API, interpreter and host system",
               "caption": "Class loader, Java API, interpreter and host system — lecture PDF p. 26",
               "page": 26,
@@ -6098,7 +6098,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/java-portability.svg",
+              "src": "img/virtualization-assets/java-portability.svg",
               "alt": "Java portability: compile once, run on compatible JVMs",
               "caption": "Java portability: compile once, run on compatible JVMs — supplementary teaching diagram",
               "kind": "supplementary"
@@ -6140,7 +6140,7 @@ window.DEFAULT_QUIZ_DATA = {
           ],
           "answerVisuals": [
             {
-              "src": "virtualization-assets/hypervisor-comparison.png",
+              "src": "img/virtualization-assets/hypervisor-comparison.png",
               "alt": "Type 1 versus Type 2 layer architecture",
               "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
               "page": 7,
@@ -6148,7 +6148,7 @@ window.DEFAULT_QUIZ_DATA = {
               "kind": "lecture"
             },
             {
-              "src": "virtualization-assets/type2-complete.png",
+              "src": "img/virtualization-assets/type2-complete.png",
               "alt": "Complete Type 2 architecture",
               "caption": "Complete Type 2 architecture — lecture PDF p. 20",
               "page": 20,
