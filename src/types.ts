@@ -33,11 +33,21 @@ interface Scenario {
     question?: never;
 }
 
-export interface WrittenQuestion {
+export interface AnswerVisual {
+    src: string;
+    alt: string;
+    caption: string;
+    kind: 'lecture' | 'supplementary';
+    page?: number;
+    file?: string;
+}
+
+export interface WrittenQuestion extends Partial<Pick<Explanation, 'explanationImage' | 'explanationImageAlt'>> {
     id: string;
     type?: 'written';
     question: string;
-    marks: number;
+    marks: number | null;
+    answerVisuals?: AnswerVisual[];
     answer: string;
     context?: Context;
     references?: Reference[];

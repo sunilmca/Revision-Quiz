@@ -129,16 +129,46 @@
         <legend class="written-question__prompt">${number}. ${escapeHtml(item.question)}</legend>
         ${renderQuestionContext(item.context)}
         <label class="written-question__label">
-            Your answer (${escapeHtml(item.marks)} ${item.marks === 1 ? "mark" : "marks"})
+            Your answer${item.marks == null ? "" : ` (${escapeHtml(item.marks)} ${item.marks === 1 ? "mark" : "marks"})`}
             <textarea class="written-question__answer" rows="4"></textarea>
         </label>
         <details class="written-question__guide">
-            <summary>Reveal marking guide</summary>
+            <summary>${item.marks == null ? "Reveal model answer" : "Reveal marking guide"}</summary>
             <p class="written-question__model">${escapeHtml(item.answer)}</p>
+            ${renderExplanationImage(item.explanationImage, item.explanationImageAlt)}
+            <div class="written-question__visuals"></div>
             <div class="question__references">${referenceLinks(item.references, item.referenceLabel)}</div>
         </details>
     `;
+    if (item.answerVisuals?.length) {
+      const guide = card.querySelector(".written-question__guide");
+      guide.addEventListener("toggle", () => {
+        const visuals = card.querySelector(".written-question__visuals");
+        if (guide.open && !visuals.childElementCount) {
+          visuals.innerHTML = renderAnswerVisuals(item.answerVisuals);
+        }
+      });
+    }
     return card;
+  }
+  function renderAnswerVisuals(visuals) {
+    return visuals.map((visual) => {
+      const src = getSafeExplanationImageSrc(visual.src);
+      if (!src) return "";
+      const source = visual.file ? referenceLinks([{
+        file: visual.file,
+        page: visual.page,
+        label: visual.page ? `Lecture PDF p. ${visual.page}` : "Lecture PDF"
+      }], "Source") : "";
+      return `<figure class="written-question__visual">
+            <a href="${escapeHtml(src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`Enlarge: ${visual.alt}`)}">
+                <img class="written-question__visual-image" src="${escapeHtml(src)}" alt="${escapeHtml(visual.alt)}" loading="lazy">
+            </a>
+            <figcaption><strong>${visual.kind === "supplementary" ? "Supplementary teaching diagram" : "Lecture figure"}</strong>: ${escapeHtml(visual.caption)}<br>
+                <a class="review-link" href="${escapeHtml(src)}" target="_blank" rel="noopener">Open full-size visual</a> ${source}
+            </figcaption>
+        </figure>`;
+    }).join("");
   }
   function referenceLinks(references, prefix = "Review source") {
     return (references || []).map((reference) => {
@@ -244,7 +274,7 @@
     const src = getSafeExplanationImageSrc(source);
     if (!src) return "";
     const imageAlt = alt || "Explanation illustration";
-    return `<div class="feedback__figure"><img class="feedback__image" src="${escapeHtml(src)}" alt="${escapeHtml(imageAlt)}" loading="lazy"></div>`;
+    return `<div class="feedback__figure" tabindex="0" role="region" aria-label="Explanation diagram; scroll horizontally if needed"><img class="feedback__image" src="${escapeHtml(src)}" alt="${escapeHtml(imageAlt)}" loading="lazy"></div><a class="review-link" href="${escapeHtml(src)}" target="_blank" rel="noopener">Open full-size diagram</a>`;
   }
   function renderFeedbackContent(isCorrect, correctVal, correctText, explanation, explanationImage, explanationImageAlt, references, referenceLabel) {
     const summary = isCorrect ? `<strong>Correct.</strong>` : `<strong>Incorrect.</strong> Correct answer: <strong>${correctVal}. ${correctText}</strong>.`;
@@ -344,7 +374,7 @@
     themeToggle.setAttribute("aria-label", themeToggle.title);
     localStorage.setItem("revision-quiz-theme", isDark ? "dark" : "light");
   }
-  setTheme(localStorage.getItem("revision-quiz-theme") === "dark");
+  setTheme(localStorage.getItem("revision-quiz-theme") !== "light");
   themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
   btnMoreMenu.addEventListener("click", (event) => {
     event.stopPropagation();

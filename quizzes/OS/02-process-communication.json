@@ -36,7 +36,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "IPC lets cooperating processes exchange information and coordinate activity.",
+      "explanation": "An independent process cannot affect or be affected by another process. Cooperating processes can affect one another, so IPC provides mechanisms to exchange information and coordinate their activities.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -69,7 +69,7 @@
         }
       ],
       "answer": "D",
-      "explanation": "Shared memory and message passing are the two models.",
+      "explanation": "Shared memory exchanges data by reading and writing a common memory region. Message passing exchanges messages using send and receive operations, typically through the kernel.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -78,7 +78,9 @@
           "page": 7
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "explanationImage": "img/os/ipc-models.svg",
+      "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
     },
     {
       "id": "os-ipc-q3",
@@ -102,7 +104,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "Multiple users or processes may need the same information.",
+      "explanation": "Information sharing means multiple users or processes need access to the same information, such as a shared file. It does not necessarily mean the task finishes faster.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -135,7 +137,7 @@
         }
       ],
       "answer": "D",
-      "explanation": "Dividing computation into concurrent subtasks can improve speed.",
+      "explanation": "Computation speedup divides a task into smaller subtasks that can execute concurrently. The goal is faster completion; actual speedup depends on available processing resources and overhead (additional clarification).",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -149,7 +151,9 @@
           "page": 5
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/computation-speedup.svg",
+      "explanationImageAlt": "A single process handles T1 to T4 in sequence. Separate processes can execute the subtasks concurrently when resources permit. Speedup depends on resources and overhead."
     },
     {
       "id": "os-ipc-q5",
@@ -173,7 +177,7 @@
         }
       ],
       "answer": "C",
-      "explanation": "Modularity divides system functions into separate processes.",
+      "explanation": "Modularity means dividing system functions into separate cooperating processes. Unlike computation speedup, the main goal here is a modular system structure.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -206,7 +210,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "Convenience allows a user to work on multiple tasks at the same time.",
+      "explanation": "Convenience allows a user to perform several tasks at the same time, such as editing and printing. The focus is the user’s ability to multitask.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -239,7 +243,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "The kernel helps establish the region; processes then exchange data by reading and writing it.",
+      "explanation": "A system call establishes the shared region so the kernel knows about it. Once established, processes exchange information through reads and writes rather than requiring a kernel-mediated message for every transfer.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -253,7 +257,9 @@
           "page": 59
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "explanationImage": "img/os/ipc-models.svg",
+      "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
     },
     {
       "id": "os-ipc-q8",
@@ -277,13 +283,18 @@
         }
       ],
       "answer": "D",
-      "explanation": "Synchronization ensures correct ordering and avoids conflicting updates.",
+      "explanation": "The processes must synchronize their access: a consumer must wait for valid data and multiple producers must avoid conflicting updates to the same data. Otherwise incorrect data or race conditions may result.",
       "referenceLabel": "Review source",
       "references": [
         {
           "label": "Shared-Memory — PDF p. 18",
           "file": "reference/OS/8- Process Communication sep26.pdf",
           "page": 18
+        },
+        {
+          "label": "Tutorial 5 — Q2, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
         }
       ],
       "difficulty": "medium"
@@ -310,7 +321,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "The producer must make the data available before it is consumed.",
+      "explanation": "Correct order: producer writes data into the buffer, then consumer reads it. If the consumer reads first, the buffer may be empty or contain outdated data. The problem is lack of synchronization, not CPU priority.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -339,7 +350,9 @@
           "page": 18
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/producer-consumer.svg",
+      "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
     },
     {
       "id": "os-ipc-q10",
@@ -363,7 +376,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "Without coordination, both can select the same slot and interfere with each other.",
+      "explanation": "In the lecture example, processes B and C may both read Next = 8 before either reserves the slot. Both may write to slot 8, causing one print request to be lost. Synchronizing slot selection and update prevents the conflict.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -377,7 +390,9 @@
           "page": 23
         }
       ],
-      "difficulty": "challenging"
+      "difficulty": "challenging",
+      "explanationImage": "img/os/spooler-race.svg",
+      "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
     },
     {
       "id": "os-ipc-q11",
@@ -401,7 +416,7 @@
         }
       ],
       "answer": "D",
-      "explanation": "Conflicting concurrent accesses can cause data integrity problems.",
+      "explanation": "A race condition occurs when concurrent operations on a shared resource produce an outcome that depends on their timing or order. Conflicting updates may corrupt data. Merely running concurrently does not necessarily cause a race (technical clarification).",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -418,6 +433,11 @@
           "label": "Race Condition in Shared-Memory — PDF p. 23",
           "file": "reference/OS/8- Process Communication sep26.pdf",
           "page": 23
+        },
+        {
+          "label": "Tutorial 5 — Q4, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
         }
       ],
       "difficulty": "medium"
@@ -444,7 +464,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "The lecture identifies send and receive as the two basic operations.",
+      "explanation": "The two basic operations are send(receiver, message) and receive(source, message). They allow processes to communicate without directly reading or writing a common memory region.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -477,7 +497,7 @@
         }
       ],
       "answer": "C",
-      "explanation": "Fixed lengths simplify the system but may require programmer-side splitting.",
+      "explanation": "Fixed-size messages simplify system implementation because each message has a predetermined size, but the programmer may need to split the data. Variable-size messages shift more of this work to the system.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -491,7 +511,9 @@
           "page": 30
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-sizes.svg",
+      "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
     },
     {
       "id": "os-ipc-q14",
@@ -515,7 +537,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "Split into Good , Morni, and ng (padding the final chunk if required).",
+      "explanation": "Good Morning contains 12 characters including the space. With five payload characters per message, 12 = 5 + 5 + 2, so three messages are needed: \"Good \", \"Morni\", \"ng\". Pad the final chunk if exactly five characters are required.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -529,7 +551,9 @@
           "page": 30
         }
       ],
-      "difficulty": "challenging"
+      "difficulty": "challenging",
+      "explanationImage": "img/os/message-sizes.svg",
+      "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
     },
     {
       "id": "os-ipc-q15",
@@ -553,7 +577,7 @@
         }
       ],
       "answer": "D",
-      "explanation": "The header stores metadata; the body stores the information to transfer.",
+      "explanation": "The header contains control information such as message type, destination, source and length. The body contains the actual information being transmitted.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -562,7 +586,9 @@
           "page": 29
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "explanationImage": "img/os/message-packet.svg",
+      "explanationImageAlt": "The header contains type, source, destination and length. The body contains the actual payload. Example: Hello is the payload."
     },
     {
       "id": "os-ipc-q16",
@@ -586,7 +612,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "The lecture lists these three message-passing implementation issues.",
+      "explanation": "The three issues are addressing (direct or indirect), waiting behaviour (synchronous or asynchronous), and buffering (temporary storage of messages). These are separate design choices.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -619,7 +645,7 @@
         }
       ],
       "answer": "C",
-      "explanation": "Direct communication explicitly names the partner process.",
+      "explanation": "Direct communication explicitly names the other process, for example send(Q, message) and receive(P, message). The kernel establishes the link automatically; the lecture describes one link per pair, usually bidirectional.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -633,7 +659,9 @@
           "page": 35
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
     },
     {
       "id": "os-ipc-q18",
@@ -657,7 +685,7 @@
         }
       ],
       "answer": "B",
-      "explanation": "A common mailbox establishes the link and can be associated with multiple processes.",
+      "explanation": "Indirect communication uses a shared mailbox or port with a unique ID. Processes name the mailbox rather than each other. A mailbox link may be associated with multiple processes.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -676,7 +704,9 @@
           "page": 44
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
     },
     {
       "id": "os-ipc-q19",
@@ -700,7 +730,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "The lecture specifies creation, communication and destruction.",
+      "explanation": "The lecture sequence is to create a mailbox, exchange messages through it, then destroy it when no longer needed. Both send and receive identify the mailbox.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -713,7 +743,7 @@
     },
     {
       "id": "os-ipc-q20",
-      "question": "P and Q both use mailbox A, and Q also uses mailbox B with R. Which claim is consistent with the lecture?",
+      "question": "P and Q share mailbox A, Q and R share mailbox B, and P and Q also share mailbox C. Which property does this illustrate?",
       "options": [
         {
           "key": "A",
@@ -733,7 +763,7 @@
         }
       ],
       "answer": "C",
-      "explanation": "Indirect communication supports flexible links through common mailboxes.",
+      "explanation": "Q can communicate using more than one mailbox, and P and Q share two links (A and C). The lecture allows multiple processes per mailbox link and several links per pair.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -752,7 +782,9 @@
           "page": 44
         }
       ],
-      "difficulty": "challenging"
+      "difficulty": "challenging",
+      "explanationImage": "img/os/mailbox-links.svg",
+      "explanationImageAlt": "Mailbox A connects P and Q, B connects Q and R, C connects P and Q. A pair can share several mailboxes, and therefore several links."
     },
     {
       "id": "os-ipc-q21",
@@ -776,7 +808,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "Synchronous communication requires the sender to wait for receipt as described in the lecture.",
+      "explanation": "In the lecture’s synchronous model, the sender waits for receipt or confirmation before continuing. The receiver (or mailbox, depending on the model) must accept the message. Direct versus indirect addressing is a separate choice.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -793,9 +825,16 @@
           "label": "Synchronous — PDF p. 53",
           "file": "reference/OS/8- Process Communication sep26.pdf",
           "page": 53
+        },
+        {
+          "label": "Tutorial 5 — Q3, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-timing.svg",
+      "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
     },
     {
       "id": "os-ipc-q22",
@@ -819,7 +858,7 @@
         }
       ],
       "answer": "A",
-      "explanation": "Asynchronous sending can continue without waiting, using a buffer in the lecture example.",
+      "explanation": "Asynchronous sending allows the sender to continue without waiting for the receiving process to accept each message. The lecture illustrates a temporary queue. Additional clarification: this does not guarantee that sending can never block when resources are exhausted.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -838,7 +877,9 @@
           "page": 58
         }
       ],
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-timing.svg",
+      "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
     },
     {
       "id": "os-ipc-q23",
@@ -862,7 +903,7 @@
         }
       ],
       "answer": "C",
-      "explanation": "Messages reside in a temporary queue before delivery or consumption.",
+      "explanation": "A buffer temporarily stores messages until they can be received. It separates the time of sending from the time of receiving; enqueueing a message does not mean the receiver has already read it.",
       "referenceLabel": "Review source",
       "references": [
         {
@@ -876,7 +917,9 @@
           "page": 58
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "explanationImage": "img/os/message-timing.svg",
+      "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
     },
     {
       "id": "os-ipc-q24",
@@ -900,16 +943,23 @@
         }
       ],
       "answer": "C",
-      "explanation": "System calls establish shared memory, then processes access the shared region directly.",
+      "explanation": "Shared memory requires kernel assistance to establish the region. Once established, ordinary reads and writes can exchange data without a system call for each transfer. Synchronization is still necessary; speed is a general comparison, not an absolute guarantee.",
       "referenceLabel": "Review source",
       "references": [
         {
           "label": "Shared-Memory vs. Message Passing — PDF p. 59",
           "file": "reference/OS/8- Process Communication sep26.pdf",
           "page": 59
+        },
+        {
+          "label": "Tutorial 5 — Q1, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
         }
       ],
-      "difficulty": "challenging"
+      "difficulty": "challenging",
+      "explanationImage": "img/os/ipc-models.svg",
+      "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
     },
     {
       "id": "os-ipc-q25",
@@ -933,16 +983,627 @@
         }
       ],
       "answer": "D",
-      "explanation": "The comparison slide identifies message passing as easier for inter-computer communication and useful for smaller data exchanges.",
+      "explanation": "The lecture describes message passing as useful for smaller data exchanges and easier to implement between computers. Shared memory is convenient within the same system. Message passing is also possible on one computer.",
       "referenceLabel": "Review source",
       "references": [
         {
           "label": "Shared-Memory vs. Message Passing — PDF p. 59",
           "file": "reference/OS/8- Process Communication sep26.pdf",
           "page": 59
+        },
+        {
+          "label": "Tutorial 5 — Q1, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
         }
       ],
       "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q26",
+      "question": "Which statement correctly describes an independent process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It must communicate through a mailbox"
+        },
+        {
+          "key": "B",
+          "text": "It cannot affect or be affected by another process"
+        },
+        {
+          "key": "C",
+          "text": "It must share its address space"
+        },
+        {
+          "key": "D",
+          "text": "It always executes alone on the CPU"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Independence concerns interaction with other processes, not whether the CPU runs other processes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 2",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 2
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "os-ipc-q27",
+      "question": "Which sequence correctly represents the synchronized producer-consumer example?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consumer reads, then producer writes"
+        },
+        {
+          "key": "B",
+          "text": "Both overwrite the same data"
+        },
+        {
+          "key": "C",
+          "text": "Producer writes to the buffer, then consumer reads"
+        },
+        {
+          "key": "D",
+          "text": "Consumer reads before checking whether data exists"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The producer places valid data in shared memory before the consumer retrieves that item.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 10",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 10
+        },
+        {
+          "label": "Process Communication — PDF p. 12",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 12
+        },
+        {
+          "label": "Process Communication — PDF p. 13",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 13
+        },
+        {
+          "label": "Process Communication — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Tutorial 5 — Q2, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/producer-consumer.svg",
+      "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
+    },
+    {
+      "id": "os-ipc-q28",
+      "question": "Two producers need to update the same shared data. What should be ensured?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Their conflicting updates are coordinated"
+        },
+        {
+          "key": "B",
+          "text": "Both overwrite the data simultaneously"
+        },
+        {
+          "key": "C",
+          "text": "The producers have identical PIDs"
+        },
+        {
+          "key": "D",
+          "text": "The consumer always runs first"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Synchronization prevents conflicting updates and protects data integrity.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Process Communication — PDF p. 19",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 19
+        },
+        {
+          "label": "Process Communication — PDF p. 24",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 24
+        },
+        {
+          "label": "Tutorial 5 — Q2, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "os-ipc-q29",
+      "question": "In the printer spooler example, Next = 8. B and C both read 8 before either changes Next. What is the likely risk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both jobs are guaranteed to print"
+        },
+        {
+          "key": "B",
+          "text": "Next automatically becomes 10"
+        },
+        {
+          "key": "C",
+          "text": "B must finish printing first"
+        },
+        {
+          "key": "D",
+          "text": "Both may write to slot 8 and one request may be lost"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Both processes choose the same free slot because reading and updating Next were not coordinated. The later write can overwrite the earlier one.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 22",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 22
+        },
+        {
+          "label": "Process Communication — PDF p. 23",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 23
+        },
+        {
+          "label": "Process Communication — PDF p. 24",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 24
+        },
+        {
+          "label": "Tutorial 5 — Q4, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "challenging",
+      "explanationImage": "img/os/spooler-race.svg",
+      "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
+    },
+    {
+      "id": "os-ipc-q30",
+      "question": "Which action directly addresses the printer spooler race condition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the message header size"
+        },
+        {
+          "key": "B",
+          "text": "Synchronize selection and reservation of the next free slot"
+        },
+        {
+          "key": "C",
+          "text": "Give every process the same slot"
+        },
+        {
+          "key": "D",
+          "text": "Remove the printer daemon"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Process synchronization is the solution named on page 24. Coordinating the entire slot-selection and reservation operation is an explanatory application; detailed locking algorithms are not taught here.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 23",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 23
+        },
+        {
+          "label": "Process Communication — PDF p. 24",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 24
+        },
+        {
+          "label": "Tutorial 5 — Q4, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/spooler-race.svg",
+      "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
+    },
+    {
+      "id": "os-ipc-q31",
+      "question": "What is the trade-off of variable-size messages as presented in the lecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Simpler for programmer, more work for system"
+        },
+        {
+          "key": "B",
+          "text": "Simpler for both because no processing is required"
+        },
+        {
+          "key": "C",
+          "text": "Programmer must always split each message into five characters"
+        },
+        {
+          "key": "D",
+          "text": "Only the header may vary"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The programmer can submit the whole message; the system handles the splitting when needed. This is the lecture’s simplified comparison.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 28",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 28
+        },
+        {
+          "label": "Process Communication — PDF p. 30",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 30
+        },
+        {
+          "label": "Process Communication — PDF p. 32",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 32
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-sizes.svg",
+      "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
+    },
+    {
+      "id": "os-ipc-q32",
+      "question": "P sends a direct message to Q. Which matching operations use the correct process names?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P: send(P,m); Q: receive(Q,m)"
+        },
+        {
+          "key": "B",
+          "text": "P: send(A,m); Q: receive(A,m), where A is a mailbox"
+        },
+        {
+          "key": "C",
+          "text": "P: receive(Q,m); Q: send(P,m)"
+        },
+        {
+          "key": "D",
+          "text": "P: send(Q,m); Q: receive(P,m)"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The sender names the destination Q and the receiver names the source P. Naming a mailbox would be indirect communication.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 34",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 34
+        },
+        {
+          "label": "Process Communication — PDF p. 35",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 35
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+    },
+    {
+      "id": "os-ipc-q33",
+      "question": "Which property distinguishes direct communication from indirect communication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direct communication requires a common mailbox"
+        },
+        {
+          "key": "B",
+          "text": "Direct communication uses exactly one link per process pair, as described in the lecture"
+        },
+        {
+          "key": "C",
+          "text": "Direct links are always unidirectional"
+        },
+        {
+          "key": "D",
+          "text": "Indirect communication requires explicitly naming the other process"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Direct links are automatically established via the kernel and usually bidirectional. Indirect communication can use multiple mailbox links.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 35",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 35
+        },
+        {
+          "label": "Process Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+    },
+    {
+      "id": "os-ipc-q34",
+      "question": "P sends through mailbox M. Which receive call should Q use in the lecture’s indirect model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "receive(P,m)"
+        },
+        {
+          "key": "B",
+          "text": "send(M,m)"
+        },
+        {
+          "key": "C",
+          "text": "receive(M,m)"
+        },
+        {
+          "key": "D",
+          "text": "receive(Q,m)"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Both processes identify the shared mailbox M. The receiver does not need to name the sender explicitly.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        },
+        {
+          "label": "Process Communication — PDF p. 37",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 37
+        },
+        {
+          "label": "Process Communication — PDF p. 38",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 38
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+    },
+    {
+      "id": "os-ipc-q35",
+      "question": "One mailbox is shared by P1, P2 and P3. Which conclusion is justified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A mailbox link can involve more than two processes"
+        },
+        {
+          "key": "B",
+          "text": "Each message must be copied to all receivers"
+        },
+        {
+          "key": "C",
+          "text": "The processes must use direct addressing"
+        },
+        {
+          "key": "D",
+          "text": "Each process needs its own unique mailbox to communicate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The lecture shows one-to-many and many-to-many links. It does not specify guaranteed broadcast delivery to every receiver.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 36",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 36
+        },
+        {
+          "label": "Process Communication — PDF p. 41",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 41
+        },
+        {
+          "label": "Process Communication — PDF p. 44",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 44
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-addressing.svg",
+      "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+    },
+    {
+      "id": "os-ipc-q36",
+      "question": "In the lecture’s synchronous example, P sends to Q but Q has not yet confirmed receipt. What happens to P?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P must terminate"
+        },
+        {
+          "key": "B",
+          "text": "P immediately sends the next message"
+        },
+        {
+          "key": "C",
+          "text": "P changes to shared memory automatically"
+        },
+        {
+          "key": "D",
+          "text": "P waits before continuing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The synchronous example shows the sender suspended until confirmation is received, after which it can continue.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 46",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 46
+        },
+        {
+          "label": "Process Communication — PDF p. 49",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 49
+        },
+        {
+          "label": "Process Communication — PDF p. 50",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 50
+        },
+        {
+          "label": "Process Communication — PDF p. 52",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 52
+        },
+        {
+          "label": "Process Communication — PDF p. 53",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 53
+        },
+        {
+          "label": "Tutorial 5 — Q3, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-timing.svg",
+      "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+    },
+    {
+      "id": "os-ipc-q37",
+      "question": "For asynchronous message passing, a message has entered the buffer but the receiver has not read it. What can the sender normally do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue its remaining task without waiting for receipt"
+        },
+        {
+          "key": "B",
+          "text": "Assume the receiver has processed the message"
+        },
+        {
+          "key": "C",
+          "text": "Destroy the receiving process"
+        },
+        {
+          "key": "D",
+          "text": "Wait for confirmation in every case"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Asynchronous communication separates sending from receiving. The buffer temporarily holds the message; it does not certify that the receiver has read it.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 46",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 46
+        },
+        {
+          "label": "Process Communication — PDF p. 54",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 54
+        },
+        {
+          "label": "Process Communication — PDF p. 58",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 58
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/message-timing.svg",
+      "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+    },
+    {
+      "id": "os-ipc-q38",
+      "question": "Which pair of statements about the two IPC models is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shared memory needs a system call for every read; message passing never uses the kernel"
+        },
+        {
+          "key": "B",
+          "text": "Both models require processes to directly access the same data region"
+        },
+        {
+          "key": "C",
+          "text": "Shared memory needs synchronization of shared data; message passing typically uses kernel-mediated send/receive"
+        },
+        {
+          "key": "D",
+          "text": "Message passing can only be used across computers"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Shared memory uses direct access after setup, with synchronization. Message passing uses send/receive operations and typically involves the kernel. The lecture calls it easier to implement because shared-memory conflicts are avoided; protocol coordination can still be needed (clarification).",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Process Communication — PDF p. 9",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 9
+        },
+        {
+          "label": "Process Communication — PDF p. 18",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Process Communication — PDF p. 27",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 27
+        },
+        {
+          "label": "Process Communication — PDF p. 59",
+          "file": "reference/OS/8- Process Communication sep26.pdf",
+          "page": 59
+        },
+        {
+          "label": "Tutorial 5 — Q1, PDF p. 1",
+          "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "medium",
+      "explanationImage": "img/os/ipc-models.svg",
+      "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
     }
   ]
 }

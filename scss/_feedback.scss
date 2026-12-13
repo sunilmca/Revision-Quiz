@@ -90,6 +90,7 @@
 
 .feedback__figure {
     margin-top: 10px;
+    overflow-x: auto;
 }
 
 .feedback__image {
@@ -101,4 +102,12 @@
     border: 1px solid currentColor;
     border-radius: 7px;
     background: #ffffff;
+}
+
+// Keep diagram labels readable on phones; the figure contains horizontal scrolling.
+@media (max-width: 600px) {
+    .feedback__image {
+        min-width: 560px;
+        max-height: none;
+    }
 }

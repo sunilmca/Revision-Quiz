@@ -1141,6 +1141,23 @@ body.locked {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.written-question__visual {
+  margin: 16px 0;
+}
+.written-question__visual figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.written-question__visual-image {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+}
 
 /* Feedback Box */
 .feedback:empty {
@@ -1234,6 +1251,7 @@ body.locked {
 
 .feedback__figure {
   margin-top: 10px;
+  overflow-x: auto;
 }
 
 .feedback__image {
@@ -1247,6 +1265,12 @@ body.locked {
   background: #ffffff;
 }
 
+@media (max-width: 600px) {
+  .feedback__image {
+    min-width: 560px;
+    max-height: none;
+  }
+}
 /* Section E - Concise ERD */
 .erd {
   background: #ffffff;

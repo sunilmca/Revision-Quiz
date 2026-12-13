@@ -50,7 +50,7 @@ function setTheme(isDark: boolean) {
     localStorage.setItem('revision-quiz-theme', isDark ? 'dark' : 'light');
 }
 
-setTheme(localStorage.getItem('revision-quiz-theme') === 'dark');
+setTheme(localStorage.getItem('revision-quiz-theme') !== 'light');
 themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
 
 btnMoreMenu.addEventListener('click', (event) => {

@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Revision Quiz</title>
+    <script>
+        // Apply the saved choice before painting, including the PIN screen.
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('revision-quiz-theme') === 'light' ? 'light' : 'dark';
+        } catch { /* Keep the default when browser storage is unavailable. */ }
+    </script>
     <!-- Offline fallback data for direct file:// execution -->
     <script src="quiz_data.js"></script>
     <link rel="stylesheet" href="scss/main.css">

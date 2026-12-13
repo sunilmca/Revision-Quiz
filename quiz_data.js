@@ -3985,7 +3985,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "IPC lets cooperating processes exchange information and coordinate activity.",
+          "explanation": "An independent process cannot affect or be affected by another process. Cooperating processes can affect one another, so IPC provides mechanisms to exchange information and coordinate their activities.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4018,7 +4018,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "Shared memory and message passing are the two models.",
+          "explanation": "Shared memory exchanges data by reading and writing a common memory region. Message passing exchanges messages using send and receive operations, typically through the kernel.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4027,7 +4027,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 7
             }
           ],
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
         },
         {
           "id": "os-ipc-q3",
@@ -4051,7 +4053,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "Multiple users or processes may need the same information.",
+          "explanation": "Information sharing means multiple users or processes need access to the same information, such as a shared file. It does not necessarily mean the task finishes faster.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4084,7 +4086,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "Dividing computation into concurrent subtasks can improve speed.",
+          "explanation": "Computation speedup divides a task into smaller subtasks that can execute concurrently. The goal is faster completion; actual speedup depends on available processing resources and overhead (additional clarification).",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4098,7 +4100,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 5
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/computation-speedup.svg",
+          "explanationImageAlt": "A single process handles T1 to T4 in sequence. Separate processes can execute the subtasks concurrently when resources permit. Speedup depends on resources and overhead."
         },
         {
           "id": "os-ipc-q5",
@@ -4122,7 +4126,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "Modularity divides system functions into separate processes.",
+          "explanation": "Modularity means dividing system functions into separate cooperating processes. Unlike computation speedup, the main goal here is a modular system structure.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4155,7 +4159,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "Convenience allows a user to work on multiple tasks at the same time.",
+          "explanation": "Convenience allows a user to perform several tasks at the same time, such as editing and printing. The focus is the user’s ability to multitask.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4188,7 +4192,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "The kernel helps establish the region; processes then exchange data by reading and writing it.",
+          "explanation": "A system call establishes the shared region so the kernel knows about it. Once established, processes exchange information through reads and writes rather than requiring a kernel-mediated message for every transfer.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4202,7 +4206,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 59
             }
           ],
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
         },
         {
           "id": "os-ipc-q8",
@@ -4226,13 +4232,18 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "Synchronization ensures correct ordering and avoids conflicting updates.",
+          "explanation": "The processes must synchronize their access: a consumer must wait for valid data and multiple producers must avoid conflicting updates to the same data. Otherwise incorrect data or race conditions may result.",
           "referenceLabel": "Review source",
           "references": [
             {
               "label": "Shared-Memory — PDF p. 18",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 18
+            },
+            {
+              "label": "Tutorial 5 — Q2, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
             }
           ],
           "difficulty": "medium"
@@ -4259,7 +4270,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "The producer must make the data available before it is consumed.",
+          "explanation": "Correct order: producer writes data into the buffer, then consumer reads it. If the consumer reads first, the buffer may be empty or contain outdated data. The problem is lack of synchronization, not CPU priority.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4288,7 +4299,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 18
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/producer-consumer.svg",
+          "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
         },
         {
           "id": "os-ipc-q10",
@@ -4312,7 +4325,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "Without coordination, both can select the same slot and interfere with each other.",
+          "explanation": "In the lecture example, processes B and C may both read Next = 8 before either reserves the slot. Both may write to slot 8, causing one print request to be lost. Synchronizing slot selection and update prevents the conflict.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4326,7 +4339,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 23
             }
           ],
-          "difficulty": "challenging"
+          "difficulty": "challenging",
+          "explanationImage": "img/os/spooler-race.svg",
+          "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
         },
         {
           "id": "os-ipc-q11",
@@ -4350,7 +4365,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "Conflicting concurrent accesses can cause data integrity problems.",
+          "explanation": "A race condition occurs when concurrent operations on a shared resource produce an outcome that depends on their timing or order. Conflicting updates may corrupt data. Merely running concurrently does not necessarily cause a race (technical clarification).",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4367,6 +4382,11 @@ window.DEFAULT_QUIZ_DATA = {
               "label": "Race Condition in Shared-Memory — PDF p. 23",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 23
+            },
+            {
+              "label": "Tutorial 5 — Q4, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
             }
           ],
           "difficulty": "medium"
@@ -4393,7 +4413,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "The lecture identifies send and receive as the two basic operations.",
+          "explanation": "The two basic operations are send(receiver, message) and receive(source, message). They allow processes to communicate without directly reading or writing a common memory region.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4426,7 +4446,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "Fixed lengths simplify the system but may require programmer-side splitting.",
+          "explanation": "Fixed-size messages simplify system implementation because each message has a predetermined size, but the programmer may need to split the data. Variable-size messages shift more of this work to the system.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4440,7 +4460,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 30
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-sizes.svg",
+          "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
         },
         {
           "id": "os-ipc-q14",
@@ -4464,7 +4486,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "Split into Good , Morni, and ng (padding the final chunk if required).",
+          "explanation": "Good Morning contains 12 characters including the space. With five payload characters per message, 12 = 5 + 5 + 2, so three messages are needed: \"Good \", \"Morni\", \"ng\". Pad the final chunk if exactly five characters are required.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4478,7 +4500,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 30
             }
           ],
-          "difficulty": "challenging"
+          "difficulty": "challenging",
+          "explanationImage": "img/os/message-sizes.svg",
+          "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
         },
         {
           "id": "os-ipc-q15",
@@ -4502,7 +4526,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "The header stores metadata; the body stores the information to transfer.",
+          "explanation": "The header contains control information such as message type, destination, source and length. The body contains the actual information being transmitted.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4511,7 +4535,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 29
             }
           ],
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "explanationImage": "img/os/message-packet.svg",
+          "explanationImageAlt": "The header contains type, source, destination and length. The body contains the actual payload. Example: Hello is the payload."
         },
         {
           "id": "os-ipc-q16",
@@ -4535,7 +4561,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "The lecture lists these three message-passing implementation issues.",
+          "explanation": "The three issues are addressing (direct or indirect), waiting behaviour (synchronous or asynchronous), and buffering (temporary storage of messages). These are separate design choices.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4568,7 +4594,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "Direct communication explicitly names the partner process.",
+          "explanation": "Direct communication explicitly names the other process, for example send(Q, message) and receive(P, message). The kernel establishes the link automatically; the lecture describes one link per pair, usually bidirectional.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4582,7 +4608,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 35
             }
           ],
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
         },
         {
           "id": "os-ipc-q18",
@@ -4606,7 +4634,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "B",
-          "explanation": "A common mailbox establishes the link and can be associated with multiple processes.",
+          "explanation": "Indirect communication uses a shared mailbox or port with a unique ID. Processes name the mailbox rather than each other. A mailbox link may be associated with multiple processes.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4625,7 +4653,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 44
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
         },
         {
           "id": "os-ipc-q19",
@@ -4649,7 +4679,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "The lecture specifies creation, communication and destruction.",
+          "explanation": "The lecture sequence is to create a mailbox, exchange messages through it, then destroy it when no longer needed. Both send and receive identify the mailbox.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4662,7 +4692,7 @@ window.DEFAULT_QUIZ_DATA = {
         },
         {
           "id": "os-ipc-q20",
-          "question": "P and Q both use mailbox A, and Q also uses mailbox B with R. Which claim is consistent with the lecture?",
+          "question": "P and Q share mailbox A, Q and R share mailbox B, and P and Q also share mailbox C. Which property does this illustrate?",
           "options": [
             {
               "key": "A",
@@ -4682,7 +4712,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "Indirect communication supports flexible links through common mailboxes.",
+          "explanation": "Q can communicate using more than one mailbox, and P and Q share two links (A and C). The lecture allows multiple processes per mailbox link and several links per pair.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4701,7 +4731,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 44
             }
           ],
-          "difficulty": "challenging"
+          "difficulty": "challenging",
+          "explanationImage": "img/os/mailbox-links.svg",
+          "explanationImageAlt": "Mailbox A connects P and Q, B connects Q and R, C connects P and Q. A pair can share several mailboxes, and therefore several links."
         },
         {
           "id": "os-ipc-q21",
@@ -4725,7 +4757,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "Synchronous communication requires the sender to wait for receipt as described in the lecture.",
+          "explanation": "In the lecture’s synchronous model, the sender waits for receipt or confirmation before continuing. The receiver (or mailbox, depending on the model) must accept the message. Direct versus indirect addressing is a separate choice.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4742,9 +4774,16 @@ window.DEFAULT_QUIZ_DATA = {
               "label": "Synchronous — PDF p. 53",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 53
+            },
+            {
+              "label": "Tutorial 5 — Q3, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
         },
         {
           "id": "os-ipc-q22",
@@ -4768,7 +4807,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "A",
-          "explanation": "Asynchronous sending can continue without waiting, using a buffer in the lecture example.",
+          "explanation": "Asynchronous sending allows the sender to continue without waiting for the receiving process to accept each message. The lecture illustrates a temporary queue. Additional clarification: this does not guarantee that sending can never block when resources are exhausted.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4787,7 +4826,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 58
             }
           ],
-          "difficulty": "medium"
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
         },
         {
           "id": "os-ipc-q23",
@@ -4811,7 +4852,7 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "Messages reside in a temporary queue before delivery or consumption.",
+          "explanation": "A buffer temporarily stores messages until they can be received. It separates the time of sending from the time of receiving; enqueueing a message does not mean the receiver has already read it.",
           "referenceLabel": "Review source",
           "references": [
             {
@@ -4825,7 +4866,9 @@ window.DEFAULT_QUIZ_DATA = {
               "page": 58
             }
           ],
-          "difficulty": "easy"
+          "difficulty": "easy",
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
         },
         {
           "id": "os-ipc-q24",
@@ -4849,16 +4892,23 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "C",
-          "explanation": "System calls establish shared memory, then processes access the shared region directly.",
+          "explanation": "Shared memory requires kernel assistance to establish the region. Once established, ordinary reads and writes can exchange data without a system call for each transfer. Synchronization is still necessary; speed is a general comparison, not an absolute guarantee.",
           "referenceLabel": "Review source",
           "references": [
             {
               "label": "Shared-Memory vs. Message Passing — PDF p. 59",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 59
+            },
+            {
+              "label": "Tutorial 5 — Q1, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
             }
           ],
-          "difficulty": "challenging"
+          "difficulty": "challenging",
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
         },
         {
           "id": "os-ipc-q25",
@@ -4882,16 +4932,627 @@ window.DEFAULT_QUIZ_DATA = {
             }
           ],
           "answer": "D",
-          "explanation": "The comparison slide identifies message passing as easier for inter-computer communication and useful for smaller data exchanges.",
+          "explanation": "The lecture describes message passing as useful for smaller data exchanges and easier to implement between computers. Shared memory is convenient within the same system. Message passing is also possible on one computer.",
           "referenceLabel": "Review source",
           "references": [
             {
               "label": "Shared-Memory vs. Message Passing — PDF p. 59",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 59
+            },
+            {
+              "label": "Tutorial 5 — Q1, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
             }
           ],
           "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q26",
+          "question": "Which statement correctly describes an independent process?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It must communicate through a mailbox"
+            },
+            {
+              "key": "B",
+              "text": "It cannot affect or be affected by another process"
+            },
+            {
+              "key": "C",
+              "text": "It must share its address space"
+            },
+            {
+              "key": "D",
+              "text": "It always executes alone on the CPU"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Independence concerns interaction with other processes, not whether the CPU runs other processes.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 2",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 2
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-ipc-q27",
+          "question": "Which sequence correctly represents the synchronized producer-consumer example?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Consumer reads, then producer writes"
+            },
+            {
+              "key": "B",
+              "text": "Both overwrite the same data"
+            },
+            {
+              "key": "C",
+              "text": "Producer writes to the buffer, then consumer reads"
+            },
+            {
+              "key": "D",
+              "text": "Consumer reads before checking whether data exists"
+            }
+          ],
+          "answer": "C",
+          "explanation": "The producer places valid data in shared memory before the consumer retrieves that item.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 10",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 10
+            },
+            {
+              "label": "Process Communication — PDF p. 12",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 12
+            },
+            {
+              "label": "Process Communication — PDF p. 13",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 13
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Tutorial 5 — Q2, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/producer-consumer.svg",
+          "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
+        },
+        {
+          "id": "os-ipc-q28",
+          "question": "Two producers need to update the same shared data. What should be ensured?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Their conflicting updates are coordinated"
+            },
+            {
+              "key": "B",
+              "text": "Both overwrite the data simultaneously"
+            },
+            {
+              "key": "C",
+              "text": "The producers have identical PIDs"
+            },
+            {
+              "key": "D",
+              "text": "The consumer always runs first"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Synchronization prevents conflicting updates and protects data integrity.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 19",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 19
+            },
+            {
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q2, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-ipc-q29",
+          "question": "In the printer spooler example, Next = 8. B and C both read 8 before either changes Next. What is the likely risk?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Both jobs are guaranteed to print"
+            },
+            {
+              "key": "B",
+              "text": "Next automatically becomes 10"
+            },
+            {
+              "key": "C",
+              "text": "B must finish printing first"
+            },
+            {
+              "key": "D",
+              "text": "Both may write to slot 8 and one request may be lost"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Both processes choose the same free slot because reading and updating Next were not coordinated. The later write can overwrite the earlier one.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 22",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Process Communication — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
+            },
+            {
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q4, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging",
+          "explanationImage": "img/os/spooler-race.svg",
+          "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
+        },
+        {
+          "id": "os-ipc-q30",
+          "question": "Which action directly addresses the printer spooler race condition?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Increase the message header size"
+            },
+            {
+              "key": "B",
+              "text": "Synchronize selection and reservation of the next free slot"
+            },
+            {
+              "key": "C",
+              "text": "Give every process the same slot"
+            },
+            {
+              "key": "D",
+              "text": "Remove the printer daemon"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Process synchronization is the solution named on page 24. Coordinating the entire slot-selection and reservation operation is an explanatory application; detailed locking algorithms are not taught here.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
+            },
+            {
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q4, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/spooler-race.svg",
+          "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
+        },
+        {
+          "id": "os-ipc-q31",
+          "question": "What is the trade-off of variable-size messages as presented in the lecture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Simpler for programmer, more work for system"
+            },
+            {
+              "key": "B",
+              "text": "Simpler for both because no processing is required"
+            },
+            {
+              "key": "C",
+              "text": "Programmer must always split each message into five characters"
+            },
+            {
+              "key": "D",
+              "text": "Only the header may vary"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The programmer can submit the whole message; the system handles the splitting when needed. This is the lecture’s simplified comparison.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 28",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 28
+            },
+            {
+              "label": "Process Communication — PDF p. 30",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 30
+            },
+            {
+              "label": "Process Communication — PDF p. 32",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 32
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-sizes.svg",
+          "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
+        },
+        {
+          "id": "os-ipc-q32",
+          "question": "P sends a direct message to Q. Which matching operations use the correct process names?",
+          "options": [
+            {
+              "key": "A",
+              "text": "P: send(P,m); Q: receive(Q,m)"
+            },
+            {
+              "key": "B",
+              "text": "P: send(A,m); Q: receive(A,m), where A is a mailbox"
+            },
+            {
+              "key": "C",
+              "text": "P: receive(Q,m); Q: send(P,m)"
+            },
+            {
+              "key": "D",
+              "text": "P: send(Q,m); Q: receive(P,m)"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The sender names the destination Q and the receiver names the source P. Naming a mailbox would be indirect communication.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 34",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 34
+            },
+            {
+              "label": "Process Communication — PDF p. 35",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 35
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+        },
+        {
+          "id": "os-ipc-q33",
+          "question": "Which property distinguishes direct communication from indirect communication?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Direct communication requires a common mailbox"
+            },
+            {
+              "key": "B",
+              "text": "Direct communication uses exactly one link per process pair, as described in the lecture"
+            },
+            {
+              "key": "C",
+              "text": "Direct links are always unidirectional"
+            },
+            {
+              "key": "D",
+              "text": "Indirect communication requires explicitly naming the other process"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Direct links are automatically established via the kernel and usually bidirectional. Indirect communication can use multiple mailbox links.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 35",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 35
+            },
+            {
+              "label": "Process Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+        },
+        {
+          "id": "os-ipc-q34",
+          "question": "P sends through mailbox M. Which receive call should Q use in the lecture’s indirect model?",
+          "options": [
+            {
+              "key": "A",
+              "text": "receive(P,m)"
+            },
+            {
+              "key": "B",
+              "text": "send(M,m)"
+            },
+            {
+              "key": "C",
+              "text": "receive(M,m)"
+            },
+            {
+              "key": "D",
+              "text": "receive(Q,m)"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Both processes identify the shared mailbox M. The receiver does not need to name the sender explicitly.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            },
+            {
+              "label": "Process Communication — PDF p. 37",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 37
+            },
+            {
+              "label": "Process Communication — PDF p. 38",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 38
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+        },
+        {
+          "id": "os-ipc-q35",
+          "question": "One mailbox is shared by P1, P2 and P3. Which conclusion is justified?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A mailbox link can involve more than two processes"
+            },
+            {
+              "key": "B",
+              "text": "Each message must be copied to all receivers"
+            },
+            {
+              "key": "C",
+              "text": "The processes must use direct addressing"
+            },
+            {
+              "key": "D",
+              "text": "Each process needs its own unique mailbox to communicate"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The lecture shows one-to-many and many-to-many links. It does not specify guaranteed broadcast delivery to every receiver.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            },
+            {
+              "label": "Process Communication — PDF p. 41",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 41
+            },
+            {
+              "label": "Process Communication — PDF p. 44",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 44
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+        },
+        {
+          "id": "os-ipc-q36",
+          "question": "In the lecture’s synchronous example, P sends to Q but Q has not yet confirmed receipt. What happens to P?",
+          "options": [
+            {
+              "key": "A",
+              "text": "P must terminate"
+            },
+            {
+              "key": "B",
+              "text": "P immediately sends the next message"
+            },
+            {
+              "key": "C",
+              "text": "P changes to shared memory automatically"
+            },
+            {
+              "key": "D",
+              "text": "P waits before continuing"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The synchronous example shows the sender suspended until confirmation is received, after which it can continue.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Process Communication — PDF p. 49",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 49
+            },
+            {
+              "label": "Process Communication — PDF p. 50",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 50
+            },
+            {
+              "label": "Process Communication — PDF p. 52",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 52
+            },
+            {
+              "label": "Process Communication — PDF p. 53",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 53
+            },
+            {
+              "label": "Tutorial 5 — Q3, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+        },
+        {
+          "id": "os-ipc-q37",
+          "question": "For asynchronous message passing, a message has entered the buffer but the receiver has not read it. What can the sender normally do?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Continue its remaining task without waiting for receipt"
+            },
+            {
+              "key": "B",
+              "text": "Assume the receiver has processed the message"
+            },
+            {
+              "key": "C",
+              "text": "Destroy the receiving process"
+            },
+            {
+              "key": "D",
+              "text": "Wait for confirmation in every case"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Asynchronous communication separates sending from receiving. The buffer temporarily holds the message; it does not certify that the receiver has read it.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Process Communication — PDF p. 54",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 54
+            },
+            {
+              "label": "Process Communication — PDF p. 58",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 58
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+        },
+        {
+          "id": "os-ipc-q38",
+          "question": "Which pair of statements about the two IPC models is correct?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Shared memory needs a system call for every read; message passing never uses the kernel"
+            },
+            {
+              "key": "B",
+              "text": "Both models require processes to directly access the same data region"
+            },
+            {
+              "key": "C",
+              "text": "Shared memory needs synchronization of shared data; message passing typically uses kernel-mediated send/receive"
+            },
+            {
+              "key": "D",
+              "text": "Message passing can only be used across computers"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Shared memory uses direct access after setup, with synchronization. Message passing uses send/receive operations and typically involves the kernel. The lecture calls it easier to implement because shared-memory conflicts are avoided; protocol coordination can still be needed (clarification).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 9",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 9
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Process Communication — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            },
+            {
+              "label": "Tutorial 5 — Q1, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
         }
       ],
       "subject": "Operating System"
@@ -4900,7 +5561,7 @@ window.DEFAULT_QUIZ_DATA = {
       "id": "os-sec-1-subjective",
       "code": "1",
       "title": "1. Virtualization — Subjective practice",
-      "description": "Written questions with indicative marking guidance.",
+      "description": "Lecture-aligned written practice with model answers, indicative marks, PDF references and answer visuals.",
       "references": [
         {
           "label": "Installing of OS and Virtualization",
@@ -4912,18 +5573,46 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s1",
           "question": "Define hardware virtualization and state one benefit.",
           "marks": 3,
-          "answer": "Hardware virtualization abstracts one physical computer into multiple execution environments so different operating systems can run concurrently (2). Any one benefit: isolation, testing, consolidation or OS research (1).",
+          "answer": "Hardware virtualization abstracts the hardware of one physical computer into multiple virtual execution environments (virtual machines). Each guest OS behaves as though it has its own hardware, allowing different operating systems to run concurrently on one physical machine.\n\nBenefit: isolation — separate guest environments help protect one system from another. Other acceptable benefits: rapid porting/testing, server consolidation or OS research.\n\nIndicative marks: abstraction and concurrent guest OSs (2); one benefit (1).",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware Virtualization — PDF p. 4",
+              "label": "Installing of OS and Virtualization — PDF p. 3",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 3
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 4",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 4
             },
             {
-              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "label": "Installing of OS and Virtualization — PDF p. 5",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 5
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/vm-screenshot.png",
+              "alt": "Virtual machine windows (Microsoft, as credited on lecture p. 3)",
+              "caption": "Virtual machine windows (Microsoft, as credited on lecture p. 3) — lecture PDF p. 3",
+              "page": 3,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/hypervisor-comparison.png",
+              "alt": "Type 1 versus Type 2 layer architecture",
+              "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
+              "page": 7,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
             }
           ]
         },
@@ -4931,18 +5620,28 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s2",
           "question": "Explain any four benefits of hardware virtualization.",
           "marks": 4,
-          "answer": "Isolation/protection; rapid porting and testing; server consolidation; platform for OS research. Award one mark per correctly explained benefit.",
+          "answer": "1. Isolation: separate guest environments reduce interference between systems.\n2. Rapid porting and testing: test software in different guest operating systems without needing separate physical computers.\n3. Server consolidation: services previously running on separate servers can run in VMs on one physical server.\n4. OS research: virtual machines provide environments for experimenting with operating systems.\n\nIndicative marks: one per explained benefit. Isolation is not an absolute security guarantee (additional clarification).",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Benefits of Hardware Virtualization — PDF p. 5",
+              "label": "Installing of OS and Virtualization — PDF p. 5",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 5
             },
             {
-              "label": "[2] Infx, “Virtulisation”, 2013. (http://www.infx.co.nz/services/virtualisation/) — PDF p. 6",
+              "label": "Installing of OS and Virtualization — PDF p. 6",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 6
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/server-consolidation.png",
+              "alt": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6)",
+              "caption": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6) — lecture PDF p. 6",
+              "page": 6,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
             }
           ]
         },
@@ -4950,23 +5649,48 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s3",
           "question": "Compare Type 1 and Type 2 hypervisors in terms of architecture, efficiency and hardware support. Give one example of each.",
           "marks": 6,
-          "answer": "Direct hardware vs host OS layer (2); Type 1 generally more efficient (1); Type 1 handles hardware support whereas Type 2 relies on host OS (1); one valid example each (2).",
+          "answer": "Architecture: Type 1 (native/bare-metal) runs directly on physical hardware; Type 2 (hosted) runs above a host OS. Both run guest OSs in VMs.\nEfficiency: Type 1 is usually more efficient because it does not require a separate host OS layer.\nHardware support: Type 1 must handle hardware compatibility/support; Type 2 relies on the host OS for underlying hardware support.\nExamples: Type 1 — VMware ESXi, KVM or Microsoft Hyper-V; Type 2 — Oracle VM VirtualBox, VMware Workstation Pro/Fusion or Windows Virtual PC (lecture examples).\nAdditional comparison: Type 2 is generally easier to install; both types can isolate guests.\n\nIndicative marks: architecture (2), efficiency (1), support (1), examples (2).",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "label": "Installing of OS and Virtualization — PDF p. 7",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 7
             },
             {
-              "label": "Types of Hypervisors — PDF p. 9",
+              "label": "Installing of OS and Virtualization — PDF p. 9",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 9
             },
             {
-              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "label": "Installing of OS and Virtualization — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 16",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 16
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 23",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 23
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/hypervisor-comparison.png",
+              "alt": "Type 1 versus Type 2 layer architecture",
+              "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
+              "page": 7,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
             }
           ]
         },
@@ -4974,23 +5698,39 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s4",
           "question": "A Windows laptop uses VirtualBox to run Ubuntu. Identify the host OS, hypervisor and guest OS, and explain what happens if the host OS crashes.",
           "marks": 5,
-          "answer": "Windows (1), VirtualBox (1), Ubuntu (1). Running VM is interrupted (1) because the hypervisor depends on host OS (1).",
+          "answer": "Host OS: Windows (1). Hypervisor: VirtualBox, Type 2 (1). Guest OS: Ubuntu (1). If Windows crashes, the running Ubuntu VM is interrupted (1) because VirtualBox depends on the host OS (1). This is an application of the lecture’s dependency principle; a crash does not necessarily erase the virtual disk. Draw the layers from bottom to top: hardware → Windows → VirtualBox → Ubuntu.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware Virtualization: Type 2 — PDF p. 19",
+              "label": "Installing of OS and Virtualization — PDF p. 19",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 19
             },
             {
-              "label": "Hardware Virtualization: Type 2 — PDF p. 21",
+              "label": "Installing of OS and Virtualization — PDF p. 21",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 21
             },
             {
-              "label": "Type 1 vs. Type 2 — PDF p. 23",
+              "label": "Installing of OS and Virtualization — PDF p. 23",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 23
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/type2-guests.png",
+              "alt": "Ubuntu, Kali and Windows XP guests",
+              "caption": "Ubuntu, Kali and Windows XP guests — lecture PDF p. 19",
+              "page": 19,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/host-guest-stack.svg",
+              "alt": "Windows laptop running Ubuntu",
+              "caption": "Windows laptop running Ubuntu — supplementary teaching diagram",
+              "kind": "supplementary"
             }
           ]
         },
@@ -4998,23 +5738,56 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s5",
           "question": "Compare hardware virtualization with software virtualization, giving one example of each.",
           "marks": 4,
-          "answer": "Hardware virtualization presents virtual hardware for guest OSs (1), e.g. VirtualBox (1). Software virtualization supplies an application execution environment (1), e.g. JVM (1).",
+          "answer": "Hardware virtualization abstracts physical hardware to provide virtual machines capable of running guest operating systems (1). Example: VirtualBox running Ubuntu on Windows (1). Software/application virtualization provides a runtime environment for an application rather than a complete guest OS (1). Example: JVM executing Java bytecode on a host system (1). Both abstract underlying architecture, but at different levels.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Hardware Virtualization — PDF p. 4",
+              "label": "Installing of OS and Virtualization — PDF p. 2",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 2
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 4",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 4
             },
             {
-              "label": "Hardware Virtualization: Type 1 and Type 2 — PDF p. 7",
+              "label": "Installing of OS and Virtualization — PDF p. 7",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 7
             },
             {
-              "label": "Software Virtualization: — PDF p. 25",
+              "label": "Installing of OS and Virtualization — PDF p. 20",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 20
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 25",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 25
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 27",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 27
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/type2-complete.png",
+              "alt": "Complete Type 2 architecture",
+              "caption": "Complete Type 2 architecture — lecture PDF p. 20",
+              "page": 20,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/jvm-stack.png",
+              "alt": "Java application above JVM, host OS and hardware",
+              "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
+              "page": 25,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
             }
           ]
         },
@@ -5022,23 +5795,365 @@ window.DEFAULT_QUIZ_DATA = {
           "id": "os-virt-s6",
           "question": "Explain how a Java program can run on different operating systems. Include compiler, bytecode, class loader and interpreter.",
           "marks": 6,
-          "answer": "Compiler converts source to architecture-neutral bytecode (2); class loader loads compiled classes (1); interpreter executes bytecode (1); compatible JVM on each platform (1); portability across architectures (1).",
+          "answer": "The Java compiler converts source code into architecture-neutral bytecode stored in .class files (2). The JVM class loader loads the compiled program and required Java API classes (1). The Java interpreter executes the bytecode in the lecture’s simplified JVM model (1). A compatible JVM and required libraries must exist on each target platform (1). Therefore the same bytecode can run across different architectures without recompiling the source for each platform (1). Additional clarification: real JVMs may also use just-in-time compilation.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Software Virtualization: — PDF p. 25",
+              "label": "Installing of OS and Virtualization — PDF p. 25",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 25
             },
             {
-              "label": "Software Virtualization: Java Virtual Machine — PDF p. 26",
+              "label": "Installing of OS and Virtualization — PDF p. 26",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 26
             },
             {
-              "label": "Benefits of Software Virtualization — PDF p. 27",
+              "label": "Installing of OS and Virtualization — PDF p. 27",
               "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
               "page": 27
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/jvm-stack.png",
+              "alt": "Java application above JVM, host OS and hardware",
+              "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
+              "page": 25,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/jvm-execution.png",
+              "alt": "Class loader, Java API, interpreter and host system",
+              "caption": "Class loader, Java API, interpreter and host system — lecture PDF p. 26",
+              "page": 26,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/java-portability.svg",
+              "alt": "Java portability: compile once, run on compatible JVMs",
+              "caption": "Java portability: compile once, run on compatible JVMs — supplementary teaching diagram",
+              "kind": "supplementary"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s7",
+          "question": "Define a hypervisor and explain how it creates a virtual machine.",
+          "marks": 4,
+          "answer": "A hypervisor (virtual machine monitor) is software that abstracts physical hardware resources (1). It presents virtual hardware to guest systems (1), intercepts or manages access to hardware resources (1), and creates separate execution environments in which guest OSs can run (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 8",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 8
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/hypervisor-comparison.png",
+              "alt": "Type 1 versus Type 2 layer architecture",
+              "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
+              "page": 7,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s8",
+          "question": "Draw and explain the Type 1 architecture using the VMware ESXi example in the lecture.",
+          "marks": 6,
+          "answer": "From bottom to top: physical hardware (1), VMware ESXi directly on hardware (1), separate guest OSs such as Ubuntu, Kali and Windows XP (1), and user programs above each guest (1). A separate management PC runs Windows 10 and management software labelled VMware vSphere in the lecture (1). Its management connection controls the server; Windows 10 on that PC is not a host OS beneath ESXi (1).",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 11",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 11
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 12",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 12
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 13",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 13
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 14",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 14
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 15",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 15
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/type1-complete.png",
+              "alt": "Complete Type 1 architecture and separate management PC",
+              "caption": "Complete Type 1 architecture and separate management PC — lecture PDF p. 15",
+              "page": 15,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s9",
+          "question": "Draw and explain the Type 2 architecture using the VirtualBox example.",
+          "marks": 5,
+          "answer": "From bottom to top: physical hardware (1), Windows 10 host OS (1), VirtualBox hosted hypervisor (1), guest OSs such as Ubuntu, Kali or Windows XP (1), and user programs running inside those guests (1). The host OS provides underlying services and hardware support. No separate management PC is required in this example.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 16",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 16
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 17",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 17
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 18",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 18
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 20",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 20
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/type2-complete.png",
+              "alt": "Complete Type 2 architecture",
+              "caption": "Complete Type 2 architecture — lecture PDF p. 20",
+              "page": 20,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s10",
+          "question": "Explain the guest-to-host service mapping illustrated on lecture page 22.",
+          "marks": 4,
+          "answer": "In Type 2 virtualization, a guest application uses services of its guest OS (1). The virtual machine monitor mediates virtual hardware operations (1). The host OS supplies underlying services (1). Page 22 illustrates this concept using write() and WriteConsole() on Ubuntu/Windows (1). Technical clarification: this is a simplified teaching illustration, not a universal direct translation of Linux system calls into Windows API calls.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 16",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 16
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 21",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 21
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 22",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 22
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/type2-services.png",
+              "alt": "Conceptual guest-to-host service mapping",
+              "caption": "Conceptual guest-to-host service mapping — lecture PDF p. 22",
+              "page": 22,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s11",
+          "question": "A company wants to consolidate several servers; a student wants to test Linux on a Windows laptop. Recommend a hypervisor type for each and justify.",
+          "marks": 4,
+          "answer": "Company: Type 1 (1), because bare-metal virtualization is generally efficient and suits consolidated server workloads (1). Student: Type 2 (1), because it can be installed on the existing Windows host OS and is easier to install for this scenario (1). These are scenario-based recommendations, not universal rules.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 5",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 5
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 6",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 6
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 10",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 10
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 23",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 23
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/server-consolidation.png",
+              "alt": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6)",
+              "caption": "Server consolidation illustration (Infx, 2013, as credited on lecture p. 6) — lecture PDF p. 6",
+              "page": 6,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/hypervisor-comparison.png",
+              "alt": "Type 1 versus Type 2 layer architecture",
+              "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
+              "page": 7,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s12",
+          "question": "Explain two benefits of software virtualization using the JVM example.",
+          "marks": 3,
+          "answer": "Application isolation from the underlying architecture: the JVM provides a consistent execution environment rather than requiring the application to directly target each hardware architecture (1). Portability: architecture-neutral Java bytecode can run on different platforms with a compatible JVM and libraries (2). This abstraction is not the same as full VM security isolation.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 25",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 25
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 26",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 26
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 27",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 27
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/jvm-stack.png",
+              "alt": "Java application above JVM, host OS and hardware",
+              "caption": "Java application above JVM, host OS and hardware — lecture PDF p. 25",
+              "page": 25,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/jvm-execution.png",
+              "alt": "Class loader, Java API, interpreter and host system",
+              "caption": "Class loader, Java API, interpreter and host system — lecture PDF p. 26",
+              "page": 26,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/java-portability.svg",
+              "alt": "Java portability: compile once, run on compatible JVMs",
+              "caption": "Java portability: compile once, run on compatible JVMs — supplementary teaching diagram",
+              "kind": "supplementary"
+            }
+          ]
+        },
+        {
+          "id": "os-virt-s13",
+          "question": "Explain the difference between a host OS, guest OS, virtual machine and hypervisor.",
+          "marks": 4,
+          "answer": "Host OS: the OS on which a hosted hypervisor runs, e.g. Windows 10 (1). Guest OS: OS running inside a VM, e.g. Ubuntu (1). VM: a virtual execution environment presenting virtual hardware to a guest (1). Hypervisor: software that creates and manages the virtual hardware environments, e.g. VirtualBox (1). Type 1 does not require a separate host OS beneath the hypervisor.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 4",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 4
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 7",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 7
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 8",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 8
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 19",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 19
+            },
+            {
+              "label": "Installing of OS and Virtualization — PDF p. 20",
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "page": 20
+            }
+          ],
+          "answerVisuals": [
+            {
+              "src": "virtualization-assets/hypervisor-comparison.png",
+              "alt": "Type 1 versus Type 2 layer architecture",
+              "caption": "Type 1 versus Type 2 layer architecture — lecture PDF p. 7",
+              "page": 7,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
+            },
+            {
+              "src": "virtualization-assets/type2-complete.png",
+              "alt": "Complete Type 2 architecture",
+              "caption": "Complete Type 2 architecture — lecture PDF p. 20",
+              "page": 20,
+              "file": "reference/OS/2- Installing of OS and Virtualization apr25.pdf",
+              "kind": "lecture"
             }
           ]
         }
@@ -5049,7 +6164,7 @@ window.DEFAULT_QUIZ_DATA = {
       "id": "os-sec-2-subjective",
       "code": "2",
       "title": "2. Process Communication — Subjective practice",
-      "description": "Written questions with indicative marking guidance.",
+      "description": "Written practice with model answers for self-assessment; no marks are assigned.",
       "references": [
         {
           "label": "Process Communication lecture",
@@ -5063,162 +6178,596 @@ window.DEFAULT_QUIZ_DATA = {
       "items": [
         {
           "id": "os-ipc-s1",
-          "question": "Compare shared memory and message passing in terms of mechanism, speed and synchronization.",
-          "marks": 6,
-          "answer": "Shared memory uses a common region (1); message passing uses send/receive (1); shared memory generally faster after setup (1); message passing typically involves kernel intervention (1); shared memory requires coordinated access (1); message passing avoids direct shared-memory coordination, although blocking and application ordering still matter (1).",
+          "question": "Tutorial 5 Q1: Compare and contrast the TWO (2) inter-process communication models.",
+          "answer": "Both models allow cooperating processes to exchange information.\n1. Shared memory: processes establish a common memory region using a system call, then exchange data by reading and writing that region. It is generally faster after setup and convenient within the same computer. Processes must synchronize access to avoid stale data and conflicting updates.\n2. Message passing: processes exchange messages using send and receive operations, typically with kernel intervention. It is useful for smaller data exchanges and easier to implement between computers, but typically slower than shared memory for local data exchange. It avoids the need to synchronize direct access to a common data region.\nTechnical clarification: message passing can still require coordination of message order and receipt; the lecture’s “no synchronization issue” refers to the shared-memory access problem.",
+          "explanation": "Compare both models using the same dimensions: mechanism, kernel involvement, speed, suitable environment and synchronization.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Interprocess Communication (IPC) — PDF p. 7",
+              "label": "Process Communication — PDF p. 7",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 7
             },
             {
-              "label": "Shared-Memory — PDF p. 9",
+              "label": "Process Communication — PDF p. 9",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 9
             },
             {
-              "label": "Message Passing — PDF p. 27",
-              "file": "reference/OS/8- Process Communication sep26.pdf",
-              "page": 27
-            },
-            {
-              "label": "Shared-Memory vs. Message Passing — PDF p. 59",
-              "file": "reference/OS/8- Process Communication sep26.pdf",
-              "page": 59
-            },
-            {
-              "label": "Tutorial 5, question 1 — PDF p. 1",
-              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
-              "page": 1
-            }
-          ]
-        },
-        {
-          "id": "os-ipc-s2",
-          "question": "Explain the main factor to consider when processes communicate using shared memory. Use a producer-consumer example.",
-          "marks": 4,
-          "answer": "Synchronization (1); producer writes before consumer reads (1); consumer avoids missing/stale data (1); concurrent producers must avoid conflicting updates (1).",
-          "referenceLabel": "Review source",
-          "references": [
-            {
-              "label": "Shared-Memory — PDF p. 10",
-              "file": "reference/OS/8- Process Communication sep26.pdf",
-              "page": 10
-            },
-            {
-              "label": "Shared-Memory — PDF p. 18",
+              "label": "Process Communication — PDF p. 18",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 18
             },
             {
-              "label": "Tutorial 5, question 2 — PDF p. 1",
+              "label": "Process Communication — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Process Communication — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            },
+            {
+              "label": "Tutorial 5 — Q1, PDF p. 1",
               "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
               "page": 1
             }
-          ]
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
         },
         {
-          "id": "os-ipc-s3",
-          "question": "Explain the requirement for synchronous message passing from the sender and receiver perspectives.",
-          "marks": 4,
-          "answer": "Sender sends and waits (1); cannot continue sending until receipt (1); receiver must receive/accept the message (1); sender can continue after receipt/confirmation in lecture example (1).",
+          "id": "os-ipc-s2",
+          "question": "Tutorial 5 Q2: What is the main factor that must be taken into consideration when processes communicate using the shared-memory model?",
+          "answer": "Process synchronization is the main factor. Cooperating processes must coordinate the order of access to shared data. The producer must put or update data before the consumer reads it. If several producers access the same data, conflicting modifications must be prevented. Without synchronization, outdated or incorrect data may be read and race conditions may occur.",
+          "explanation": "State synchronization first, then explain ordering and conflicting updates.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Synchronous vs. Asynchronous — PDF p. 46",
+              "label": "Process Communication — PDF p. 10",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 10
+            },
+            {
+              "label": "Process Communication — PDF p. 13",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 13
+            },
+            {
+              "label": "Process Communication — PDF p. 17",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 17
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q2, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/producer-consumer.svg",
+          "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
+        },
+        {
+          "id": "os-ipc-s3",
+          "question": "Tutorial 5 Q3: If a synchronous type of communication is required, what is the requirement that should be imposed on the sender and the receiver in the message-passing model?",
+          "answer": "The sender must wait (be suspended) until the message is received or receipt is confirmed before sending another message or continuing its remaining task. The receiver must accept the message and provide the receipt/confirmation required by the communication mechanism, allowing the sender to resume. In the lecture’s mailbox variant, acceptance by the mailbox can satisfy the stated waiting condition. Technical clarification: a blocking receive waits when no message is available; the lecture focuses mainly on sender waiting and confirmation, not a formal blocking-receive API.",
+          "explanation": "Explain both sender waiting and the receipt condition; do not confuse it with asynchronous buffering.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 46",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 46
             },
             {
-              "label": "Synchronous — PDF p. 49",
+              "label": "Process Communication — PDF p. 49",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 49
             },
             {
-              "label": "Synchronous — PDF p. 52",
+              "label": "Process Communication — PDF p. 50",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 50
+            },
+            {
+              "label": "Process Communication — PDF p. 51",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 51
+            },
+            {
+              "label": "Process Communication — PDF p. 52",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 52
             },
             {
-              "label": "Synchronous — PDF p. 53",
+              "label": "Process Communication — PDF p. 53",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 53
             },
             {
-              "label": "Tutorial 5, question 3 — PDF p. 1",
+              "label": "Tutorial 5 — Q3, PDF p. 1",
               "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
               "page": 1
             }
-          ]
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
         },
         {
           "id": "os-ipc-s4",
-          "question": "Explain race condition using the printer spooler example.",
-          "marks": 4,
-          "answer": "Concurrent access to shared resource (1); outcome depends on ordering (1); two processes select same slot (1); one request may overwrite the other (1).",
+          "question": "Tutorial 5 Q4: Explain what is race condition in process communication.",
+          "answer": "A race condition occurs when two or more concurrent processes access or operate on a shared resource without adequate coordination, and the result depends on their timing or order. It can cause incorrect results or loss of data integrity. For example, two printer processes B and C may both select the same next free spooler slot (8) before it is reserved. One request can overwrite the other. Process synchronization is used to prevent conflicting access.",
+          "explanation": "Define the timing-dependent conflict, give an example and state the consequence.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Race Condition — PDF p. 19",
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 19",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 19
             },
             {
-              "label": "Race Condition in Shared-Memory — PDF p. 23",
+              "label": "Process Communication — PDF p. 23",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 23
             },
             {
-              "label": "Tutorial 5, question 4 — PDF p. 1",
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q4, PDF p. 1",
               "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
               "page": 1
             }
-          ]
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/spooler-race.svg",
+          "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
         },
         {
-          "id": "os-ipc-s5",
-          "question": "Differentiate direct and indirect message passing. Include addressing and link properties.",
-          "marks": 4,
-          "answer": "Direct explicitly names partner (1), one link per pair (1); indirect uses common mailbox ID (1), may associate multiple processes or multiple links per pair (1).",
+          "id": "os-ipc-d5",
+          "question": "Define IPC and distinguish independent and cooperating processes.",
+          "answer": "IPC (inter-process communication) is the mechanism by which cooperating processes exchange information and coordinate their activities. An independent process cannot affect or be affected by another process. A cooperating process can affect or be affected by other processes, so it needs suitable communication mechanisms. The two models are shared memory and message passing.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Direct Communication — PDF p. 35",
+              "label": "Process Communication — PDF p. 2",
               "file": "reference/OS/8- Process Communication sep26.pdf",
-              "page": 35
+              "page": 2
             },
             {
-              "label": "Indirect Communication — PDF p. 36",
+              "label": "Process Communication — PDF p. 7",
               "file": "reference/OS/8- Process Communication sep26.pdf",
-              "page": 36
+              "page": 7
             }
-          ]
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-ipc-d6",
+          "question": "Explain FOUR reasons for IPC with an example of each.",
+          "answer": "1. Information sharing: multiple users access the same file.\n2. Computation speedup: divide a task into smaller subtasks that execute concurrently.\n3. Modularity: divide system functions into separate cooperating processes.\n4. Convenience: allow a user to perform multiple tasks at once, such as editing and printing.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 4",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 4
+            },
+            {
+              "label": "Process Communication — PDF p. 5",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/computation-speedup.svg",
+          "explanationImageAlt": "A single process handles T1 to T4 in sequence. Separate processes can execute the subtasks concurrently when resources permit. Speedup depends on resources and overhead."
+        },
+        {
+          "id": "os-ipc-d7",
+          "question": "Explain how shared-memory IPC works and why it is generally fast.",
+          "answer": "A cooperating process establishes a shared memory region via a system call, making the kernel aware of it. Other cooperating processes can access the shared region. They exchange information by reading and writing the region directly. Once established, ordinary data exchange does not require kernel assistance each time, so it is generally faster. The processes must synchronize their access.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 9",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 9
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/ipc-models.svg",
+          "explanationImageAlt": "Shared memory: A and B read and write a common region after kernel setup. Message passing: A sends via the kernel to B."
+        },
+        {
+          "id": "os-ipc-d8",
+          "question": "Explain the producer-consumer problem with synchronized and unsynchronized examples.",
+          "answer": "The producer creates data and puts it in a shared-memory buffer. The consumer retrieves data from that buffer. Correct sequence: producer puts the item, then consumer consumes it. Incorrect sequence: consumer attempts to read before the producer has supplied the item; it may find an empty buffer or read stale data. Synchronization ensures the correct order and prevents conflicting changes by multiple producers.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 10",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 10
+            },
+            {
+              "label": "Process Communication — PDF p. 11",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 11
+            },
+            {
+              "label": "Process Communication — PDF p. 12",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 12
+            },
+            {
+              "label": "Process Communication — PDF p. 13",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 13
+            },
+            {
+              "label": "Process Communication — PDF p. 14",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 14
+            },
+            {
+              "label": "Process Communication — PDF p. 15",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 15
+            },
+            {
+              "label": "Process Communication — PDF p. 16",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 16
+            },
+            {
+              "label": "Process Communication — PDF p. 17",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 17
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/producer-consumer.svg",
+          "explanationImageAlt": "Valid: producer writes an item before the consumer reads it. Invalid: consumer reads an empty buffer before the producer writes, so no valid new item is available."
+        },
+        {
+          "id": "os-ipc-d9",
+          "question": "Using the printer spooler example, explain how a race condition can cause a lost print request and how to prevent it.",
+          "answer": "The printer spooler stores print requests in slots and maintains the next free slot. In the normal example, B uses slot 8 and C uses slot 9. In the conflicting example, both B and C read Next = 8 before either reserves it. Both may write their file name to slot 8, and one request may overwrite the other. Synchronize the operation that selects, reserves and updates the next slot so the processes cannot claim the same slot. The lecture names process synchronization as the solution; detailed implementation is reserved for the next lecture.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 20",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Process Communication — PDF p. 21",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 21
+            },
+            {
+              "label": "Process Communication — PDF p. 22",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Process Communication — PDF p. 23",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 23
+            },
+            {
+              "label": "Process Communication — PDF p. 24",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Tutorial 5 — Q4, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/spooler-race.svg",
+          "explanationImageAlt": "Normal: B reserves slot 8, then C reserves slot 9. Race: both read Next = 8 and may both write slot 8; one request may overwrite the other. Synchronize slot selection and update."
+        },
+        {
+          "id": "os-ipc-d10",
+          "question": "Explain message passing and its three implementation issues.",
+          "answer": "Message passing allows processes to exchange messages using send(receiver, message) and receive(source, message). A communication link is established and messages are exchanged. The implementation issues are: (1) direct or indirect addressing, (2) synchronous or asynchronous communication, and (3) buffering of messages.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Process Communication — PDF p. 33",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 33
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
         },
         {
           "id": "os-ipc-s6",
-          "question": "Compare fixed-size and variable-size messages from the programmer and system implementation perspectives.",
-          "marks": 4,
-          "answer": "Fixed: easier system (1), harder programmer due to splitting (1). Variable: harder system (1), easier programmer (1).",
+          "question": "Compare fixed-size and variable-size messages using Good Morning with a five-character payload.",
+          "answer": "Fixed size: the system accepts predetermined message sizes, simplifying implementation but requiring the programmer to split the text. Good Morning has 12 characters, so the chunks are \"Good \", \"Morni\", \"ng\" (pad the last chunk if required). Variable size: the programmer can send \"Good Morning\" in one operation; the system handles splitting if necessary, making system implementation harder but programming easier. One send operation need not mean one physical packet.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
           "referenceLabel": "Review source",
           "references": [
             {
-              "label": "Message Passing — PDF p. 28",
+              "label": "Process Communication — PDF p. 28",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 28
             },
             {
-              "label": "Example — PDF p. 30",
+              "label": "Process Communication — PDF p. 30",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 30
             },
             {
-              "label": "Example — PDF p. 32",
+              "label": "Process Communication — PDF p. 31",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Process Communication — PDF p. 32",
               "file": "reference/OS/8- Process Communication sep26.pdf",
               "page": 32
             }
-          ]
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-sizes.svg",
+          "explanationImageAlt": "Good Morning has 12 characters. Five-character payload chunks are Good followed by a space, Morni, and ng with padding if required. Variable size uses one send operation, but may use multiple physical packets."
+        },
+        {
+          "id": "os-ipc-d12",
+          "question": "Describe the TWO parts of a standard message packet.",
+          "answer": "Header: control information such as message type, source, destination and message length. Body: the actual data or message to transfer. Example: source P and destination Q belong in the header; the text Hello belongs in the body.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 29",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 29
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-packet.svg",
+          "explanationImageAlt": "The header contains type, source, destination and length. The body contains the actual payload. Example: Hello is the payload."
+        },
+        {
+          "id": "os-ipc-s5",
+          "question": "Compare direct and indirect message passing, including operations and link properties.",
+          "answer": "Direct: processes name each other explicitly, e.g. P uses send(Q,m) and Q uses receive(P,m). The kernel establishes the link automatically; there is exactly one link per pair, usually bidirectional.\nIndirect: messages are sent to and received from a common mailbox with a unique ID, e.g. send(M,m) and receive(M,m). Processes must share the mailbox. A link may involve many processes, may be unidirectional or bidirectional, and a pair may share several links. Create the mailbox, exchange messages, then destroy it when finished.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 34",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 34
+            },
+            {
+              "label": "Process Communication — PDF p. 35",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 35
+            },
+            {
+              "label": "Process Communication — PDF p. 36",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 36
+            },
+            {
+              "label": "Process Communication — PDF p. 37",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 37
+            },
+            {
+              "label": "Process Communication — PDF p. 41",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 41
+            },
+            {
+              "label": "Process Communication — PDF p. 44",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 44
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-addressing.svg",
+          "explanationImageAlt": "Direct: P names Q and uses a kernel-established link without a mailbox. Indirect: P sends to mailbox M; Q or R may receive. Multiple receivers do not imply broadcast."
+        },
+        {
+          "id": "os-ipc-d14",
+          "question": "Compare synchronous and asynchronous message passing with examples.",
+          "answer": "Synchronous: the sender waits until the message is received or confirmed before continuing. Example: the sender sends a message and waits for acknowledgement before sending the next one. Asynchronous: the sender can continue without waiting for the receiver; a buffer temporarily holds messages. Example: the sender queues several messages while the receiver is busy. This comparison concerns waiting behaviour, not whether a mailbox is used.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 46",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 46
+            },
+            {
+              "label": "Process Communication — PDF p. 49",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 49
+            },
+            {
+              "label": "Process Communication — PDF p. 50",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 50
+            },
+            {
+              "label": "Process Communication — PDF p. 52",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 52
+            },
+            {
+              "label": "Process Communication — PDF p. 53",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 53
+            },
+            {
+              "label": "Process Communication — PDF p. 54",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 54
+            },
+            {
+              "label": "Process Communication — PDF p. 58",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 58
+            },
+            {
+              "label": "Tutorial 5 — Q3, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+        },
+        {
+          "id": "os-ipc-d15",
+          "question": "Explain the purpose of a buffer in asynchronous communication and distinguish it from the shared-memory producer-consumer buffer.",
+          "answer": "In asynchronous message passing, a buffer is a temporary queue for messages awaiting receipt, allowing the sender and receiver to proceed at different times. In shared memory, the producer-consumer buffer is a common memory region accessed directly by cooperating processes. Both temporarily store data, but their access mechanisms differ: send/receive versus direct reads/writes. Queuing a message does not mean the receiver has already processed it.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 10",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 10
+            },
+            {
+              "label": "Process Communication — PDF p. 18",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Process Communication — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Process Communication — PDF p. 54",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 54
+            },
+            {
+              "label": "Process Communication — PDF p. 58",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 58
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null,
+          "explanationImage": "img/os/message-timing.svg",
+          "explanationImageAlt": "Time flows down. Synchronous: sender sends, waits for receiver confirmation, then resumes; mailbox acceptance is a lecture variant. Asynchronous: sender queues a message and continues while the receiver retrieves it later."
+        },
+        {
+          "id": "os-ipc-d16",
+          "question": "A sender must communicate with a process on another computer using small messages. Recommend an IPC model and justify your choice.",
+          "answer": "Use message passing. The lecture identifies it as useful for smaller data exchanges and easier to implement for inter-computer communication. The processes exchange data using send and receive rather than directly accessing a common memory region. Shared memory is generally faster for local exchanges after setup, but is most convenient within the same system.",
+          "explanation": "Use the definition and mechanism in the answer, then include the example or consequence where requested.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Process Communication — PDF p. 27",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 27
+            },
+            {
+              "label": "Process Communication — PDF p. 59",
+              "file": "reference/OS/8- Process Communication sep26.pdf",
+              "page": 59
+            },
+            {
+              "label": "Tutorial 5 — Q1, PDF p. 1",
+              "file": "reference/OS/OSS1014 Tutorial5- process communication apr26.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
         }
       ],
       "subject": "Operating System"
