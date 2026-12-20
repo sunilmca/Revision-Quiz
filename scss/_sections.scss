@@ -1,7 +1,9 @@
 /* Section Header */
 .quiz-section__header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     justify-content: space-between;
     border-bottom: 1.5px solid var(--border);
     padding-bottom: 4px;
@@ -10,12 +12,16 @@
 }
 
 .quiz-section__title {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 0.985rem;
     font-weight: 700;
     color: var(--text-main);
 }
 
 .quiz-section__count {
+    margin-left: auto;
+    white-space: nowrap;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);

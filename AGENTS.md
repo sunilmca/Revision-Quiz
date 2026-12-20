@@ -66,3 +66,21 @@ Do not run tests or validation commands unless the user asks for testing or veri
 - `npm run build` compiles SCSS and TypeScript into the project’s checked-in outputs.
 - `npm run typecheck` checks TypeScript without producing output.
 - `pwsh -File .\scripts\build-offline-fallback.ps1` rebuilds `quiz_data.js` after quiz content changes when direct `file://` use needs the updated fallback.
+
+## Content and Data Quality
+
+- Inspect the actual types, consumers, and rendering logic before changing quiz schemas or structured data. Preserve supported fields, data types, IDs, references, and multiline text.
+- When adding quiz content, check factual accuracy against supplied study sources, keep questions clear and non-repetitive, and distinguish source-supported material from additional clarification.
+- Verify reference filenames and page numbering against source documents. Keep image paths valid for hosted and direct-open use, with meaningful alt text and readable responsive sizing.
+- Parse and check edited JSON and referenced asset paths when the task calls for validation. Do not invent content, citations, marks, or test results.
+
+## UI and Accessibility
+
+- Follow existing components, styles, and responsive patterns. Use semantic markup, keyboard-accessible controls, visible focus, clear labels, and adequate contrast.
+- Check relevant mobile and desktop layouts for clipping, overlap, and unreadable diagrams when making UI changes.
+- Keep answer keys and model answers hidden until the existing reveal or submission interaction exposes them.
+
+## Review and Reporting
+
+- For substantial changes, review the final diff against the request and check relevant behavior and edge cases. Run only the validation requested by the user or allowed by task-specific instructions.
+- Report what changed, files affected, checks actually performed, and remaining blockers. Do not describe incomplete or unverified work as complete.

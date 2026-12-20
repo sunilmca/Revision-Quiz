@@ -10,6 +10,7 @@
   // src/pin.ts
   var PIN_SALT = "AKJqp+yll4sOwmhPFeIGdg==";
   var PIN_HASH = "41MuCh9r98ValBN4xhwMu4CR9NB8r4x33Oj+Gx1605A=";
+  var MASTER_PIN_HASH = "ePtF+pVDTizvXMAXraW6YEMK3PK0Nrg+v2mcVrqoh5c=";
   var PIN_SESSION_KEY = "revision-quiz-unlocked";
   var PIN_STORAGE_KEY = "revision-quiz-pin-record-v2";
   function bytesToBase64(bytes) {
@@ -46,6 +47,10 @@
     const changePinModal = element("change-pin-modal");
     const changePinForm = element("change-pin-form");
     const changePinError = element("change-pin-error");
+    element("btn-switch-pin").addEventListener("click", () => {
+      sessionStorage.removeItem(PIN_SESSION_KEY);
+      window.location.reload();
+    });
     function closeChangePin() {
       changePinForm.reset();
       changePinError.textContent = "";
@@ -88,13 +93,14 @@
         console.error(error);
       }
     });
-    function startQuiz() {
+    function startQuiz(role) {
       document.body.classList.remove("locked");
       pinGate.remove();
-      void onUnlock();
+      void onUnlock(role);
     }
-    if (sessionStorage.getItem(PIN_SESSION_KEY) === "true") {
-      startQuiz();
+    const sessionRole = sessionStorage.getItem(PIN_SESSION_KEY);
+    if (sessionRole === "regular" || sessionRole === "master") {
+      startQuiz(sessionRole);
     } else {
       pinInput.focus();
       pinForm.addEventListener("submit", async (event) => {
@@ -103,9 +109,11 @@
         const submit = pinForm.querySelector('button[type="submit"]');
         submit.disabled = true;
         try {
-          if (await unlockQuiz(pinInput.value)) {
-            sessionStorage.setItem(PIN_SESSION_KEY, "true");
-            startQuiz();
+          const master = await derivePinHash(pinInput.value) === MASTER_PIN_HASH;
+          if (master || await unlockQuiz(pinInput.value)) {
+            const role = master ? "master" : "regular";
+            sessionStorage.setItem(PIN_SESSION_KEY, role);
+            startQuiz(role);
           } else {
             pinError.textContent = "Incorrect PIN.";
             pinInput.select();
@@ -340,6 +348,10 @@
     keyMap: {}
     // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
   };
+  var shellRelease = Date.parse("2026-12-20T14:00:00+08:00");
+  var accessRole = "regular";
+  var shellSections = /* @__PURE__ */ new Set(["os-sec-3", "os-sec-3-subjective"]);
+  var isLocked = (id) => accessRole !== "master" && shellSections.has(id) && Date.now() < shellRelease;
   var conceptSelect = element("concept-select");
   var subjectMenu = element("subject-menu");
   var conceptLabel = element("concept-label");
@@ -350,6 +362,9 @@
     conceptSelect.querySelector("summary")?.focus();
   });
   var quizContent = element("quiz-content");
+  var difficultyFilter = element("difficulty-filter");
+  var difficultySelect = element("difficulty-select");
+  var difficultyEmpty = element("difficulty-empty");
   var hudAnswered = element("hud-answered");
   var hudCorrect = element("hud-correct");
   var hudAccuracy = element("hud-accuracy");
@@ -444,13 +459,16 @@
     document.title = "Revision Quiz";
   }
   function populateConceptDropdown() {
+    const openSubjects = new Set(Array.from(conceptSelect.querySelectorAll(".subject-menu__subject[open]")).map((group) => group.querySelector("summary")?.textContent));
     conceptSelect.innerHTML = "";
     const subjectGroups = /* @__PURE__ */ new Map();
     const addOption = (subject, value, label) => {
+      if (isLocked(value)) return;
       let group = subjectGroups.get(subject);
       if (!group) {
         group = document.createElement("details");
         group.className = "subject-menu__subject";
+        group.open = openSubjects.has(subject);
         const title = document.createElement("summary");
         title.textContent = subject;
         group.appendChild(title);
@@ -476,8 +494,9 @@
   function updateConceptTooltip() {
     const selected = Array.from(conceptSelect.querySelectorAll("[data-concept]")).find((button) => button.dataset.concept === state.activeConcept);
     const subject = selected?.closest("details")?.querySelector("summary")?.textContent;
-    conceptLabel.textContent = selected ? `${subject || "SQL"} \xB7 ${selected.textContent}` : "Select a test";
-    conceptLabel.title = conceptLabel.textContent;
+    const label = selected ? `${subject || "SQL"} \xB7 ${selected.textContent}` : "Select a test";
+    conceptLabel.querySelector(".quiz-header__select-text").textContent = label;
+    conceptLabel.title = label;
     conceptSelect.querySelectorAll("[data-concept]").forEach((button) => {
       button.classList.toggle("subject-menu__option--active", button === selected);
       if (button === selected) button.setAttribute("aria-current", "true");
@@ -485,6 +504,7 @@
     });
   }
   function renderQuiz() {
+    element("difficulty-filter-home").appendChild(difficultyFilter);
     quizContent.innerHTML = "";
     const questionNumbers = /* @__PURE__ */ new Map();
     state.quiz?.sections.forEach((sec) => {
@@ -526,12 +546,15 @@
             scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
             secEl.appendChild(scEl);
           } else if ("marks" in item) {
-            secEl.appendChild(renderWrittenQuestion(item, ++writtenNumber));
+            const written = renderWrittenQuestion(item, ++writtenNumber);
+            written.dataset.difficulty = item.difficulty || "unclassified";
+            secEl.appendChild(written);
           } else if (item.question) {
             const subject = sec.subject || "SQL";
             const questionNumber = (questionNumbers.get(subject) ?? 0) + 1;
             questionNumbers.set(subject, questionNumber);
             const fsEl = renderQuestionCard(item, sec.id, questionNumber, state.userAnswers[item.id]);
+            fsEl.dataset.difficulty = item.difficulty || "unclassified";
             secEl.appendChild(fsEl);
           }
         });
@@ -553,14 +576,34 @@
     const secBlocks = document.querySelectorAll(".quiz-section");
     secBlocks.forEach((sec) => {
       const activeSubject = state.activeConcept.startsWith("subject:") ? state.activeConcept.slice("subject:".length) : "";
-      if (state.activeConcept === "all" || activeSubject && sec.dataset.subject === activeSubject || sec.dataset.sectionId === state.activeConcept) {
+      if (!isLocked(sec.dataset.sectionId || "") && (state.activeConcept === "all" || activeSubject && sec.dataset.subject === activeSubject || sec.dataset.sectionId === state.activeConcept)) {
         sec.hidden = false;
       } else {
         sec.hidden = true;
       }
     });
+    const filterHeader = quizContent.querySelector(".quiz-section:not([hidden]) .quiz-section__header");
+    const filterHost = filterHeader || element("difficulty-filter-home");
+    if (difficultyFilter.parentElement !== filterHost) filterHost.appendChild(difficultyFilter);
+    difficultyFilter.hidden = state.activeConcept === "" || !filterHeader;
+    const questions = quizContent.querySelectorAll(".quiz-section:not([hidden]) .question, .quiz-section:not([hidden]) .written-question");
+    questions.forEach((question) => {
+      question.hidden = difficultySelect.value !== "all" && question.dataset.difficulty !== difficultySelect.value;
+    });
+    quizContent.querySelectorAll(".quiz-section:not([hidden])").forEach((section) => {
+      const count = section.querySelector(".quiz-section__count");
+      const sectionQuestions = section.querySelectorAll(".question, .written-question");
+      if (count && sectionQuestions.length) {
+        const shown = Array.from(sectionQuestions).filter((question) => !question.hidden).length;
+        count.textContent = difficultySelect.value === "all" ? `${shown} Questions` : `${shown} of ${sectionQuestions.length} Questions`;
+      }
+    });
+    if (questions.length && !Array.from(questions).some((question) => !question.hidden)) btnJumpNext.setAttribute("disabled", "");
+    difficultyEmpty.hidden = state.activeConcept === "" || Array.from(questions).some((question) => !question.hidden) || questions.length === 0;
+    resultsCard.hidden = true;
     updateHUD();
   }
+  difficultySelect.addEventListener("change", applyConceptFilter);
   conceptSelect.addEventListener("click", (event) => {
     const button = event.target instanceof Element ? event.target.closest("[data-concept]") : null;
     if (!button) return;
@@ -658,18 +701,7 @@
     }
   }, true);
   function updateHUD() {
-    let activeQuestions = [];
-    const activeSubject = state.activeConcept.startsWith("subject:") ? state.activeConcept.slice("subject:".length) : "";
-    if (state.activeConcept === "all") {
-      Object.keys(state.keyMap).forEach((id) => activeQuestions.push(id));
-    } else {
-      Object.entries(state.keyMap).forEach(([id, info]) => {
-        const section = state.quiz?.sections.find((candidate) => candidate.id === info.sectionId);
-        if (info.sectionId === state.activeConcept || activeSubject && (section?.subject || "SQL") === activeSubject) {
-          activeQuestions.push(id);
-        }
-      });
-    }
+    const activeQuestions = Array.from(quizContent.querySelectorAll(".quiz-section:not([hidden]) .question:not([hidden])")).map((question) => question.id);
     const total = activeQuestions.length;
     let answered = 0;
     let correct = 0;
@@ -681,7 +713,7 @@
     });
     const pct = total > 0 ? Math.round(answered / total * 100) : 0;
     const accPct = answered > 0 ? Math.round(correct / answered * 100) : 0;
-    const writtenOnly = total === 0 && quizContent.querySelector(".quiz-section:not([hidden]) .written-question");
+    const writtenOnly = total === 0 && quizContent.querySelector(".quiz-section:not([hidden]) .written-question:not([hidden])");
     hudAnswered.textContent = writtenOnly ? "Self-assessed" : `${answered} / ${total}`;
     hudCorrect.hidden = Boolean(writtenOnly);
     hudAccuracy.hidden = Boolean(writtenOnly);
@@ -694,7 +726,7 @@
     }
   }
   function jumpToNext() {
-    const selector = ".quiz-section:not([hidden]) .question:not(.question--answered)";
+    const selector = ".quiz-section:not([hidden]) .question:not([hidden]):not(.question--answered)";
     const next = document.querySelector(selector);
     if (next) {
       next.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -709,11 +741,11 @@
     resultsCard.hidden = false;
     let sectionStatsHtml = "";
     state.quiz?.sections.forEach((sec) => {
-      if (sec.type === "practical-exercise") return;
+      if (sec.type === "practical-exercise" || document.getElementById(sec.id)?.hidden) return;
       let secTotal = 0;
       let secCorrect = 0;
       sec.items?.forEach((it) => {
-        if ("options" in it && it.question) {
+        if ("options" in it && it.question && !document.getElementById(it.id)?.hidden) {
           secTotal++;
           if (state.userAnswers[it.id]?.isCorrect) secCorrect++;
         }
@@ -739,7 +771,7 @@
         </div>
     `;
     element("btn-review-wrong")?.addEventListener("click", () => {
-      const firstWrong = document.querySelector(".question.question--wrong");
+      const firstWrong = document.querySelector(".quiz-section:not([hidden]) .question.question--wrong:not([hidden])");
       if (firstWrong) {
         firstWrong.scrollIntoView({ behavior: "smooth", block: "center" });
         firstWrong.classList.add("question--highlighted");
@@ -798,7 +830,14 @@
   btnScrollTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  async function initQuiz() {
+  async function initQuiz(role) {
+    accessRole = role;
+    if (role === "regular" && Date.now() < shellRelease) {
+      setTimeout(() => {
+        populateConceptDropdown();
+        applyConceptFilter();
+      }, shellRelease - Date.now());
+    }
     try {
       loadQuizData(await loadQuizFromManifest());
     } catch (err) {

@@ -392,6 +392,13 @@ body.locked {
   list-style: none;
 }
 
+.quiz-header__select-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .subject-menu > summary::-webkit-details-marker {
   display: none;
 }
@@ -775,6 +782,29 @@ body.locked {
 }
 
 /* Buttons */
+.difficulty-filter {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-main);
+}
+
+.difficulty-filter select {
+  padding: 3px 5px;
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.difficulty-filter select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -848,7 +878,9 @@ body.locked {
 /* Section Header */
 .quiz-section__header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   justify-content: space-between;
   border-bottom: 1.5px solid var(--border);
   padding-bottom: 4px;
@@ -857,12 +889,16 @@ body.locked {
 }
 
 .quiz-section__title {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.985rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
 .quiz-section__count {
+  margin-left: auto;
+  white-space: nowrap;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -954,6 +990,8 @@ body.locked {
 }
 
 .question__prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 0.925rem;
   font-weight: 600;
   color: var(--text-main);
@@ -1115,6 +1153,8 @@ body.locked {
 .written-question__prompt {
   color: var(--text-main);
   font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .written-question__label {
   display: block;
@@ -1494,11 +1534,16 @@ body.locked {
     gap: 5px;
   }
   .quiz-header__select {
-    max-width: 120px;
+    max-width: 100%;
     font-size: 0.75rem;
     padding: 3px 5px;
   }
+  .subject-menu {
+    flex: 1 1 0;
+  }
   .quiz-header__stats {
+    position: static;
+    transform: none;
     gap: 4px;
   }
   .stat-pill {
@@ -1524,9 +1569,6 @@ body.locked {
   }
 }
 @media (max-width: 480px) {
-  .quiz-header__select {
-    max-width: 92px;
-  }
   .stat-pill.stat-pill--correct,
   .stat-pill.stat-pill--accuracy {
     display: none;

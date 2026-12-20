@@ -10,6 +10,10 @@ const state: { quiz: Quiz | null; userAnswers: Record<string, Answer>; activeCon
     activeConcept: "", // empty until a test is selected, then "all" or section.id
     keyMap: {}           // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
 };
+const shellRelease = Date.parse('2026-12-20T14:00:00+08:00');
+let accessRole: 'regular' | 'master' = 'regular';
+const shellSections = new Set(['os-sec-3', 'os-sec-3-subjective']);
+const isLocked = (id: string) => accessRole !== 'master' && shellSections.has(id) && Date.now() < shellRelease;
 
 // DOM elements
 const conceptSelect = element('concept-select');
@@ -22,6 +26,9 @@ element('btn-select-test').addEventListener('click', event => {
     conceptSelect.querySelector<HTMLElement>('summary')?.focus();
 });
 const quizContent = element('quiz-content');
+const difficultyFilter = element('difficulty-filter');
+const difficultySelect = element<HTMLSelectElement>('difficulty-select');
+const difficultyEmpty = element('difficulty-empty');
 const hudAnswered = element('hud-answered');
 const hudCorrect = element('hud-correct');
 const hudAccuracy = element('hud-accuracy');
@@ -144,13 +151,17 @@ function updateHeaderTitle() {
 
 // Populate Concept Dropdown from JSON sections
 function populateConceptDropdown() {
+    const openSubjects = new Set(Array.from(conceptSelect.querySelectorAll<HTMLDetailsElement>('.subject-menu__subject[open]'))
+        .map(group => group.querySelector('summary')?.textContent));
     conceptSelect.innerHTML = '';
     const subjectGroups = new Map<string, HTMLDetailsElement>();
     const addOption = (subject: string, value: string, label: string) => {
+        if (isLocked(value)) return;
         let group = subjectGroups.get(subject);
         if (!group) {
             group = document.createElement('details');
             group.className = 'subject-menu__subject';
+            group.open = openSubjects.has(subject);
             const title = document.createElement('summary');
             title.textContent = subject;
             group.appendChild(title);
@@ -178,8 +189,9 @@ function updateConceptTooltip() {
     const selected = Array.from(conceptSelect.querySelectorAll<HTMLButtonElement>('[data-concept]'))
         .find(button => button.dataset.concept === state.activeConcept);
     const subject = selected?.closest('details')?.querySelector('summary')?.textContent;
-    conceptLabel.textContent = selected ? `${subject || 'SQL'} · ${selected.textContent}` : 'Select a test';
-    conceptLabel.title = conceptLabel.textContent;
+    const label = selected ? `${subject || 'SQL'} · ${selected.textContent}` : 'Select a test';
+    conceptLabel.querySelector<HTMLElement>('.quiz-header__select-text')!.textContent = label;
+    conceptLabel.title = label;
     conceptSelect.querySelectorAll<HTMLButtonElement>('[data-concept]').forEach(button => {
         button.classList.toggle('subject-menu__option--active', button === selected);
         if (button === selected) button.setAttribute('aria-current', 'true');
@@ -189,6 +201,7 @@ function updateConceptTooltip() {
 
 // Render Quiz HTML from JSON
 function renderQuiz() {
+    element('difficulty-filter-home').appendChild(difficultyFilter);
     quizContent.innerHTML = '';
     const questionNumbers = new Map<string, number>();
 
@@ -238,12 +251,15 @@ function renderQuiz() {
                     scEl.innerHTML = `<strong>${item.title}:</strong> ${formatCodeTokens(item.content)}`;
                     secEl.appendChild(scEl);
                 } else if ('marks' in item) {
-                    secEl.appendChild(renderWrittenQuestion(item, ++writtenNumber));
+                    const written = renderWrittenQuestion(item, ++writtenNumber);
+                    written.dataset.difficulty = item.difficulty || 'unclassified';
+                    secEl.appendChild(written);
                 } else if (item.question) {
                     const subject = sec.subject || 'SQL';
                     const questionNumber = (questionNumbers.get(subject) ?? 0) + 1;
                     questionNumbers.set(subject, questionNumber);
                     const fsEl = renderQuestionCard(item, sec.id, questionNumber, state.userAnswers[item.id]);
+                    fsEl.dataset.difficulty = item.difficulty || 'unclassified';
                     secEl.appendChild(fsEl);
                 }
             });
@@ -273,14 +289,35 @@ function applyConceptFilter() {
     const secBlocks = document.querySelectorAll<HTMLElement>('.quiz-section');
     secBlocks.forEach(sec => {
         const activeSubject = state.activeConcept.startsWith('subject:') ? state.activeConcept.slice('subject:'.length) : '';
-        if (state.activeConcept === 'all' || (activeSubject && sec.dataset.subject === activeSubject) || sec.dataset.sectionId === state.activeConcept) {
+        if (!isLocked(sec.dataset.sectionId || '') && (state.activeConcept === 'all' || (activeSubject && sec.dataset.subject === activeSubject) || sec.dataset.sectionId === state.activeConcept)) {
             sec.hidden = false;
         } else {
             sec.hidden = true;
         }
     });
+    const filterHeader = quizContent.querySelector<HTMLElement>('.quiz-section:not([hidden]) .quiz-section__header');
+    const filterHost = filterHeader || element('difficulty-filter-home');
+    if (difficultyFilter.parentElement !== filterHost) filterHost.appendChild(difficultyFilter);
+    difficultyFilter.hidden = state.activeConcept === '' || !filterHeader;
+    const questions = quizContent.querySelectorAll<HTMLElement>('.quiz-section:not([hidden]) .question, .quiz-section:not([hidden]) .written-question');
+    questions.forEach(question => {
+        question.hidden = difficultySelect.value !== 'all' && question.dataset.difficulty !== difficultySelect.value;
+    });
+    quizContent.querySelectorAll<HTMLElement>('.quiz-section:not([hidden])').forEach(section => {
+        const count = section.querySelector<HTMLElement>('.quiz-section__count');
+        const sectionQuestions = section.querySelectorAll<HTMLElement>('.question, .written-question');
+        if (count && sectionQuestions.length) {
+            const shown = Array.from(sectionQuestions).filter(question => !question.hidden).length;
+            count.textContent = difficultySelect.value === 'all' ? `${shown} Questions` : `${shown} of ${sectionQuestions.length} Questions`;
+        }
+    });
+    if (questions.length && !Array.from(questions).some(question => !question.hidden)) btnJumpNext.setAttribute('disabled', '');
+    difficultyEmpty.hidden = state.activeConcept === '' || Array.from(questions).some(question => !question.hidden) || questions.length === 0;
+    resultsCard.hidden = true;
     updateHUD();
 }
+
+difficultySelect.addEventListener('change', applyConceptFilter);
 
 // Select a quiz or open the JSON file picker.
 conceptSelect.addEventListener('click', event => {
@@ -404,19 +441,7 @@ quizContent.addEventListener('error', (event) => {
 
 // Update Sticky HUD stats for active concept
 function updateHUD() {
-    let activeQuestions: string[] = [];
-
-    const activeSubject = state.activeConcept.startsWith('subject:') ? state.activeConcept.slice('subject:'.length) : '';
-    if (state.activeConcept === 'all') {
-        Object.keys(state.keyMap).forEach(id => activeQuestions.push(id));
-    } else {
-        Object.entries(state.keyMap).forEach(([id, info]) => {
-            const section = state.quiz?.sections.find(candidate => candidate.id === info.sectionId);
-            if (info.sectionId === state.activeConcept || (activeSubject && (section?.subject || 'SQL') === activeSubject)) {
-                activeQuestions.push(id);
-            }
-        });
-    }
+    const activeQuestions = Array.from(quizContent.querySelectorAll<HTMLElement>('.quiz-section:not([hidden]) .question:not([hidden])')).map(question => question.id);
 
     const total = activeQuestions.length;
     let answered = 0;
@@ -432,7 +457,7 @@ function updateHUD() {
     const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
     const accPct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
 
-    const writtenOnly = total === 0 && quizContent.querySelector('.quiz-section:not([hidden]) .written-question');
+    const writtenOnly = total === 0 && quizContent.querySelector('.quiz-section:not([hidden]) .written-question:not([hidden])');
     hudAnswered.textContent = writtenOnly ? 'Self-assessed' : `${answered} / ${total}`;
     hudCorrect.hidden = Boolean(writtenOnly);
     hudAccuracy.hidden = Boolean(writtenOnly);
@@ -448,7 +473,7 @@ function updateHUD() {
 
 // Jump to next unanswered question in active concept
 function jumpToNext() {
-    const selector = '.quiz-section:not([hidden]) .question:not(.question--answered)';
+    const selector = '.quiz-section:not([hidden]) .question:not([hidden]):not(.question--answered)';
 
     const next = document.querySelector(selector);
     if (next) {
@@ -468,13 +493,13 @@ function renderResultsCard(total: number, correct: number, pct: number) {
 
     let sectionStatsHtml = '';
     state.quiz?.sections.forEach(sec => {
-        if (sec.type === 'practical-exercise') return;
+        if (sec.type === 'practical-exercise' || document.getElementById(sec.id)?.hidden) return;
 
         let secTotal = 0;
         let secCorrect = 0;
 
         sec.items?.forEach(it => {
-            if ('options' in it && it.question) {
+            if ('options' in it && it.question && !document.getElementById(it.id)?.hidden) {
                 secTotal++;
                 if (state.userAnswers[it.id]?.isCorrect) secCorrect++;
             }
@@ -503,7 +528,7 @@ function renderResultsCard(total: number, correct: number, pct: number) {
     `;
 
     element('btn-review-wrong')?.addEventListener('click', () => {
-        const firstWrong = document.querySelector('.question.question--wrong');
+        const firstWrong = document.querySelector('.quiz-section:not([hidden]) .question.question--wrong:not([hidden])');
         if (firstWrong) {
             firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
             firstWrong.classList.add('question--highlighted');
@@ -577,7 +602,12 @@ btnScrollTop.addEventListener('click', () => {
 
 // Prefer the separate JSON files when served over HTTP(S). Browsers block
 // fetches from file://, so direct local opening uses the bundled fallback.
-export async function initQuiz() {
+export async function initQuiz(role: 'regular' | 'master') {
+    accessRole = role;
+    if (role === 'regular' && Date.now() < shellRelease) {
+        // Refresh the section menu at the release time without discarding answers.
+        setTimeout(() => { populateConceptDropdown(); applyConceptFilter(); }, shellRelease - Date.now());
+    }
     try {
         loadQuizData(await loadQuizFromManifest());
     } catch (err) {

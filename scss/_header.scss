@@ -60,6 +60,7 @@
 
 .subject-menu { position: relative; min-width: 0; flex: 0 1 220px; }
 .subject-menu > summary { display: flex; gap: 8px; max-width: 100%; list-style: none; }
+.quiz-header__select-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .subject-menu > summary::-webkit-details-marker { display: none; }
 .subject-menu > summary::after { content: ''; width: 7px; height: 7px; margin: -4px 3px 0 auto; flex-shrink: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .15s ease, margin .15s ease; }
 .subject-menu[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }

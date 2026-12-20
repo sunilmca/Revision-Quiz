@@ -6771,6 +6771,1069 @@ window.DEFAULT_QUIZ_DATA = {
         }
       ],
       "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-3",
+      "code": "3",
+      "title": "3. Shell Scripting",
+      "description": "Bash fundamentals, arithmetic, control flow, functions, arrays and practical lab exercises.",
+      "references": [
+        {
+          "label": "Lab 3b",
+          "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf"
+        },
+        {
+          "label": "Shell Scripting Guide",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-shell-q1",
+          "question": "What does #!/bin/bash specify when a script is executed directly?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The working directory"
+            },
+            {
+              "key": "B",
+              "text": "The script permissions"
+            },
+            {
+              "key": "C",
+              "text": "The output destination"
+            },
+            {
+              "key": "D",
+              "text": "The interpreter"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The shebang selects Bash as interpreter.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "First run — PDF p. 2",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 2
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-shell-q2",
+          "question": "Which assignment is valid Bash syntax?",
+          "options": [
+            {
+              "key": "A",
+              "text": "x = 5"
+            },
+            {
+              "key": "B",
+              "text": "x=5"
+            },
+            {
+              "key": "C",
+              "text": "$x=5"
+            },
+            {
+              "key": "D",
+              "text": "let x = 5"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Ordinary assignments have no spaces around = and no $ on the left.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Syntax corrections — PDF p. 14",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 14
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-shell-q3",
+          "question": "For bash maths.sh 3 6, what is $#?",
+          "options": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Only arguments after the script name are counted.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-shell-q4",
+          "question": "Which keyword closes a case block?",
+          "options": [
+            {
+              "key": "A",
+              "text": "end"
+            },
+            {
+              "key": "B",
+              "text": "fi"
+            },
+            {
+              "key": "C",
+              "text": "done"
+            },
+            {
+              "key": "D",
+              "text": "esac"
+            }
+          ],
+          "answer": "D",
+          "explanation": "case closes with esac; loops use done and if uses fi.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Case — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-shell-q5",
+          "question": "What is the first index of an ordinary Bash indexed array?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "-1"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Indexed arrays start at zero.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arrays — PDF p. 6",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 6
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-shell-q6",
+          "question": "What does this print?\nx=7\necho \"$x\"\necho '$x'",
+          "options": [
+            {
+              "key": "A",
+              "text": "7 followed by 7"
+            },
+            {
+              "key": "B",
+              "text": "7 followed by $x"
+            },
+            {
+              "key": "C",
+              "text": "$x twice"
+            },
+            {
+              "key": "D",
+              "text": "$x followed by 7"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Double quotes permit expansion; single quotes preserve literal text.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Related background — PDF p. 14",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 14
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q7",
+          "question": "Which test compares two integers for equality?",
+          "options": [
+            {
+              "key": "A",
+              "text": "[ \"$a\" -gt \"$b\" ]"
+            },
+            {
+              "key": "B",
+              "text": "[ \"$a\" -eq \"$b\" ]"
+            },
+            {
+              "key": "C",
+              "text": "[ \"$a\" -ne \"$b\" ]"
+            },
+            {
+              "key": "D",
+              "text": "[ \"$a\" -le \"$b\" ]"
+            }
+          ],
+          "answer": "B",
+          "explanation": "-eq means numeric equality; -gt means greater than, -ne means unequal, and -le means less than or equal.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Tests — PDF p. 7",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 7
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q8",
+          "question": "What does echo $((7 / 2)) print?",
+          "options": [
+            {
+              "key": "A",
+              "text": "3.5"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "2"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Bash integer division truncates toward zero.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Integer division — PDF p. 12",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 12
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q9",
+          "question": "Which command multiplies 3 and 6 using expr?",
+          "options": [
+            {
+              "key": "A",
+              "text": "expr 3 + 6"
+            },
+            {
+              "key": "B",
+              "text": "expr 3 x 6"
+            },
+            {
+              "key": "C",
+              "text": "expr 3 \\* 6"
+            },
+            {
+              "key": "D",
+              "text": "expr 3 *6"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Escape the multiplication symbol to prevent pathname expansion; expr needs separate operands.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arithmetic — PDF p. 7",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 7
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q10",
+          "question": "What is printed?\nlet sum=7+2\necho \"$sum\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "72"
+            },
+            {
+              "key": "C",
+              "text": "7+2"
+            },
+            {
+              "key": "D",
+              "text": "9"
+            }
+          ],
+          "answer": "D",
+          "explanation": "let evaluates an arithmetic expression.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arithmetic — PDF p. 7",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 7
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q11",
+          "question": "What is the purpose of read -s -p \"Password: \" password?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Encrypt the password"
+            },
+            {
+              "key": "B",
+              "text": "Read without displaying a prompt"
+            },
+            {
+              "key": "C",
+              "text": "Read a command-line argument"
+            },
+            {
+              "key": "D",
+              "text": "Prompt and read without echoing typed characters on a terminal"
+            }
+          ],
+          "answer": "D",
+          "explanation": "-s suppresses terminal echo; -p supplies a prompt.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Login — PDF p. 9",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 9
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q12",
+          "question": "What is printed?\nf() { echo \"$1\"; }\nf Linux Shell",
+          "options": [
+            {
+              "key": "A",
+              "text": "Linux Shell"
+            },
+            {
+              "key": "B",
+              "text": "Linux"
+            },
+            {
+              "key": "C",
+              "text": "Nothing"
+            },
+            {
+              "key": "D",
+              "text": "Shell"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Function positional arguments are set by the call.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Functions — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q13",
+          "question": "What is printed?\nx=old\nf() { x=new; }\nf\necho \"$x\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "old"
+            },
+            {
+              "key": "B",
+              "text": "x"
+            },
+            {
+              "key": "C",
+              "text": "new"
+            },
+            {
+              "key": "D",
+              "text": "Nothing"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Assignment in a function changes the existing global variable unless shadowed by local.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Scope — PDF p. 4",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 4
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q14",
+          "question": "What is printed?\na=(red green blue)\necho \"${a[1]}\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "red"
+            },
+            {
+              "key": "B",
+              "text": "red green blue"
+            },
+            {
+              "key": "C",
+              "text": "green"
+            },
+            {
+              "key": "D",
+              "text": "blue"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Index 1 selects the second element.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arrays — PDF p. 6",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 6
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q15",
+          "question": "Which pattern handles unmatched case choices?",
+          "options": [
+            {
+              "key": "A",
+              "text": "*)"
+            },
+            {
+              "key": "B",
+              "text": "1)"
+            },
+            {
+              "key": "C",
+              "text": "?)"
+            },
+            {
+              "key": "D",
+              "text": "esac"
+            }
+          ],
+          "answer": "A",
+          "explanation": "* matches any string; place it last as the default.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Case — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q16",
+          "question": "Which expansion preserves separate arguments including embedded spaces?",
+          "options": [
+            {
+              "key": "A",
+              "text": "\"$@\""
+            },
+            {
+              "key": "B",
+              "text": "\"$0\""
+            },
+            {
+              "key": "C",
+              "text": "\"$#\""
+            },
+            {
+              "key": "D",
+              "text": "\"$*\""
+            }
+          ],
+          "answer": "A",
+          "explanation": "Quoted $@ expands each argument separately; quoted $* joins them.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q17",
+          "question": "Which variable contains the PID of the most recent background command?",
+          "options": [
+            {
+              "key": "A",
+              "text": "$?"
+            },
+            {
+              "key": "B",
+              "text": "$$"
+            },
+            {
+              "key": "C",
+              "text": "$#"
+            },
+            {
+              "key": "D",
+              "text": "$!"
+            }
+          ],
+          "answer": "D",
+          "explanation": "$! is the background PID; $$ identifies the invoking shell.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-shell-q18",
+          "question": "What is printed?\nf() { return 12; }\nf\nstatus=$?\necho \"$status\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "12"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "Nothing"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Capture the status immediately after the function.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Return status — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q19",
+          "question": "What is printed?\nf() { return 12; }\nf\necho ready\necho \"$?\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "12 followed by ready"
+            },
+            {
+              "key": "B",
+              "text": "ready followed by 12"
+            },
+            {
+              "key": "C",
+              "text": "ready followed by 1"
+            },
+            {
+              "key": "D",
+              "text": "ready followed by 0"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The successful echo replaces the previous status.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Return status — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q20",
+          "question": "How many iterations occur?\ni=0\nwhile [ \"$i\" -le 3 ]; do\n  i=$((i+1))\ndone",
+          "options": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "2"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The body runs for initial values 0, 1, 2, 3.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "While — PDF p. 6",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 6
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q21",
+          "question": "A login counter starts at 1, repeats while attempt <= 5, and increments only on failure. What happens when attempt 5 is correct and the success branch executes exit 0?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Failure message runs after welcome"
+            },
+            {
+              "key": "B",
+              "text": "A sixth attempt is requested"
+            },
+            {
+              "key": "C",
+              "text": "Welcome branch runs and the failure message is skipped"
+            },
+            {
+              "key": "D",
+              "text": "The loop never terminates"
+            }
+          ],
+          "answer": "C",
+          "explanation": "exit 0 ends the entire script immediately.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Login flow — PDF p. 9",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 9
+            },
+            {
+              "label": "Lab 3b — PDF p. 1",
+              "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q22",
+          "question": "What is printed?\nx=outer\nf() { local x=inner; echo \"$x\"; }\nf\necho \"$x\"",
+          "options": [
+            {
+              "key": "A",
+              "text": "inner twice"
+            },
+            {
+              "key": "B",
+              "text": "outer twice"
+            },
+            {
+              "key": "C",
+              "text": "inner followed by outer"
+            },
+            {
+              "key": "D",
+              "text": "outer followed by inner"
+            }
+          ],
+          "answer": "C",
+          "explanation": "local shadows the outer variable during the call.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Scope — PDF p. 4",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 4
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q23",
+          "question": "A calculator is run as bash maths.sh 8 0. Which condition must be checked before division?",
+          "options": [
+            {
+              "key": "A",
+              "text": "[ \"$#\" -eq 0 ]"
+            },
+            {
+              "key": "B",
+              "text": "[ \"$1\" -eq 0 ]"
+            },
+            {
+              "key": "C",
+              "text": "[ \"$2\" -ne 0 ] followed by rejecting nonzero divisors"
+            },
+            {
+              "key": "D",
+              "text": "[ \"$2\" -eq 0 ]"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The second operand is the divisor; reject zero before evaluating division.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Calculator — PDF p. 12",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 12
+            },
+            {
+              "label": "Lab 3b — PDF p. 1",
+              "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q24",
+          "question": "What is printed?\ncase 3 in\n  1|3) echo odd ;;\n  *) echo other ;;\nesac",
+          "options": [
+            {
+              "key": "A",
+              "text": "Nothing"
+            },
+            {
+              "key": "B",
+              "text": "other"
+            },
+            {
+              "key": "C",
+              "text": "odd followed by other"
+            },
+            {
+              "key": "D",
+              "text": "odd"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The | separates alternative patterns; ;; ends the matching branch.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Related background — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "challenging"
+        },
+        {
+          "id": "os-shell-q25",
+          "question": "What is printed?\nfor arg in \"$@\"; do echo \"$arg\"; done\nAssume arguments are \"New York\" and Linux.",
+          "options": [
+            {
+              "key": "A",
+              "text": "New York Linux on one line"
+            },
+            {
+              "key": "B",
+              "text": "New York on one line, Linux on the next"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "New, York, Linux on three lines"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Quoted $@ preserves each argument boundary.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "challenging"
+        }
+      ],
+      "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-3-subjective",
+      "code": "3",
+      "title": "3. Shell Scripting — Subjective practice",
+      "description": "Bash fundamentals, arithmetic, control flow, functions, arrays and practical lab exercises.",
+      "references": [
+        {
+          "label": "Lab 3b",
+          "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf"
+        },
+        {
+          "label": "Shell Scripting Guide",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-shell-s1",
+          "question": "Explain shell, shell script and two ways to run hello.sh.",
+          "answer": "A shell interprets commands. A shell script stores commands in a file. Run bash hello.sh, or chmod +x hello.sh followed by ./hello.sh (with a valid shebang).",
+          "explanation": "Distinguish interpreter invocation from direct execution.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "First run — PDF p. 2",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 2
+            }
+          ],
+          "difficulty": "easy",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s2",
+          "question": "Explain $0, $1, $2 and $# for bash maths.sh 3 6.",
+          "answer": "$0=maths.sh; $1=3; $2=6; $#=2.",
+          "explanation": "The script name is not counted as an argument.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "easy",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s3",
+          "question": "Compare quoted $* and $@, and explain $$, $! and $?.",
+          "answer": "\"$*\" joins arguments into one string using the first IFS character (normally a space); \"$@\" preserves separate arguments. $$ is the invoking shell PID; $! is the most recent background command PID; $? is the last command status.",
+          "explanation": "Capture $? immediately; it is not the printed output.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s4",
+          "question": "Show four arithmetic methods for a=7 and b=2.",
+          "answer": "a=7; b=2\necho $((a+b))\nlet sum=a+b\necho \"$sum\"\nexpr \"$a\" + \"$b\"\necho \"scale=2; $a / $b\" | bc\n\nExpected output: 9, 9, 9, 3.50 on separate lines. bc must be installed.",
+          "explanation": "Bash and expr use integer arithmetic; bc supports decimal division.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arithmetic — PDF p. 7",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 7
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s5",
+          "question": "Correct this script: x = 5; if [ $x -eq 5]; then Echo “Yes”; fi",
+          "answer": "x=5\nif [ \"$x\" -eq 5 ]; then\n  echo \"Yes\"\nfi\n\nOutput: Yes",
+          "explanation": "Remove assignment spaces, add space before ], use lowercase echo and straight quotes.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Typos — PDF p. 14",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 14
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s6",
+          "question": "Assuming y is initially unset, trace the output and explain scope.\nx=old\nf() { x=new; local y=inside; echo \"$y\"; }\necho \"$x\"\nf\necho \"$x\"\necho \"${y-unset}\"",
+          "answer": "old\ninside\nnew\nunset\n\nAssuming y was initially unset, local y disappears when f returns; x is changed globally.",
+          "explanation": "Track variable values before, during and after the call.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Scope — PDF p. 4",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 4
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s7",
+          "question": "Write a case menu that prints 31 for months 1 or 3, 28 or 29 for 2, and Unknown otherwise.",
+          "answer": "#!/bin/bash\ncase \"$1\" in\n  1|3) echo 31 ;;\n  2) echo \"28 or 29\" ;;\n  *) echo Unknown ;;\nesac\n\nExample: bash month.sh 2 prints 28 or 29.",
+          "explanation": "Alternative patterns share one branch. This is a deliberately partial month menu.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Related background — PDF p. 5",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 5
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s8",
+          "question": "Write a password login script allowing exactly five attempts, with welcome on success and failure after five incorrect entries.",
+          "answer": "#!/bin/bash\nattempt=1\nwhile [ \"$attempt\" -le 5 ]; do\n  read -r -s -p \"Password: \" password || exit 1\n  echo\n  if [ \"$password\" = \"secret123\" ]; then\n    echo \"Welcome!\"\n    exit 0\n  fi\n  echo \"Wrong password.\"\n  attempt=$((attempt+1))\ndone\necho \"Login failed after 5 attempts.\"\nexit 1\n\nExample: secret123 on the first try prints Welcome! and exits 0. Five wrong entries print the failure message and exit 1.",
+          "explanation": "The counter starts at 1; success exits immediately. Hardcoded password is for a classroom exercise only.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Login solution — PDF p. 8",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 8
+            },
+            {
+              "label": "Lab 3b — PDF p. 1",
+              "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s9",
+          "question": "Write a four-function calculator using two command-line integers, a case menu and division-by-zero protection. Integer division is sufficient; assume values and results fit Bash integer range.",
+          "answer": "#!/bin/bash\nif [ \"$#\" -ne 2 ]; then\n  echo \"Usage: bash $0 number1 number2\"\n  exit 1\nfi\nfor n in \"$@\"; do\n  if [[ ! $n =~ ^-?(0|[1-9][0-9]*)$ ]]; then\n    echo \"Enter decimal integers without leading zeros.\"\n    exit 1\n  fi\ndone\nadd() { echo $(($1+$2)); }\nsubtract() { echo $(($1-$2)); }\nmultiply() { echo $(($1*$2)); }\ndivide() {\n  if [ \"$2\" -eq 0 ]; then\n    echo \"Division by zero\"\n    return 1\n  fi\n  echo $(($1/$2))\n}\necho \"1) Add 2) Subtract 3) Multiply 4) Divide\"\nread -r choice || exit 1\ncase \"$choice\" in\n  1) add \"$1\" \"$2\" ;;\n  2) subtract \"$1\" \"$2\" ;;\n  3) multiply \"$1\" \"$2\" ;;\n  4) divide \"$1\" \"$2\" ;;\n  *) echo \"Invalid choice\"; exit 1 ;;\nesac\n\nFor 3 6, choices 1–4 produce 9, -3, 18, 0 respectively. For 8 0, choice 4 prints Division by zero.",
+          "explanation": "Validate arguments before arithmetic. Integer division is intentional; bc or awk can be used for decimal results.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Calculator — PDF p. 12",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 12
+            },
+            {
+              "label": "Calculator functions — PDF p. 11",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 11
+            },
+            {
+              "label": "Lab 3b — PDF p. 1",
+              "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+              "page": 1
+            }
+          ],
+          "difficulty": "challenging",
+          "type": "written",
+          "marks": null
+        },
+        {
+          "id": "os-shell-s10",
+          "question": "Write a script that stores all command-line arguments in an array, prints each argument on its own line, and returns status 1 if no arguments are supplied. Explain the output for bash args.sh \"New York\" Linux.",
+          "answer": "#!/bin/bash\nif [ \"$#\" -eq 0 ]; then\n  exit 1\nfi\nitems=(\"$@\")\nfor item in \"${items[@]}\"; do\n  echo \"$item\"\ndone\nexit 0\n\nOutput:\nNew York\nLinux",
+          "explanation": "Quoted expansions preserve spaces within individual elements. The for loop is an additional Bash application of arrays.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Arrays — PDF p. 6",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 6
+            },
+            {
+              "label": "Special variables — PDF p. 3",
+              "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+              "page": 3
+            }
+          ],
+          "difficulty": "challenging",
+          "type": "written",
+          "marks": null
+        }
+      ],
+      "subject": "Operating System"
     }
   ]
 };

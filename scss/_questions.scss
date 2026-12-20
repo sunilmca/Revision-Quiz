@@ -20,6 +20,8 @@
 }
 
 .question__prompt {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 0.925rem;
     font-weight: 600;
     color: var(--text-main);

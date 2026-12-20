@@ -9,6 +9,8 @@
     &__prompt {
         color: var(--text-main);
         font-weight: 600;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
     }
 
     &__label {

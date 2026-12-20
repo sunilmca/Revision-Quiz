@@ -1,0 +1,208 @@
+{
+  "id": "os-sec-3-subjective",
+  "code": "3",
+  "title": "3. Shell Scripting — Subjective practice",
+  "description": "Bash fundamentals, arithmetic, control flow, functions, arrays and practical lab exercises.",
+  "references": [
+    {
+      "label": "Lab 3b",
+      "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf"
+    },
+    {
+      "label": "Shell Scripting Guide",
+      "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "os-shell-s1",
+      "question": "Explain shell, shell script and two ways to run hello.sh.",
+      "answer": "A shell interprets commands. A shell script stores commands in a file. Run bash hello.sh, or chmod +x hello.sh followed by ./hello.sh (with a valid shebang).",
+      "explanation": "Distinguish interpreter invocation from direct execution.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "First run — PDF p. 2",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 2
+        }
+      ],
+      "difficulty": "easy",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s2",
+      "question": "Explain $0, $1, $2 and $# for bash maths.sh 3 6.",
+      "answer": "$0=maths.sh; $1=3; $2=6; $#=2.",
+      "explanation": "The script name is not counted as an argument.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Special variables — PDF p. 3",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 3
+        }
+      ],
+      "difficulty": "easy",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s3",
+      "question": "Compare quoted $* and $@, and explain $$, $! and $?.",
+      "answer": "\"$*\" joins arguments into one string using the first IFS character (normally a space); \"$@\" preserves separate arguments. $$ is the invoking shell PID; $! is the most recent background command PID; $? is the last command status.",
+      "explanation": "Capture $? immediately; it is not the printed output.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Special variables — PDF p. 3",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 3
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s4",
+      "question": "Show four arithmetic methods for a=7 and b=2.",
+      "answer": "a=7; b=2\necho $((a+b))\nlet sum=a+b\necho \"$sum\"\nexpr \"$a\" + \"$b\"\necho \"scale=2; $a / $b\" | bc\n\nExpected output: 9, 9, 9, 3.50 on separate lines. bc must be installed.",
+      "explanation": "Bash and expr use integer arithmetic; bc supports decimal division.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Arithmetic — PDF p. 7",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 7
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s5",
+      "question": "Correct this script: x = 5; if [ $x -eq 5]; then Echo “Yes”; fi",
+      "answer": "x=5\nif [ \"$x\" -eq 5 ]; then\n  echo \"Yes\"\nfi\n\nOutput: Yes",
+      "explanation": "Remove assignment spaces, add space before ], use lowercase echo and straight quotes.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Typos — PDF p. 14",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 14
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s6",
+      "question": "Assuming y is initially unset, trace the output and explain scope.\nx=old\nf() { x=new; local y=inside; echo \"$y\"; }\necho \"$x\"\nf\necho \"$x\"\necho \"${y-unset}\"",
+      "answer": "old\ninside\nnew\nunset\n\nAssuming y was initially unset, local y disappears when f returns; x is changed globally.",
+      "explanation": "Track variable values before, during and after the call.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Scope — PDF p. 4",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 4
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s7",
+      "question": "Write a case menu that prints 31 for months 1 or 3, 28 or 29 for 2, and Unknown otherwise.",
+      "answer": "#!/bin/bash\ncase \"$1\" in\n  1|3) echo 31 ;;\n  2) echo \"28 or 29\" ;;\n  *) echo Unknown ;;\nesac\n\nExample: bash month.sh 2 prints 28 or 29.",
+      "explanation": "Alternative patterns share one branch. This is a deliberately partial month menu.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Related background — PDF p. 5",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 5
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s8",
+      "question": "Write a password login script allowing exactly five attempts, with welcome on success and failure after five incorrect entries.",
+      "answer": "#!/bin/bash\nattempt=1\nwhile [ \"$attempt\" -le 5 ]; do\n  read -r -s -p \"Password: \" password || exit 1\n  echo\n  if [ \"$password\" = \"secret123\" ]; then\n    echo \"Welcome!\"\n    exit 0\n  fi\n  echo \"Wrong password.\"\n  attempt=$((attempt+1))\ndone\necho \"Login failed after 5 attempts.\"\nexit 1\n\nExample: secret123 on the first try prints Welcome! and exits 0. Five wrong entries print the failure message and exit 1.",
+      "explanation": "The counter starts at 1; success exits immediately. Hardcoded password is for a classroom exercise only.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Login solution — PDF p. 8",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 8
+        },
+        {
+          "label": "Lab 3b — PDF p. 1",
+          "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "challenging",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s9",
+      "question": "Write a four-function calculator using two command-line integers, a case menu and division-by-zero protection. Integer division is sufficient; assume values and results fit Bash integer range.",
+      "answer": "#!/bin/bash\nif [ \"$#\" -ne 2 ]; then\n  echo \"Usage: bash $0 number1 number2\"\n  exit 1\nfi\nfor n in \"$@\"; do\n  if [[ ! $n =~ ^-?(0|[1-9][0-9]*)$ ]]; then\n    echo \"Enter decimal integers without leading zeros.\"\n    exit 1\n  fi\ndone\nadd() { echo $(($1+$2)); }\nsubtract() { echo $(($1-$2)); }\nmultiply() { echo $(($1*$2)); }\ndivide() {\n  if [ \"$2\" -eq 0 ]; then\n    echo \"Division by zero\"\n    return 1\n  fi\n  echo $(($1/$2))\n}\necho \"1) Add 2) Subtract 3) Multiply 4) Divide\"\nread -r choice || exit 1\ncase \"$choice\" in\n  1) add \"$1\" \"$2\" ;;\n  2) subtract \"$1\" \"$2\" ;;\n  3) multiply \"$1\" \"$2\" ;;\n  4) divide \"$1\" \"$2\" ;;\n  *) echo \"Invalid choice\"; exit 1 ;;\nesac\n\nFor 3 6, choices 1–4 produce 9, -3, 18, 0 respectively. For 8 0, choice 4 prints Division by zero.",
+      "explanation": "Validate arguments before arithmetic. Integer division is intentional; bc or awk can be used for decimal results.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Calculator — PDF p. 12",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 12
+        },
+        {
+          "label": "Calculator functions — PDF p. 11",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 11
+        },
+        {
+          "label": "Lab 3b — PDF p. 1",
+          "file": "reference/OS/OSS1014_Lab3b- Shell Scripting apr25.pdf",
+          "page": 1
+        }
+      ],
+      "difficulty": "challenging",
+      "type": "written",
+      "marks": null
+    },
+    {
+      "id": "os-shell-s10",
+      "question": "Write a script that stores all command-line arguments in an array, prints each argument on its own line, and returns status 1 if no arguments are supplied. Explain the output for bash args.sh \"New York\" Linux.",
+      "answer": "#!/bin/bash\nif [ \"$#\" -eq 0 ]; then\n  exit 1\nfi\nitems=(\"$@\")\nfor item in \"${items[@]}\"; do\n  echo \"$item\"\ndone\nexit 0\n\nOutput:\nNew York\nLinux",
+      "explanation": "Quoted expansions preserve spaces within individual elements. The for loop is an additional Bash application of arrays.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Arrays — PDF p. 6",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 6
+        },
+        {
+          "label": "Special variables — PDF p. 3",
+          "file": "reference/OS/Shell_Scripting_Lab3b_Guide.pdf",
+          "page": 3
+        }
+      ],
+      "difficulty": "challenging",
+      "type": "written",
+      "marks": null
+    }
+  ]
+}

@@ -17,6 +17,7 @@ interface Explanation {
 }
 
 export interface Question extends Partial<Explanation> {
+    difficulty?: string;
     id: string;
     type?: 'question';
     question: string;
@@ -43,6 +44,7 @@ export interface AnswerVisual {
 }
 
 export interface WrittenQuestion extends Partial<Pick<Explanation, 'explanationImage' | 'explanationImageAlt'>> {
+    difficulty?: string;
     id: string;
     type?: 'written';
     question: string;

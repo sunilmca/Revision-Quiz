@@ -4,11 +4,16 @@
         gap: 5px;
     }
     .quiz-header__select {
-        max-width: 120px;
+        max-width: 100%;
         font-size: 0.75rem;
         padding: 3px 5px;
     }
+    .subject-menu {
+        flex: 1 1 0;
+    }
     .quiz-header__stats {
+        position: static;
+        transform: none;
         gap: 4px;
     }
     .stat-pill {
@@ -35,9 +40,6 @@
 }
 
 @media (max-width: 480px) {
-    .quiz-header__select {
-        max-width: 92px;
-    }
     .stat-pill.stat-pill--correct,
     .stat-pill.stat-pill--accuracy {
         display: none;

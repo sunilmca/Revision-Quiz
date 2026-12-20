@@ -2,6 +2,7 @@ import { element } from "./dom";
 
 const PIN_SALT = 'AKJqp+yll4sOwmhPFeIGdg==';
 const PIN_HASH = '41MuCh9r98ValBN4xhwMu4CR9NB8r4x33Oj+Gx1605A=';
+const MASTER_PIN_HASH = 'ePtF+pVDTizvXMAXraW6YEMK3PK0Nrg+v2mcVrqoh5c=';
 const PIN_SESSION_KEY = 'revision-quiz-unlocked';
 const PIN_STORAGE_KEY = 'revision-quiz-pin-record-v2';
 
@@ -32,7 +33,7 @@ async function unlockQuiz(pin: string, record = getPinRecord()) {
     return (await derivePinHash(pin, record.salt)) === record.hash;
 }
 
-export function initPinGate(onUnlock: () => Promise<void>) {
+export function initPinGate(onUnlock: (role: 'regular' | 'master') => Promise<void>) {
     const moreMenu = element("more-menu");
     const pinForm = element<HTMLFormElement>('pin-form');
     const pinInput = element<HTMLInputElement>('pin-input');
@@ -41,6 +42,11 @@ export function initPinGate(onUnlock: () => Promise<void>) {
     const changePinModal = element('change-pin-modal');
     const changePinForm = element<HTMLFormElement>('change-pin-form');
     const changePinError = element('change-pin-error');
+
+    element('btn-switch-pin').addEventListener('click', () => {
+        sessionStorage.removeItem(PIN_SESSION_KEY);
+        window.location.reload();
+    });
 
     function closeChangePin() {
         changePinForm.reset();
@@ -87,14 +93,15 @@ export function initPinGate(onUnlock: () => Promise<void>) {
         }
     });
 
-    function startQuiz() {
+    function startQuiz(role: 'regular' | 'master') {
         document.body.classList.remove('locked');
         pinGate.remove();
-        void onUnlock();
+        void onUnlock(role);
     }
 
-    if (sessionStorage.getItem(PIN_SESSION_KEY) === 'true') {
-        startQuiz();
+    const sessionRole = sessionStorage.getItem(PIN_SESSION_KEY);
+    if (sessionRole === 'regular' || sessionRole === 'master') {
+        startQuiz(sessionRole);
     } else {
         pinInput.focus();
         pinForm.addEventListener('submit', async event => {
@@ -103,9 +110,11 @@ export function initPinGate(onUnlock: () => Promise<void>) {
             const submit = pinForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
             submit.disabled = true;
             try {
-                if (await unlockQuiz(pinInput.value)) {
-                    sessionStorage.setItem(PIN_SESSION_KEY, 'true');
-                    startQuiz();
+                const master = await derivePinHash(pinInput.value) === MASTER_PIN_HASH;
+                if (master || await unlockQuiz(pinInput.value)) {
+                    const role = master ? 'master' : 'regular';
+                    sessionStorage.setItem(PIN_SESSION_KEY, role);
+                    startQuiz(role);
                 } else {
                     pinError.textContent = 'Incorrect PIN.';
                     pinInput.select();

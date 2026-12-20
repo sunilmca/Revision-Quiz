@@ -34,7 +34,7 @@
         <div class="quiz-header__inner">
             <!-- 1. Left-aligned concept selector -->
             <details class="subject-menu" id="subject-menu">
-                <summary class="quiz-header__select" id="concept-label">Select a test</summary>
+                <summary class="quiz-header__select" id="concept-label"><span class="quiz-header__select-text">Select a test</span></summary>
                 <div class="subject-menu__panel" id="concept-select" aria-label="Subjects and quizzes"></div>
             </details>
 
@@ -63,6 +63,7 @@
             <div class="more-menu__anchor">
                 <button type="button" class="more-menu__trigger" id="btn-more-menu" aria-label="More options" aria-expanded="false" title="More options">⋮</button>
                 <div class="more-menu" id="more-menu" hidden>
+                    <button type="button" class="more-menu__action" id="btn-switch-pin">Switch PIN (resets progress)</button>
                     <h3>Resources</h3>
                     <details class="more-menu__subject">
                         <summary>SQL</summary>
@@ -131,6 +132,17 @@
                 <p>Select a subject and test to begin your revision.</p>
                 <button type="button" class="button button--primary" id="btn-select-test">Select a test</button>
             </div>
+            <div id="difficulty-filter-home"><div class="difficulty-filter" id="difficulty-filter" hidden>
+                <label class="sr-only" for="difficulty-select">Difficulty</label>
+                <select id="difficulty-select">
+                    <option value="all">All difficulties</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="challenging">Challenging</option>
+                    <option value="unclassified">Unclassified</option>
+                </select>
+            </div></div>
+            <p id="difficulty-empty" hidden>No questions match this difficulty.</p>
             <div id="quiz-content"></div>
 
             <!-- Dynamic Results Card -->
