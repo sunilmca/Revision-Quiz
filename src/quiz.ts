@@ -11,9 +11,13 @@ const state: { quiz: Quiz | null; userAnswers: Record<string, Answer>; activeCon
     keyMap: {}           // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
 };
 const shellRelease = Date.parse('2026-12-20T14:00:00+08:00');
+const syncRelease = Date.parse('2026-12-26T14:30:00+08:00');
 let accessRole: 'regular' | 'master' = 'regular';
 const shellSections = new Set(['os-sec-3', 'os-sec-3-subjective']);
-const isLocked = (id: string) => accessRole !== 'master' && shellSections.has(id) && Date.now() < shellRelease;
+const syncSections = new Set(['os-sec-4', 'os-sec-4-subjective']);
+const isLocked = (id: string) =>
+    (accessRole !== 'master' && shellSections.has(id) && Date.now() < shellRelease) ||
+    (accessRole !== 'master' && syncSections.has(id) && Date.now() < syncRelease);
 
 // DOM elements
 const conceptSelect = element('concept-select');
@@ -607,6 +611,10 @@ export async function initQuiz(role: 'regular' | 'master') {
     if (role === 'regular' && Date.now() < shellRelease) {
         // Refresh the section menu at the release time without discarding answers.
         setTimeout(() => { populateConceptDropdown(); applyConceptFilter(); }, shellRelease - Date.now());
+    }
+    if (role !== 'master' && Date.now() < syncRelease) {
+        // Reveal this topic for the regular PIN at its scheduled release time.
+        setTimeout(() => { populateConceptDropdown(); applyConceptFilter(); }, syncRelease - Date.now());
     }
     try {
         loadQuizData(await loadQuizFromManifest());

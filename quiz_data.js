@@ -7834,6 +7834,1346 @@ window.DEFAULT_QUIZ_DATA = {
         }
       ],
       "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-4",
+      "code": "4",
+      "title": "4. Process Synchronisation",
+      "description": "Race conditions, execution interleavings, critical sections, semaphores and locks.",
+      "references": [
+        {
+          "label": "Process Synchronization (Process Coordination)",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-sync-q1",
+          "question": "What characterizes a race condition?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Every process executes at the same speed"
+            },
+            {
+              "key": "B",
+              "text": "All processes access distinct private variables"
+            },
+            {
+              "key": "C",
+              "text": "A process waits for an I/O operation"
+            },
+            {
+              "key": "D",
+              "text": "The result depends on the ordering of conflicting accesses"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Conflicting accesses can interleave and produce different results; concurrency alone is not sufficient.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Race Condition — PDF p. 2",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 2
+            },
+            {
+              "label": "Race Condition — PDF p. 4",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 4
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q2",
+          "question": "Why establish shared memory?",
+          "options": [
+            {
+              "key": "A",
+              "text": "To let cooperating processes exchange data through a common region"
+            },
+            {
+              "key": "B",
+              "text": "To give every process a separate copy of all shared updates"
+            },
+            {
+              "key": "C",
+              "text": "To prevent all context switches"
+            },
+            {
+              "key": "D",
+              "text": "To automatically serialize every update"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The OS establishes the mapping; synchronization of conflicting accesses remains necessary.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Shared-Memory — PDF p. 3",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 3
+            },
+            {
+              "label": "Race Condition — PDF p. 18",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 18
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q3",
+          "question": "Which sequence represents a possible implementation of counter = counter + 1?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Save register, load counter, add one"
+            },
+            {
+              "key": "B",
+              "text": "Add one to register, save register, load counter"
+            },
+            {
+              "key": "C",
+              "text": "Load counter, add one to register, save register"
+            },
+            {
+              "key": "D",
+              "text": "Load counter, save register, add one"
+            }
+          ],
+          "answer": "C",
+          "explanation": "The read-modify-write sequence can be interrupted between instructions.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q4",
+          "question": "Counter starts at 4. Two processes each increment it once, executing their complete increments sequentially. Final value?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "5"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The first increment stores 5 and the second reads 5 and stores 6.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Execution Order — PDF p. 7",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 7
+            },
+            {
+              "label": "Execution Order — PDF p. 13",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 13
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q5",
+          "question": "Counter starts at 4. A and B both load 4 before either stores; both add one and store. Final value?",
+          "options": [
+            {
+              "key": "A",
+              "text": "6"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            },
+            {
+              "key": "D",
+              "text": "8"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Both registers contain 5; the second store overwrites the first, losing one increment.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Execution Order — PDF p. 14",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 14
+            },
+            {
+              "label": "Execution Order — PDF p. 17",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 17
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q6",
+          "question": "Can a race occur on a single CPU core?",
+          "options": [
+            {
+              "key": "A",
+              "text": "No, races require simultaneous physical execution"
+            },
+            {
+              "key": "B",
+              "text": "Only if both processes share a register"
+            },
+            {
+              "key": "C",
+              "text": "Only if the CPU has no scheduler"
+            },
+            {
+              "key": "D",
+              "text": "Yes, instructions from different processes can interleave"
+            }
+          ],
+          "answer": "D",
+          "explanation": "A context switch between load and save can expose a stale value even without parallel execution.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q7",
+          "question": "What is the main purpose of process synchronization in the counter example?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Maintain consistent shared data"
+            },
+            {
+              "key": "B",
+              "text": "Increase the number of CPU cores"
+            },
+            {
+              "key": "C",
+              "text": "Eliminate all process scheduling"
+            },
+            {
+              "key": "D",
+              "text": "Give each process a different counter"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Coordinating conflicting updates preserves both increments.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Race Condition — PDF p. 18",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "What is Process Synchronization? — PDF p. 19",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 19
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q8",
+          "question": "Which section requests permission to access protected data?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Critical section"
+            },
+            {
+              "key": "B",
+              "text": "Exit section"
+            },
+            {
+              "key": "C",
+              "text": "Entry section"
+            },
+            {
+              "key": "D",
+              "text": "Remainder section"
+            }
+          ],
+          "answer": "C",
+          "explanation": "The entry protocol acquires permission before the protected code runs.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Sections of a Program — PDF p. 20",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Protocol Solution — PDF p. 26",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 26
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q9",
+          "question": "Which code belongs in the critical section when multiple processes update one shared counter?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The entire read-modify-write operation"
+            },
+            {
+              "key": "B",
+              "text": "Only the final store"
+            },
+            {
+              "key": "C",
+              "text": "Only the addition in a private register"
+            },
+            {
+              "key": "D",
+              "text": "Only the load"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Protecting only one instruction leaves the overall update vulnerable to stale reads.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Critical-Section — PDF p. 22",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Critical-Section Problem > Race Condition — PDF p. 23",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 23
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q10",
+          "question": "What is the exit section responsible for?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Selecting the next CPU scheduling algorithm"
+            },
+            {
+              "key": "B",
+              "text": "Releasing permission for another process to enter"
+            },
+            {
+              "key": "C",
+              "text": "Deleting the shared variable"
+            },
+            {
+              "key": "D",
+              "text": "Performing the protected update before acquiring permission"
+            }
+          ],
+          "answer": "B",
+          "explanation": "The exit protocol releases the synchronization resource after the critical section.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Sections of a Program — PDF p. 20",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Critical Section Problem — PDF p. 24",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 24
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q11",
+          "question": "What does mutual exclusion require for two sections protecting the same shared counter?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Exactly one process must always be in its section"
+            },
+            {
+              "key": "B",
+              "text": "Both processes must enter together"
+            },
+            {
+              "key": "C",
+              "text": "All remainder code must run sequentially"
+            },
+            {
+              "key": "D",
+              "text": "At most one process executes its protected section at a time"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Mutual exclusion limits simultaneous entry, but allows neither process to be inside.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Critical-Section — PDF p. 22",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Critical-Section Problem > Race Condition — PDF p. 23",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 23
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q12",
+          "question": "Which operation is atomic in the semaphore solution?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Every high-level assignment in any program"
+            },
+            {
+              "key": "B",
+              "text": "All remainder code"
+            },
+            {
+              "key": "C",
+              "text": "wait and signal operations"
+            },
+            {
+              "key": "D",
+              "text": "Every context switch plus the next process execution"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Atomic semaphore operations prevent conflicting modifications from interleaving.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q13",
+          "question": "A binary semaphore protecting a free critical section is initialized to which value?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "-1"
+            }
+          ],
+          "answer": "A",
+          "explanation": "One available permit allows the first process to enter.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 30",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 30
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 33",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 33
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q14",
+          "question": "S = 1. A successfully executes wait(S). What is S before A signals?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "-1"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Successful wait consumes the available permit in the lecture model.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 35",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 35
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q15",
+          "question": "S = 0 because A holds the only permit. B executes wait(S). What happens in the lecture model?",
+          "options": [
+            {
+              "key": "A",
+              "text": "B enters and sets S to 1"
+            },
+            {
+              "key": "B",
+              "text": "B enters without changing S"
+            },
+            {
+              "key": "C",
+              "text": "B blocks until a permit becomes available"
+            },
+            {
+              "key": "D",
+              "text": "B signals automatically and enters"
+            }
+          ],
+          "answer": "C",
+          "explanation": "No permit is available, so B cannot enter the protected section.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 38",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 38
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q16",
+          "question": "A holds a binary semaphore with S = 0; no other process is waiting. A executes signal(S). What is S?",
+          "options": [
+            {
+              "key": "A",
+              "text": "0"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "-1"
+            },
+            {
+              "key": "D",
+              "text": "1"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Signal returns the permit after protected work is finished.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 40",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 40
+            }
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "id": "os-sync-q17",
+          "question": "A counting semaphore starts at 3. Two successful waits occur without signals. How many permits remain?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "0"
+            },
+            {
+              "key": "C",
+              "text": "2"
+            },
+            {
+              "key": "D",
+              "text": "3"
+            }
+          ],
+          "answer": "A",
+          "explanation": "Each successful wait consumes one permit. A counting semaphore can represent multiple resource units.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q18",
+          "question": "Which ordering correctly protects a shared update?",
+          "options": [
+            {
+              "key": "A",
+              "text": "update; wait(S); signal(S)"
+            },
+            {
+              "key": "B",
+              "text": "wait(S); update; signal(S)"
+            },
+            {
+              "key": "C",
+              "text": "signal(S); update; wait(S)"
+            },
+            {
+              "key": "D",
+              "text": "wait(S); signal(S); update"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Permission must cover the entire update, not merely precede it.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Critical Section Problem — PDF p. 24",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 32",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 32
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q19",
+          "question": "A acquires the only permit and finishes its update but never signals. What can happen to B?",
+          "options": [
+            {
+              "key": "A",
+              "text": "B must enter as soon as A leaves the code"
+            },
+            {
+              "key": "B",
+              "text": "B automatically resets S to 1"
+            },
+            {
+              "key": "C",
+              "text": "B may remain blocked indefinitely"
+            },
+            {
+              "key": "D",
+              "text": "B receives a second permit from wait"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Leaving the code is not enough; the semaphore must be released.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 38",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 38
+            },
+            {
+              "label": "Semaphore Example — PDF p. 40",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 40
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q20",
+          "question": "A and B both test a plain lock variable equal to 0 before either sets it to 1. What is the flaw?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Neither can ever read the lock"
+            },
+            {
+              "key": "B",
+              "text": "The lock necessarily becomes 2"
+            },
+            {
+              "key": "C",
+              "text": "The counter is automatically protected"
+            },
+            {
+              "key": "D",
+              "text": "Both may believe they acquired the lock"
+            }
+          ],
+          "answer": "D",
+          "explanation": "The test and acquisition must be atomic; separate ordinary reads and writes do not ensure mutual exclusion.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 43",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 43
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 45",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 45
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "id": "os-sync-q21",
+          "question": "Which statement about a mutex and a binary semaphore is technically accurate?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Both can enforce mutual exclusion, but a mutex normally has ownership"
+            },
+            {
+              "key": "B",
+              "text": "They are identical in every API"
+            },
+            {
+              "key": "C",
+              "text": "A binary semaphore always permits two holders"
+            },
+            {
+              "key": "D",
+              "text": "A mutex never requires acquisition"
+            }
+          ],
+          "answer": "A",
+          "explanation": "A mutex normally must be released by its owner; a semaphore is a permit/signaling mechanism. The lecture uses the terms loosely.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 30",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 30
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "id": "os-sync-q22",
+          "question": "A holds a lock while updating a shared file. B wants to update that same file using the same lock. What should B do?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Update the file then acquire the lock"
+            },
+            {
+              "key": "B",
+              "text": "Wait until it can acquire the lock"
+            },
+            {
+              "key": "C",
+              "text": "Release A’s lock and update"
+            },
+            {
+              "key": "D",
+              "text": "Use a different unrelated lock"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Both writers must follow the same locking protocol to protect the resource.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 43",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 43
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 46",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 46
+            }
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "id": "os-sync-q23",
+          "question": "A and B each increment a shared counter initially 10. A loads 10, B loads 10, B adds and saves, A adds and saves. Which result is lost?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Both increments; final counter is 10"
+            },
+            {
+              "key": "B",
+              "text": "Neither increment; final counter is 12"
+            },
+            {
+              "key": "C",
+              "text": "One of the two increments; final counter is 11"
+            },
+            {
+              "key": "D",
+              "text": "The original value; final counter is 2"
+            }
+          ],
+          "answer": "C",
+          "explanation": "A saves its stale calculation of 11 over B’s 11.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Execution Order — PDF p. 14",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 14
+            },
+            {
+              "label": "Execution Order — PDF p. 17",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 17
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "id": "os-sync-q24",
+          "question": "A uses lock L1 and B uses unrelated lock L2 for the same shared counter. Why is this unsafe?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The two locks automatically merge"
+            },
+            {
+              "key": "B",
+              "text": "Neither lock can ever be acquired"
+            },
+            {
+              "key": "C",
+              "text": "The counter becomes private to each process"
+            },
+            {
+              "key": "D",
+              "text": "Both locks can be held simultaneously"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Mutual exclusion requires a common synchronization protocol for the same resource.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Critical-Section Problem > Race Condition — PDF p. 23",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 23
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            }
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "id": "os-sync-q25",
+          "question": "Which change preserves mutual exclusion while reducing unnecessary serialization?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Release the lock before saving the shared counter"
+            },
+            {
+              "key": "B",
+              "text": "Replace atomic acquisition with a separate check and set"
+            },
+            {
+              "key": "C",
+              "text": "Move unrelated private computations outside the protected section"
+            },
+            {
+              "key": "D",
+              "text": "Let each writer use its own lock"
+            }
+          ],
+          "answer": "C",
+          "explanation": "Keep all conflicting accesses protected but avoid locking unrelated work.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Sections of a Program — PDF p. 20",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Critical-Section — PDF p. 22",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            }
+          ],
+          "difficulty": "hard"
+        }
+      ],
+      "subject": "Operating System"
+    },
+    {
+      "id": "os-sec-4-subjective",
+      "code": "4",
+      "title": "4. Process Synchronisation — Subjective practice",
+      "description": "Race conditions, execution interleavings, critical sections, semaphores and locks.",
+      "references": [
+        {
+          "label": "Process Synchronization (Process Coordination)",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf"
+        }
+      ],
+      "items": [
+        {
+          "id": "os-sync-s1",
+          "question": "Define a race condition and explain why concurrent updates to shared data can cause inconsistent results. Give an example.",
+          "answer": "A race condition occurs when the outcome depends on the ordering of conflicting accesses. For example, two processes read counter = 0, each computes 1, and each writes 1. The expected value is 2 but the actual value is 1.",
+          "explanation": "Award credit for order dependence, conflicting shared accesses, and a valid lost-update example. Concurrent read-only access is not inherently a race.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Race Condition — PDF p. 2",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 2
+            },
+            {
+              "label": "Race Condition — PDF p. 4",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 4
+            },
+            {
+              "label": "Race Condition — PDF p. 18",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 18
+            }
+          ],
+          "difficulty": "easy",
+          "type": "written",
+          "marks": 4
+        },
+        {
+          "id": "os-sync-s2",
+          "question": "Draw a diagram showing two cooperating processes accessing shared memory. Explain why shared memory alone does not ensure consistent updates.",
+          "answer": "Draw Process A and Process B with arrows to the same shared-memory region. Show the OS establishing the region. Both can read and write it; conflicting updates require coordination, such as a common lock.",
+          "explanation": "The diagram should show one common region, not independent copies. The OS mapping does not automatically serialize application updates.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Shared-Memory — PDF p. 3",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 3
+            },
+            {
+              "label": "Race Condition — PDF p. 18",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Critical Section — PDF p. 21",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 21
+            }
+          ],
+          "difficulty": "easy",
+          "type": "written",
+          "marks": 5
+        },
+        {
+          "id": "os-sync-s3",
+          "question": "Counter starts at 0. A and B each execute LOAD, ADD 1, SAVE. Draw a trace table for sequential execution and for the order A LOAD, B LOAD, A ADD, B ADD, A SAVE, B SAVE. State both final values.",
+          "answer": "Sequential trace (counter, RA, RB): (0,0,-), (0,1,-), (1,1,-), (1,1,1), (1,1,2), (2,1,2).\nInterleaved trace: (0,0,-), (0,0,0), (0,1,0), (0,1,1), (1,1,1), (1,1,1).\nFinal values: sequential 2; interleaved 1.",
+          "explanation": "Each tuple is the state after one instruction; dash means not yet loaded. The interleaved trace loses an increment because both loads precede both saves.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Execution Order — PDF p. 6",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 6
+            },
+            {
+              "label": "Execution Order — PDF p. 7",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 7
+            },
+            {
+              "label": "Execution Order — PDF p. 13",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 13
+            },
+            {
+              "label": "Execution Order — PDF p. 14",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 14
+            },
+            {
+              "label": "Execution Order — PDF p. 17",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 17
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": 8
+        },
+        {
+          "id": "os-sync-s4",
+          "question": "Explain the four program sections and draw their order in a repeating process.",
+          "answer": "Entry: acquire permission. Critical: access or modify protected shared data. Exit: release permission. Remainder: other code.\nDiagram: Entry -> Critical -> Exit -> Remainder -> Entry (repeat).",
+          "explanation": "The entry and exit protocols surround the entire conflicting operation. Remainder code need not be serialized if unrelated to the protected resource.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Sections of a Program — PDF p. 20",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 20
+            },
+            {
+              "label": "Protocol Solution — PDF p. 26",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 26
+            },
+            {
+              "label": "Protocol Solution — PDF p. 27",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 27
+            }
+          ],
+          "difficulty": "easy",
+          "type": "written",
+          "marks": 6
+        },
+        {
+          "id": "os-sync-s5",
+          "question": "Explain binary semaphore wait and signal. Draw a timeline for A acquiring S = 1, B attempting entry, A releasing, then B acquiring and releasing.",
+          "answer": "A wait: S=0, A enters. B wait: B blocks, S=0. A signal: permit released, B can resume. B successful wait: S=0, B enters. B signal: S=1.",
+          "explanation": "This uses the lecture’s nonnegative permit model; an implementation may hand the permit directly to B without an observable intermediate S=1. No overlapping protected sections.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 35",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 35
+            },
+            {
+              "label": "Semaphore Example — PDF p. 38",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 38
+            },
+            {
+              "label": "Semaphore Example — PDF p. 40",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 40
+            },
+            {
+              "label": "Semaphore Example — PDF p. 41",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 41
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": 7
+        },
+        {
+          "id": "os-sync-s6",
+          "question": "Write semaphore pseudocode for two processes each incrementing a shared counter 100 times. Counter starts at 0. State the expected result after both finish.",
+          "answer": "Shared: counter = 0; S = 1\nEach process executes:\nfor i = 1 to 100:\n    wait(S)\n    counter = counter + 1\n    signal(S)\nExpected final counter: 200.",
+          "explanation": "Assume atomic wait/signal, both processes finish and no other writer. The same semaphore protects every read-modify-write operation.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Example — PDF p. 5",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 5
+            },
+            {
+              "label": "Critical-Section — PDF p. 22",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 22
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 32",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 32
+            },
+            {
+              "label": "Semaphore Example — PDF p. 33",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 33
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": 6
+        },
+        {
+          "id": "os-sync-s7",
+          "question": "Compare a binary semaphore, a counting semaphore initialized to 3, and a mutex lock. Give an appropriate use for each.",
+          "answer": "Binary semaphore: one permit, suitable for exclusive access or signaling. Counting semaphore: three permits, suitable for a pool of three equivalent resources. Mutex: exclusive ownership, suitable for protecting a shared counter; normally only the owner releases it.",
+          "explanation": "The lecture describes binary semaphores and mutexes together, but their API semantics differ. Counting permits do not make three concurrent writers to one counter safe.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 30",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 30
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            }
+          ],
+          "difficulty": "medium",
+          "type": "written",
+          "marks": 6
+        },
+        {
+          "id": "os-sync-s8",
+          "question": "Debug this proposed lock protocol: while lock == 1: wait briefly; lock = 1; counter++; lock = 0. Assume lock initially 0 and ordinary reads/writes. Show a failing interleaving and fix it.",
+          "answer": "A reads lock=0; B reads lock=0; A sets lock=1; B sets lock=1. Both enter. Replace the separate test/set with atomic acquire(L), then counter++, then release(L), using one shared mutex.",
+          "explanation": "The check and claim must be indivisible. The lecture’s simple lock diagram illustrates intent, not a sufficient implementation using ordinary assignments.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Semaphore Solution — PDF p. 29",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 29
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 43",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 43
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 45",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 45
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 46",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 46
+            }
+          ],
+          "difficulty": "hard",
+          "type": "written",
+          "marks": 8
+        },
+        {
+          "id": "os-sync-s9",
+          "question": "A printer spooler has nextSlot = 8. A and B each read nextSlot, write their filename into that slot, and increment nextSlot using the value read. Explain a failure and write corrected pseudocode.",
+          "answer": "Both read 8, both write slot 8, and both set nextSlot to 9. One job is overwritten.\nacquire(L)\nslot = nextSlot\nqueue[slot] = filename\nnextSlot = slot + 1\nrelease(L)\nWith both writers using L, slots 8 and 9 are filled and nextSlot becomes 10.",
+          "explanation": "Assume enough free slots and no other updates; any consumer modifying the same queue metadata must also coordinate. Protect allocation and insertion together.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Race Condition — PDF p. 18",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 18
+            },
+            {
+              "label": "Lock Solution — PDF p. 42",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 42
+            },
+            {
+              "label": "Simple Solution to Race Condition — PDF p. 43",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 43
+            }
+          ],
+          "difficulty": "hard",
+          "type": "written",
+          "marks": 8
+        },
+        {
+          "id": "os-sync-s10",
+          "question": "A process executes wait(S), updates shared data, and returns early on an error before signal(S). Explain the consequence and rewrite the protocol so every normal or error exit releases the permit.",
+          "answer": "With S initially 1, the successful wait consumes the permit. An early return leaves it unavailable and other processes may block indefinitely.\nwait(S)\ntry:\n    update shared data\n    if error: return failure\nfinally:\n    signal(S)\nThe finally block runs on normal and error exits in this pseudocode.",
+          "explanation": "Release exactly once after successful acquisition. This is a practical extension of the lecture’s entry/exit protocol, not a claim that the slides teach exception syntax.",
+          "referenceLabel": "Review source",
+          "references": [
+            {
+              "label": "Critical Section Problem — PDF p. 24",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 24
+            },
+            {
+              "label": "Semaphore Solution — PDF p. 31",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 31
+            },
+            {
+              "label": "Semaphore Example — PDF p. 38",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 38
+            },
+            {
+              "label": "Semaphore Example — PDF p. 40",
+              "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+              "page": 40
+            }
+          ],
+          "difficulty": "hard",
+          "type": "written",
+          "marks": 7
+        }
+      ],
+      "subject": "Operating System"
     }
   ]
 };

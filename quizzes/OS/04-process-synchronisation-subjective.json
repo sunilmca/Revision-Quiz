@@ -1,0 +1,339 @@
+{
+  "id": "os-sec-4-subjective",
+  "code": "4",
+  "title": "4. Process Synchronisation — Subjective practice",
+  "description": "Race conditions, execution interleavings, critical sections, semaphores and locks.",
+  "references": [
+    {
+      "label": "Process Synchronization (Process Coordination)",
+      "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf"
+    }
+  ],
+  "items": [
+    {
+      "id": "os-sync-s1",
+      "question": "Define a race condition and explain why concurrent updates to shared data can cause inconsistent results. Give an example.",
+      "answer": "A race condition occurs when the outcome depends on the ordering of conflicting accesses. For example, two processes read counter = 0, each computes 1, and each writes 1. The expected value is 2 but the actual value is 1.",
+      "explanation": "Award credit for order dependence, conflicting shared accesses, and a valid lost-update example. Concurrent read-only access is not inherently a race.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Race Condition — PDF p. 2",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 2
+        },
+        {
+          "label": "Race Condition — PDF p. 4",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 4
+        },
+        {
+          "label": "Race Condition — PDF p. 18",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 18
+        }
+      ],
+      "difficulty": "easy",
+      "type": "written",
+      "marks": 4
+    },
+    {
+      "id": "os-sync-s2",
+      "question": "Draw a diagram showing two cooperating processes accessing shared memory. Explain why shared memory alone does not ensure consistent updates.",
+      "answer": "Draw Process A and Process B with arrows to the same shared-memory region. Show the OS establishing the region. Both can read and write it; conflicting updates require coordination, such as a common lock.",
+      "explanation": "The diagram should show one common region, not independent copies. The OS mapping does not automatically serialize application updates.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Shared-Memory — PDF p. 3",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 3
+        },
+        {
+          "label": "Race Condition — PDF p. 18",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Critical Section — PDF p. 21",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 21
+        }
+      ],
+      "difficulty": "easy",
+      "type": "written",
+      "marks": 5
+    },
+    {
+      "id": "os-sync-s3",
+      "question": "Counter starts at 0. A and B each execute LOAD, ADD 1, SAVE. Draw a trace table for sequential execution and for the order A LOAD, B LOAD, A ADD, B ADD, A SAVE, B SAVE. State both final values.",
+      "answer": "Sequential trace (counter, RA, RB): (0,0,-), (0,1,-), (1,1,-), (1,1,1), (1,1,2), (2,1,2).\nInterleaved trace: (0,0,-), (0,0,0), (0,1,0), (0,1,1), (1,1,1), (1,1,1).\nFinal values: sequential 2; interleaved 1.",
+      "explanation": "Each tuple is the state after one instruction; dash means not yet loaded. The interleaved trace loses an increment because both loads precede both saves.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Execution Order — PDF p. 6",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 6
+        },
+        {
+          "label": "Execution Order — PDF p. 7",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 7
+        },
+        {
+          "label": "Execution Order — PDF p. 13",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 13
+        },
+        {
+          "label": "Execution Order — PDF p. 14",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 14
+        },
+        {
+          "label": "Execution Order — PDF p. 17",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 17
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": 8
+    },
+    {
+      "id": "os-sync-s4",
+      "question": "Explain the four program sections and draw their order in a repeating process.",
+      "answer": "Entry: acquire permission. Critical: access or modify protected shared data. Exit: release permission. Remainder: other code.\nDiagram: Entry -> Critical -> Exit -> Remainder -> Entry (repeat).",
+      "explanation": "The entry and exit protocols surround the entire conflicting operation. Remainder code need not be serialized if unrelated to the protected resource.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Sections of a Program — PDF p. 20",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 20
+        },
+        {
+          "label": "Protocol Solution — PDF p. 26",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 26
+        },
+        {
+          "label": "Protocol Solution — PDF p. 27",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 27
+        }
+      ],
+      "difficulty": "easy",
+      "type": "written",
+      "marks": 6
+    },
+    {
+      "id": "os-sync-s5",
+      "question": "Explain binary semaphore wait and signal. Draw a timeline for A acquiring S = 1, B attempting entry, A releasing, then B acquiring and releasing.",
+      "answer": "A wait: S=0, A enters. B wait: B blocks, S=0. A signal: permit released, B can resume. B successful wait: S=0, B enters. B signal: S=1.",
+      "explanation": "This uses the lecture’s nonnegative permit model; an implementation may hand the permit directly to B without an observable intermediate S=1. No overlapping protected sections.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Semaphore Solution — PDF p. 29",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 29
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 31",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 31
+        },
+        {
+          "label": "Semaphore Example — PDF p. 35",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 35
+        },
+        {
+          "label": "Semaphore Example — PDF p. 38",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 38
+        },
+        {
+          "label": "Semaphore Example — PDF p. 40",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 40
+        },
+        {
+          "label": "Semaphore Example — PDF p. 41",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 41
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": 7
+    },
+    {
+      "id": "os-sync-s6",
+      "question": "Write semaphore pseudocode for two processes each incrementing a shared counter 100 times. Counter starts at 0. State the expected result after both finish.",
+      "answer": "Shared: counter = 0; S = 1\nEach process executes:\nfor i = 1 to 100:\n    wait(S)\n    counter = counter + 1\n    signal(S)\nExpected final counter: 200.",
+      "explanation": "Assume atomic wait/signal, both processes finish and no other writer. The same semaphore protects every read-modify-write operation.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Example — PDF p. 5",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 5
+        },
+        {
+          "label": "Critical-Section — PDF p. 22",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 22
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 29",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 29
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 32",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 32
+        },
+        {
+          "label": "Semaphore Example — PDF p. 33",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 33
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": 6
+    },
+    {
+      "id": "os-sync-s7",
+      "question": "Compare a binary semaphore, a counting semaphore initialized to 3, and a mutex lock. Give an appropriate use for each.",
+      "answer": "Binary semaphore: one permit, suitable for exclusive access or signaling. Counting semaphore: three permits, suitable for a pool of three equivalent resources. Mutex: exclusive ownership, suitable for protecting a shared counter; normally only the owner releases it.",
+      "explanation": "The lecture describes binary semaphores and mutexes together, but their API semantics differ. Counting permits do not make three concurrent writers to one counter safe.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Semaphore Solution — PDF p. 29",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 29
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 30",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 30
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 31",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 31
+        },
+        {
+          "label": "Lock Solution — PDF p. 42",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 42
+        }
+      ],
+      "difficulty": "medium",
+      "type": "written",
+      "marks": 6
+    },
+    {
+      "id": "os-sync-s8",
+      "question": "Debug this proposed lock protocol: while lock == 1: wait briefly; lock = 1; counter++; lock = 0. Assume lock initially 0 and ordinary reads/writes. Show a failing interleaving and fix it.",
+      "answer": "A reads lock=0; B reads lock=0; A sets lock=1; B sets lock=1. Both enter. Replace the separate test/set with atomic acquire(L), then counter++, then release(L), using one shared mutex.",
+      "explanation": "The check and claim must be indivisible. The lecture’s simple lock diagram illustrates intent, not a sufficient implementation using ordinary assignments.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Semaphore Solution — PDF p. 29",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 29
+        },
+        {
+          "label": "Lock Solution — PDF p. 42",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 42
+        },
+        {
+          "label": "Simple Solution to Race Condition — PDF p. 43",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 43
+        },
+        {
+          "label": "Simple Solution to Race Condition — PDF p. 45",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 45
+        },
+        {
+          "label": "Simple Solution to Race Condition — PDF p. 46",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 46
+        }
+      ],
+      "difficulty": "hard",
+      "type": "written",
+      "marks": 8
+    },
+    {
+      "id": "os-sync-s9",
+      "question": "A printer spooler has nextSlot = 8. A and B each read nextSlot, write their filename into that slot, and increment nextSlot using the value read. Explain a failure and write corrected pseudocode.",
+      "answer": "Both read 8, both write slot 8, and both set nextSlot to 9. One job is overwritten.\nacquire(L)\nslot = nextSlot\nqueue[slot] = filename\nnextSlot = slot + 1\nrelease(L)\nWith both writers using L, slots 8 and 9 are filled and nextSlot becomes 10.",
+      "explanation": "Assume enough free slots and no other updates; any consumer modifying the same queue metadata must also coordinate. Protect allocation and insertion together.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Race Condition — PDF p. 18",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 18
+        },
+        {
+          "label": "Lock Solution — PDF p. 42",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 42
+        },
+        {
+          "label": "Simple Solution to Race Condition — PDF p. 43",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 43
+        }
+      ],
+      "difficulty": "hard",
+      "type": "written",
+      "marks": 8
+    },
+    {
+      "id": "os-sync-s10",
+      "question": "A process executes wait(S), updates shared data, and returns early on an error before signal(S). Explain the consequence and rewrite the protocol so every normal or error exit releases the permit.",
+      "answer": "With S initially 1, the successful wait consumes the permit. An early return leaves it unavailable and other processes may block indefinitely.\nwait(S)\ntry:\n    update shared data\n    if error: return failure\nfinally:\n    signal(S)\nThe finally block runs on normal and error exits in this pseudocode.",
+      "explanation": "Release exactly once after successful acquisition. This is a practical extension of the lecture’s entry/exit protocol, not a claim that the slides teach exception syntax.",
+      "referenceLabel": "Review source",
+      "references": [
+        {
+          "label": "Critical Section Problem — PDF p. 24",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 24
+        },
+        {
+          "label": "Semaphore Solution — PDF p. 31",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 31
+        },
+        {
+          "label": "Semaphore Example — PDF p. 38",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 38
+        },
+        {
+          "label": "Semaphore Example — PDF p. 40",
+          "file": "reference/OS/9(10)- Process Synchronisation sep26.pdf",
+          "page": 40
+        }
+      ],
+      "difficulty": "hard",
+      "type": "written",
+      "marks": 7
+    }
+  ]
+}

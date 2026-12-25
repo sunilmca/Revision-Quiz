@@ -59,6 +59,14 @@
     {
       "file": "quizzes/OS/03-shell-scripting-subjective.json",
       "subject": "Operating System"
+    },
+    {
+      "file": "quizzes/OS/04-process-synchronisation.json",
+      "subject": "Operating System"
+    },
+    {
+      "file": "quizzes/OS/04-process-synchronisation-subjective.json",
+      "subject": "Operating System"
     }
   ]
 }
