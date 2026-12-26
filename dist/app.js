@@ -349,7 +349,7 @@
     // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
   };
   var shellRelease = Date.parse("2026-12-20T14:00:00+08:00");
-  var syncRelease = Date.parse("2026-12-26T14:30:00+08:00");
+  var syncRelease = Date.parse("2026-12-27T14:30:00+08:00");
   var accessRole = "regular";
   var shellSections = /* @__PURE__ */ new Set(["os-sec-3", "os-sec-3-subjective"]);
   var syncSections = /* @__PURE__ */ new Set(["os-sec-4", "os-sec-4-subjective"]);

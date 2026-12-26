@@ -11,7 +11,7 @@ const state: { quiz: Quiz | null; userAnswers: Record<string, Answer>; activeCon
     keyMap: {}           // { questionId: { answer, explanation, explanationImage, explanationImageAlt, sectionId } }
 };
 const shellRelease = Date.parse('2026-12-20T14:00:00+08:00');
-const syncRelease = Date.parse('2026-12-26T14:30:00+08:00');
+const syncRelease = Date.parse('2026-12-27T14:30:00+08:00');
 let accessRole: 'regular' | 'master' = 'regular';
 const shellSections = new Set(['os-sec-3', 'os-sec-3-subjective']);
 const syncSections = new Set(['os-sec-4', 'os-sec-4-subjective']);
